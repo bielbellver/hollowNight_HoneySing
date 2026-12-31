@@ -1967,7 +1967,7 @@
     }
   }
 
-  /* Raíces de Madre Raíz: pocas y más pequeñas que antes.
+  /* Raíces de Madre Raíz: pocas, altas pero finas de grosor.
      Brotan del suelo y se quedan clavadas un tiempo
      (ROOT_LIFE segundos); si no las rompes, se repliegan
      solas al cabo de ese tiempo. Tienen 1 de vida, así que un
@@ -1976,7 +1976,7 @@
      de Miel). También desaparecen al terminar el combate o si
      Madre Raíz se resetea por alejarte. Que te golpeen a ti
      no las quita. */
-  var ROOT_H = 180, ROOT_W = 42, ROOT_WARN = 0.42, ROOT_MAX = 4, ROOT_LIFE = 6;
+  var ROOT_H = 310, ROOT_W = 24, ROOT_WARN = 0.42, ROOT_MAX = 4, ROOT_LIFE = 6;
   function rootBox(pr) {
     return { x: pr.x - ROOT_W / 2, y: pr.groundY - ROOT_H, w: ROOT_W, h: ROOT_H };
   }
@@ -5179,29 +5179,29 @@
         });
       } else if (pr.kind === "root" && pr.hp > 0) {
         // Raíz de Madre Raíz: grieta que avisa y luego brota una
-        // raíz de cinco puntas, más pequeña que antes, que se
+        // raíz de cinco puntas, alta pero fina de grosor, que se
         // queda clavada un tiempo (1 de vida): si no la golpeas,
         // se encoge y se repliega sola al acabársele el tiempo.
         var gy = pr.groundY;
         if (pr.warnT > 0) {
           ctx.fillStyle = "rgba(154,127,201,0.32)";
-          ctx.beginPath(); ctx.ellipse(pr.x, gy - 3, 36, 7, 0, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(pr.x, gy - 3, 22, 7, 0, 0, 6.29); ctx.fill();
           ctx.strokeStyle = "rgba(201,168,255," + (0.55 + Math.sin(time * 16) * 0.4) + ")";
-          ctx.lineWidth = 3.5; ctx.lineCap = "round";
+          ctx.lineWidth = 3; ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.moveTo(pr.x - 34, gy - 2); ctx.lineTo(pr.x - 20, gy - 8);
-          ctx.lineTo(pr.x - 8, gy - 3); ctx.lineTo(pr.x + 4, gy - 9);
-          ctx.lineTo(pr.x + 17, gy - 3); ctx.lineTo(pr.x + 34, gy - 8);
+          ctx.moveTo(pr.x - 20, gy - 2); ctx.lineTo(pr.x - 12, gy - 8);
+          ctx.lineTo(pr.x - 5, gy - 3); ctx.lineTo(pr.x + 3, gy - 9);
+          ctx.lineTo(pr.x + 10, gy - 3); ctx.lineTo(pr.x + 20, gy - 8);
           ctx.stroke();
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
-          ctx.moveTo(pr.x - 13, gy - 4); ctx.lineTo(pr.x - 22, gy - 12);
-          ctx.moveTo(pr.x + 11, gy - 5); ctx.lineTo(pr.x + 21, gy - 13);
+          ctx.moveTo(pr.x - 8, gy - 4); ctx.lineTo(pr.x - 14, gy - 12);
+          ctx.moveTo(pr.x + 7, gy - 5); ctx.lineTo(pr.x + 13, gy - 13);
           ctx.stroke();
           // Brote que asoma antes de salir del todo.
           ctx.fillStyle = "#4a3520";
           ctx.beginPath();
-          ctx.moveTo(pr.x - 6, gy); ctx.quadraticCurveTo(pr.x, gy - 18, pr.x + 6, gy);
+          ctx.moveTo(pr.x - 4, gy); ctx.quadraticCurveTo(pr.x, gy - 18, pr.x + 4, gy);
           ctx.closePath(); ctx.fill();
         } else {
           var grow = clamp((pr.age || 0) / 0.16, 0, 1);
@@ -5211,26 +5211,26 @@
           var sway = Math.sin(time * 1.7 + (pr.seed || 0)) * 3;
           // Montículo de tierra en la base.
           ctx.fillStyle = "#33241a";
-          ctx.beginPath(); ctx.ellipse(pr.x, gy - 2, 34, 8, 0, 0, 6.29); ctx.fill();
-          [[-23, 0.6, -9], [-12, 0.84, -4], [0, 1, 0], [12, 0.88, 5], [23, 0.64, 10]].forEach(function (sp) {
+          ctx.beginPath(); ctx.ellipse(pr.x, gy - 2, 20, 8, 0, 0, 6.29); ctx.fill();
+          [[-13, 0.6, -6], [-7, 0.84, -3], [0, 1, 0], [7, 0.88, 3], [13, 0.64, 6]].forEach(function (sp) {
             var bx = pr.x + sp[0], tipX = bx + sp[2] + sway * sp[1], tipY = gy - rh * sp[1];
-            var halfW = sp[1] === 1 ? 11 : 8;
+            var halfW = sp[1] === 1 ? 6 : 4.5;
             ctx.beginPath();
             ctx.moveTo(bx - halfW, gy);
             ctx.quadraticCurveTo(bx - halfW * 0.55 + sway * 0.4, gy - rh * sp[1] * 0.55, tipX, tipY);
             ctx.quadraticCurveTo(bx + halfW * 0.6 + sway * 0.4, gy - rh * sp[1] * 0.5, bx + halfW, gy);
             ctx.closePath();
             ctx.fillStyle = "#4a3520"; ctx.fill();
-            ctx.strokeStyle = "#17131f"; ctx.lineWidth = 3; ctx.stroke();
+            ctx.strokeStyle = "#17131f"; ctx.lineWidth = 2.2; ctx.stroke();
             // Veta clara a lo largo de la raíz.
-            ctx.strokeStyle = "rgba(214,178,128,0.5)"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+            ctx.strokeStyle = "rgba(214,178,128,0.5)"; ctx.lineWidth = 1.6; ctx.lineCap = "round";
             ctx.beginPath();
             ctx.moveTo(bx - halfW * 0.35, gy - 8);
             ctx.quadraticCurveTo(bx - halfW * 0.2 + sway * 0.4, gy - rh * sp[1] * 0.55, tipX - 2, tipY + rh * sp[1] * 0.18);
             ctx.stroke();
             // Punta morada brillante.
             ctx.fillStyle = "rgba(201,168,255,0.9)";
-            ctx.beginPath(); ctx.ellipse(tipX, tipY + 7, 3.4, 8, sp[2] * 0.02, 0, 6.29); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(tipX, tipY + 7, 2.2, 8, sp[2] * 0.02, 0, 6.29); ctx.fill();
           });
           // Espinas laterales de la raíz central.
           ctx.fillStyle = "#3d2a18";
@@ -5238,17 +5238,17 @@
             var dir = i % 2 ? 1 : -1;
             var sy = gy - rh * f, sx = pr.x + sway * f;
             ctx.beginPath();
-            ctx.moveTo(sx + dir * 5, sy);
-            ctx.lineTo(sx + dir * 19, sy - 11);
-            ctx.lineTo(sx + dir * 6, sy - 14);
+            ctx.moveTo(sx + dir * 3, sy);
+            ctx.lineTo(sx + dir * 12, sy - 11);
+            ctx.lineTo(sx + dir * 4, sy - 14);
             ctx.closePath(); ctx.fill();
           });
           // Hojas.
           ctx.fillStyle = "#8fce6a";
-          ctx.beginPath(); ctx.ellipse(pr.x + 13 + sway * 0.7, gy - rh * 0.78, 10, 5, -0.6, 0, 6.29); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(pr.x - 14 + sway * 0.5, gy - rh * 0.58, 9, 4.6, 0.6, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(pr.x + 8 + sway * 0.7, gy - rh * 0.78, 8, 4, -0.6, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(pr.x - 8 + sway * 0.5, gy - rh * 0.58, 7, 3.6, 0.6, 0, 6.29); ctx.fill();
           ctx.fillStyle = "#6fae4e";
-          ctx.beginPath(); ctx.ellipse(pr.x + 8 + sway * 0.9, gy - rh * 0.92, 8, 4, -0.9, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(pr.x + 5 + sway * 0.9, gy - rh * 0.92, 6, 3.2, -0.9, 0, 6.29); ctx.fill();
         }
       } else if (pr.kind === "needle") {
         // Aguijón de Vespera: punta oscura con franjas ámbar.
