@@ -623,7 +623,7 @@
       <div class="kicker">Tilia, la polilla de la miel</div>
       <h1 class="title">HOLLOW KNIGHT</h1>
       <div class="subtitle">Canto de Miel</div>
-      <p class="tagline">Tilia, la polilla de la miel, ha llegado a Melaria, el reino de la miel, con su palito de miel dorado. Melaria no es un camino recto: la puerta de la Ciudadela está sellada y los 3 sellos de campana duermen en lugares distintos, cada uno guardado por un boss. Explora en el orden que quieras, vence a los guardianes, encuentra atajos y derrota a Vespera. En modo normal, cada golpe de Vespera quita 2 máscaras.</p>
+      <p class="tagline">Tilia, la polilla de la miel, ha llegado a Melaria, el reino de la miel, con su palito de miel dorado. Melaria no es un camino recto: la puerta de la Ciudadela está sellada y los 3 sellos de campana duermen en lugares distintos, cada uno guardado por un boss. Explora en el orden que quieras, vence a los guardianes, encuentra atajos y derrota a Vespera. En Normal, Hard y Super Hardmode, <b>Florinda, Madre Raíz y el Tañedor aparecen al azar</b>: cada partida se reparten entre el Jardín, la Cripta y la Galería. Y ojo: <b>todos los bosses hacen 2 de daño</b> por golpe.</p>
       <div class="ornament"><span></span></div>
       <div class="modeButtons">
         <button class="btn" id="startBtn">Jugar</button>
@@ -631,7 +631,7 @@
         <button class="btn superBtn" id="superBtn">Super Hardmode</button>
         <button class="btn rushBtn" id="rushBtn">Boss Rush</button>
       </div>
-      <p class="modeNote">En <b>Hard Mode</b> los enemigos normales quitan <b>2</b> máscaras por golpe y los bosses quitan una máscara más que en normal.<br>
+      <p class="modeNote">En <b>Hard Mode</b> los enemigos normales quitan <b>2</b> máscaras por golpe. Los bosses hacen <b>2 de daño</b> en todos los modos.<br>
       En <b>Super Hardmode</b> es como Hard Mode, pero los enemigos y los bosses tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>. Marga, la coleccionista del refugio, cobra <b>×1,5</b> en vez de ×2.</p>
       <p class="modeNote rushNote">En <b>Boss Rush</b> peleas contra <b>5 bosses seguidos</b> en la arena, sin explorar: Florinda, Madre Raíz, el Tañedor, Vespera y, al final, <b>Vespera Amarga</b>. Empiezas con <b>6 máscaras</b> y la miel llena; al vencer a cada boss recuperas <b>2 máscaras</b> y toda la miel. No hay bancos ni tienda: solo tu palito y el cronómetro.</p>
       <div class="howto">
@@ -644,7 +644,7 @@
         <div><span class="dot">◆</span><span><b>Recoger</b> — los sellos, el Corazón de Miel y la Cucharilla no se agarran solos: acércate y pulsa <b>Recoger</b> (tecla E). El botón brilla cuando hay algo cerca</span></div>
         <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
         <div><span class="dot">◆</span><span><b>Fragmentos de coraza</b> — cada enemigo suelta <b>2</b> al caer. En el <b>Refugio de Detrás</b>, <b>Marga</b> te cambia <b>6 fragmentos por 15 gotas</b> o, por <b>10</b>, reinicia Melaria sin quitarte lo que ya conseguiste. En <b>Super Hardmode</b> cobra <b>×1,5</b>: 9 y 15 fragmentos</span></div>
-        <div><span class="dot">◆</span><span><b>Bosses</b> — cada sello lo guarda un boss: <b>Florinda</b> en el Jardín Colgante, <b>Madre Raíz</b> en la Cripta de Raíces y <b>el Tañedor</b> en la Galería de Campanas. Hasta que no lo venzas, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
+        <div><span class="dot">◆</span><span><b>Bosses</b> — en Normal, Hard y Super Hardmode, <b>Florinda</b>, <b>Madre Raíz</b> y <b>el Tañedor</b> aparecen <b>al azar</b>: cada partida guardan un sello distinto entre el Jardín Colgante, la Cripta de Raíces y la Galería de Campanas, así que nunca sabes quién te espera. <b>Todos los bosses hacen 2 de daño</b> por golpe, también Vespera. <b>Madre Raíz</b> viene bufeada: más vida, más rápida y brota más raíces. Hasta que no venzas al guardián, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
         <div><span class="dot">◆</span><span><b>Boss Rush</b> — los 5 bosses seguidos en la arena, con cronómetro. Entre boss y boss recuperas 2 máscaras y la miel</span></div>
         <div><span class="dot">◆</span><span><b>Bancos</b> — descansa para curarte y guardar tu avance</span></div>
         <div><span class="dot">◆</span><span><b>Explorar</b> — sube, baja, desvíate y mira también detrás de donde empiezas: hay sellos, atajos y tesoros fuera del camino. Sin los 3 sellos, la Ciudadela no se abre</span></div>
@@ -1223,20 +1223,18 @@
     shopSpeech.text = text;
     shopSpeech.t = secs || 4.6;
   }
-  // Hard Mode: los enemigos normales quitan 2 máscaras por golpe
-  // y cada boss quita una máscara más que en normal (Vespera: 3
-  // en vez de 2; Florinda y Madre Raíz: 2 en vez de 1). Las
-  // espinas no cambian. Super Hardmode: igual que Hard Mode en
-  // daño, pero los enemigos y los bosses tienen el doble de
+  // Hard Mode: los enemigos normales quitan 2 máscaras por golpe.
+  // Todos los bosses hacen 2 de daño en todos los modos (Normal,
+  // Hard, Super Hardmode y Boss Rush). Las espinas no cambian.
+  // Super Hardmode: igual que Hard Mode en daño, pero los
+  // enemigos y los bosses tienen el doble de
   // vida, la miel se recupera la mitad al golpear y untarte
   // cuesta 60 en vez de 40.
   var hardMode = false;
   var superMode = false;
   function enemyDamage() { return (hardMode || superMode) ? 2 : 1; }
   function bossDamage(b) {
-    b = b || boss;
-    if (!b) return (hardMode || superMode) ? 3 : 2;
-    return (hardMode || superMode) ? b.dmgHard : b.dmgNormal;
+    return 2; // todos los bosses hacen 2 de daño, siempre
   }
   function silkCost() { return superMode ? 60 : 40; }
   function healAmount() {
@@ -1287,21 +1285,32 @@
     };
   }
   /* ================= Bosses =================
-     Cada sello tiene su guardián: Florinda (Jardín), Madre Raíz
-     (Cripta) y el Tañedor (Galería). Vespera espera en la arena
-     de la Ciudadela. En Boss Rush los cuatro salen seguidos en
-     la arena y cierra Vespera Amarga, más rápida y con más vida. */
+     En Normal, Hard y Super Hardmode, Florinda, Madre Raíz y el
+     Tañedor aparecen al azar: cada partida nueva se reparten los
+     tres sellos (Jardín, Cripta y Galería) en orden aleatorio.
+     Vespera espera en la arena de la Ciudadela. En Boss Rush los
+     cuatro salen seguidos en la arena y cierra Vespera Amarga. */
+  var guardianOrder = ["florinda", "raiz", "tanedor"];
+  function shuffleGuardians() {
+    guardianOrder = ["florinda", "raiz", "tanedor"];
+    for (var i = guardianOrder.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = guardianOrder[i]; guardianOrder[i] = guardianOrder[j]; guardianOrder[j] = tmp;
+    }
+  }
   var BOSS_DEFS = {
     florinda: { name: "Florinda", title: "Reina del Jardín Colgante", hp: 12, w: 56, h: 72,
-      dmgNormal: 1, dmgHard: 2, stalkSpeed: 120, staggerAt: 5, rewardBeads: 10, rewardFragments: 4 },
-    raiz: { name: "Madre Raíz", title: "Corazón de la Cripta de Raíces", hp: 14, w: 72, h: 96,
-      dmgNormal: 1, dmgHard: 2, stalkSpeed: 58, staggerAt: 6, rewardBeads: 12, rewardFragments: 5 },
+      dmgNormal: 2, dmgHard: 2, stalkSpeed: 120, staggerAt: 5, rewardBeads: 10, rewardFragments: 4 },
+    // Madre Raíz bufeada: más grande, mucha más vida, más rápida,
+    // cuesta más aturdirla y suelta mejor botín.
+    raiz: { name: "Madre Raíz", title: "Corazón de la Cripta de Raíces", hp: 20, w: 80, h: 104,
+      dmgNormal: 2, dmgHard: 2, stalkSpeed: 80, staggerAt: 9, rewardBeads: 16, rewardFragments: 7 },
     tanedor: { name: "El Tañedor", title: "Campanero ciego de la Galería", hp: 16, w: 54, h: 88,
-      dmgNormal: 2, dmgHard: 3, stalkSpeed: 88, staggerAt: 6, rewardBeads: 14, rewardFragments: 5 },
+      dmgNormal: 2, dmgHard: 2, stalkSpeed: 88, staggerAt: 6, rewardBeads: 14, rewardFragments: 5 },
     vespera: { name: "Vespera", title: "Guardiana de la Ciudadela", hp: 20, w: 52, h: 88,
-      dmgNormal: 2, dmgHard: 3, stalkSpeed: 98, staggerAt: 7, rewardBeads: 14, rewardFragments: 6 },
+      dmgNormal: 2, dmgHard: 2, stalkSpeed: 98, staggerAt: 7, rewardBeads: 14, rewardFragments: 6 },
     vesperaAmarga: { name: "Vespera Amarga", title: "La miel que nadie quiso probar", hp: 26, w: 52, h: 88,
-      dmgNormal: 2, dmgHard: 3, stalkSpeed: 122, staggerAt: 8, rewardBeads: 20, rewardFragments: 8 }
+      dmgNormal: 2, dmgHard: 2, stalkSpeed: 122, staggerAt: 8, rewardBeads: 20, rewardFragments: 8 }
   };
   function makeBoss(kind, x, y, opts) {
     opts = opts || {};
@@ -1326,12 +1335,21 @@
     };
   }
   function freshBosses() {
-    return [
-      makeBoss("florinda", 1240, 48, { groundY: 120, minX: 700, maxX: 1420, sealPlace: "jardin", triggerDist: 410 }),
-      makeBoss("raiz", 620, 784, { groundY: 880, minX: 300, maxX: 1040, sealPlace: "cripta", triggerDist: 360 }),
-      makeBoss("tanedor", 3040, 32, { groundY: 120, minX: 2700, maxX: 3320, sealPlace: "galeria", triggerDist: 410 }),
-      makeBoss("vespera", 4920, 392, { groundY: 480, minX: 4462, maxX: 5240, final: true })
+    // Los tres guardianes se reparten los sellos según
+    // guardianOrder (aleatorio en cada partida nueva) y cada uno
+    // aparece en un punto al azar de su zona.
+    var spots = [
+      { sealPlace: "jardin", groundY: 120, homeX: 1240, minX: 700, maxX: 1420, triggerDist: 410 },
+      { sealPlace: "cripta", groundY: 880, homeX: 620, minX: 300, maxX: 1040, triggerDist: 360 },
+      { sealPlace: "galeria", groundY: 120, homeX: 3040, minX: 2700, maxX: 3320, triggerDist: 410 }
     ];
+    var list = spots.map(function (spot, i) {
+      var kind = guardianOrder[i];
+      var x = clamp(spot.homeX + rand(-110, 110), spot.minX, spot.maxX);
+      return makeBoss(kind, x, spot.groundY - BOSS_DEFS[kind].h, spot);
+    });
+    list.push(makeBoss("vespera", 4920, 392, { groundY: 480, minX: 4462, maxX: 5240, final: true }));
+    return list;
   }
   function newBoss() {
     return makeBoss("vespera", 4920, 392, { groundY: 480, minX: 4462, maxX: 5240, final: true });
@@ -1403,6 +1421,7 @@
     enemies = freshEnemies();
     beads = freshBeads();
     projectiles = []; particles = []; ghosts = [];
+    shuffleGuardians(); // jefes al azar en cada partida nueva
     bosses = freshBosses();
     boss = bosses[bosses.length - 1];
     bossesDefeated = 0; rushIdx = 0; rushIntermission = -1;
@@ -2429,8 +2448,8 @@
       return;
     }
     var pcx = p.x + 17, bcx = b.x + b.w / 2;
-    var phase2 = b.hp <= b.maxHp * (b.kind === "vesperaAmarga" ? 0.65 : 0.55);
-    var speedMul = (phase2 ? 1.35 : 1) * (b.kind === "vesperaAmarga" ? 1.18 : 1);
+    var phase2 = b.hp <= b.maxHp * ((b.kind === "vesperaAmarga" || b.kind === "raiz") ? 0.65 : 0.55);
+    var speedMul = (phase2 ? 1.35 : 1) * (b.kind === "vesperaAmarga" ? 1.18 : 1) * (b.kind === "raiz" ? 1.12 : 1);
     if (b.mode !== "swoop" && b.mode !== "dash") b.face = pcx > bcx ? 1 : -1;
     b.modeT -= dt;
 
@@ -2466,9 +2485,9 @@
           if (roll < 0.5) { b.mode = "swoopTell"; b.modeT = phase2 ? 0.42 : 0.55; }
           else { b.mode = "pollenTell"; b.modeT = phase2 ? 0.4 : 0.52; }
         } else if (b.kind === "raiz") {
-          if (dist < 260 && roll < 0.45) { b.mode = "telegraph"; b.modeT = phase2 ? 0.5 : 0.65; b.vx = 0; }
-          else if (roll < 0.78) { b.mode = "rootTell"; b.modeT = phase2 ? 0.5 : 0.65; b.vx = 0; }
-          else { b.mode = "leapTell"; b.modeT = phase2 ? 0.45 : 0.58; b.vx = 0; }
+          if (dist < 280 && roll < 0.4) { b.mode = "telegraph"; b.modeT = phase2 ? 0.42 : 0.55; b.vx = 0; }
+          else if (roll < 0.82) { b.mode = "rootTell"; b.modeT = phase2 ? 0.42 : 0.55; b.vx = 0; }
+          else { b.mode = "leapTell"; b.modeT = phase2 ? 0.4 : 0.52; b.vx = 0; }
         } else if (b.kind === "tanedor") {
           if (dist < 300 && roll < 0.42) { b.mode = "telegraph"; b.modeT = phase2 ? 0.48 : 0.6; b.vx = 0; }
           else if (roll < 0.78) { b.mode = "bellTell"; b.modeT = phase2 ? 0.45 : 0.58; b.vx = 0; }
@@ -2529,11 +2548,11 @@
       }
       if (b.modeT <= 0) {
         if (b.mode === "leapTell") {
-          b.mode = "leap"; b.modeT = 1.1; b.vy = b.kind === "raiz" ? -840 : -920;
-          b.vx = clamp((pcx - bcx) * 1.25, -460, 460);
+          b.mode = "leap"; b.modeT = 1.1; b.vy = b.kind === "raiz" ? -910 : -920;
+          b.vx = clamp((pcx - bcx) * 1.25, b.kind === "raiz" ? -560 : -460, b.kind === "raiz" ? 560 : 460);
           tone(300, 0.3, "sine", 0.06, 640);
         } else if (b.mode === "rootTell") {
-          b.mode = "roots"; b.modeT = 1.0; b.thrown = 0;
+          b.mode = "roots"; b.modeT = 1.15; b.thrown = 0;
           sfx.slam();
           cam.shake = Math.max(cam.shake, 7);
         } else if (b.mode === "bellTell") {
@@ -2545,14 +2564,14 @@
     } else if (b.mode === "roots") {
       // Madre Raíz hace brotar raíces bajo tus pies, una tras otra.
       b.vx = 0; b.vy += 1950 * dt;
-      var rootTotal = phase2 ? 4 : 3;
-      var shouldRoot = Math.floor((1.0 - b.modeT) / 0.24);
+      var rootTotal = phase2 ? 6 : 4;
+      var shouldRoot = Math.floor((1.15 - b.modeT) / 0.19);
       while (b.thrown < shouldRoot && b.thrown < rootTotal) {
         b.thrown++;
         projectiles.push({
           x: clamp(pcx + rand(-46, 46), b.minX + 30, b.maxX + b.w - 30),
           y: b.groundY, vx: 0, vy: 0, r: 16, kind: "root",
-          life: 0.95, warnT: 0.42, groundY: b.groundY, dmg: bossDamage(b)
+          life: 0.95, warnT: 0.36, groundY: b.groundY, dmg: bossDamage(b)
         });
         tone(140, 0.24, "sawtooth", 0.06, 70);
       }
@@ -2592,7 +2611,7 @@
       if (Math.random() < 0.6) burst(bcx - b.face * 30, b.groundY - 4, 2, "#e8b04b", 90, 0.35, 2.6, 60);
       if (b.modeT <= 0) {
         b.mode = "dash"; b.modeT = 0.38;
-        b.vx = b.face * (b.kind === "raiz" ? 540 : 640) * (phase2 ? 1.15 : 1) *
+        b.vx = b.face * (b.kind === "raiz" ? 660 : 640) * (phase2 ? 1.15 : 1) *
           (b.kind === "vesperaAmarga" ? 1.12 : 1);
         sfx.dash();
       }
@@ -2612,10 +2631,12 @@
             r: 13, kind: "wave", life: 1.3, groundY: b.groundY, dmg: bossDamage(b) });
         });
         if (b.kind === "raiz") {
-          // Su golpe también despierta raíces cerca de Tilia.
-          projectiles.push({ x: clamp(pcx, b.minX + 30, b.maxX + b.w - 30), y: b.groundY,
-            vx: 0, vy: 0, r: 16, kind: "root", life: 0.95, warnT: 0.42,
-            groundY: b.groundY, dmg: bossDamage(b) });
+          // Su golpe también despierta tres raíces alrededor de Tilia.
+          [-130, 0, 130].forEach(function (off) {
+            projectiles.push({ x: clamp(pcx + off, b.minX + 30, b.maxX + b.w - 30), y: b.groundY,
+              vx: 0, vy: 0, r: 16, kind: "root", life: 0.95, warnT: 0.36,
+              groundY: b.groundY, dmg: bossDamage(b) });
+          });
         }
       }
       if (b.modeT <= 0 && b.mode === "leap") { b.mode = "stalk"; b.modeT = 1.2; }
@@ -5338,7 +5359,7 @@
     { title: "Antes, Melaria cantaba",
       text: "Las campanas de la Ciudadela marcaban las horas, las cosechas y hasta los sueños. Cada panal del reino zumbaba con su canto y la miel brillaba en los canales, y nadie tenía que preguntarse qué hora era: <b>se escuchaba</b>." },
     { title: "Una noche, callaron",
-      text: "Nadie sabe por qué. Solo que <b>Vespera</b>, la guardiana de la Ciudadela, cerró la gran puerta y entregó sus <b>3 sellos de campana</b> a tres guardianes: <b>Florinda</b> en el Jardín, <b>Madre Raíz</b> en la Cripta y <b>el Tañedor</b> en la Galería. Desde entonces, Melaria duerme a medias." },
+      text: "Nadie sabe por qué. Solo que <b>Vespera</b>, la guardiana de la Ciudadela, cerró la gran puerta y entregó sus <b>3 sellos de campana</b> a tres guardianes —<b>Florinda</b>, <b>Madre Raíz</b> y <b>el Tañedor</b>— que desde entonces se reparten el Jardín, la Cripta y la Galería <b>al azar</b>: nadie sabe quién guarda cada sello. Desde entonces, Melaria duerme a medias." },
     { title: "Y llegó Tilia",
       text: "Una polilla de la miel con un <b>palito de miel dorado</b> y la costumbre de seguir el olor de la miel que nadie más huele. Ese olor la trajo hasta la Gruta Musgosa, justo detrás de donde todo empezó a callar." },
     { title: "Que vuelvan a cantar",
@@ -5393,8 +5414,8 @@
         : superMode
           ? "Enemigos y bosses: ×2 vida · daño como Hard · miel la mitad, untarte cuesta 60 · tienda al doble y sin miel espesa · Marga ×1,5"
           : hardMode
-            ? "Enemigos: 2 máscaras por golpe · los bosses quitan una máscara más · vence a los guardianes y reúne los 3 sellos"
-            : "Explora: cada sello lo guarda un boss y la Ciudadela necesita los 3", 3600);
+            ? "Enemigos: 2 máscaras por golpe · todos los bosses hacen 2 de daño · los guardianes aparecen al azar · reúne los 3 sellos"
+            : "Explora: los guardianes aparecen al azar en cada sello, todos los bosses hacen 2 de daño y la Ciudadela necesita los 3 sellos", 3600);
     zoneIdx = zoneAt(player.x + 17, player.y + 29);
     if (bossRush) sfx.boss();
   }
@@ -5468,9 +5489,9 @@
         ? "Boss Rush: vas por el boss " + fmtNum(rushIdx + 1) + " de " + fmtNum(RUSH_ORDER.length) +
           ". Al vencer a cada boss recuperas 2 máscaras y la miel. Tilia pliega las alas."
         : superMode
-          ? "Super Hardmode: enemigos y bosses tienen ×2 vida y quitan una máscara más; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble, no hay miel espesa y Marga cobra ×1,5. Tilia pliega las alas."
+          ? "Super Hardmode: enemigos y bosses tienen ×2 vida, todos los bosses hacen 2 de daño y los guardianes aparecen al azar; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble, no hay miel espesa y Marga cobra ×1,5. Tilia pliega las alas."
           : hardMode
-            ? "Hard Mode: los enemigos quitan 2 máscaras y los bosses quitan una máscara más que en normal. Tilia pliega las alas."
+            ? "Hard Mode: los enemigos quitan 2 máscaras, todos los bosses hacen 2 de daño y los guardianes aparecen al azar. Tilia pliega las alas."
             : "Tilia pliega las alas. Melaria no se mueve sin ti.";
       document.getElementById("pauseRushBtn").textContent =
         bossRush ? "Reiniciar Boss Rush" : "Boss Rush";
