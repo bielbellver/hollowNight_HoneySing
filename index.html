@@ -64,7 +64,7 @@
     border: 1px solid rgba(236,229,216,.55);
     background: rgba(10,12,20,.55); overflow: hidden;
   }
-  /* Marca cuánto cuesta untarte: 40 de miel, o 60 en Super Hardmode. */
+  /* Marca cuánto cuesta untarte: 40 de miel, o 60 en Súper Difícil. */
   #silkCostMark {
     position: absolute; top: 0; bottom: 0; left: 40%;
     width: 2px; margin-left: -1px; background: #5a3208;
@@ -369,11 +369,35 @@
     border-color: #ff2e4d; color: #ffe3e8;
     box-shadow: 0 6px 24px rgba(0,0,0,.8), 0 0 34px rgba(255,30,70,.55), inset 0 0 0 1px rgba(255,120,140,.35), inset 0 1px 0 rgba(255,255,255,.2);
   }
-  /* Boss Rush: dorado como la miel, para que se distinga de los modos de dificultad. */
+  /* Boss Rush: dorado como la miel, para que se distinga del modo Normal. */
   .btn.rushBtn {
     background: linear-gradient(180deg, #8a5c1d, #4a2c08);
     border-color: #ffd91a; color: #fff3cf;
     box-shadow: 0 6px 24px rgba(0,0,0,.75), 0 0 30px rgba(255,217,26,.45), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  /* Dos modos (Normal y Boss Rush), cada uno con las mismas tres
+     dificultades: Normal, Difícil y Súper Difícil. Los botones de
+     Boss Rush van en dorado y se oscurecen según la dificultad. */
+  .modeGroups { display: flex; flex-direction: column; gap: 4px; }
+  .modeGroupTitle {
+    font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .34em;
+    text-transform: uppercase; font-size: clamp(12px, 3vw, 14px);
+    color: #ece5d8; text-shadow: 0 2px 8px #000; margin-top: 18px;
+  }
+  .modeGroupTitle.rushTitle { color: #ffd91a; }
+  .modeButtons .btn.diffBtn {
+    margin-top: 10px; padding: 12px 24px; min-height: 48px;
+    font-size: clamp(13px, 3.4vw, 16px); letter-spacing: .16em;
+  }
+  .btn.rushHardBtn {
+    background: linear-gradient(180deg, #5c3a10, #2b1704);
+    border-color: #e8a13a; color: #ffe9b8;
+    box-shadow: 0 6px 24px rgba(0,0,0,.75), 0 0 30px rgba(232,161,58,.4), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn.rushSuperBtn {
+    background: linear-gradient(180deg, #2b1a05, #07030a);
+    border-color: #ffd91a; color: #fff3cf;
+    box-shadow: 0 6px 24px rgba(0,0,0,.85), 0 0 34px rgba(255,217,26,.5), inset 0 0 0 1px rgba(255,90,106,.45), inset 0 1px 0 rgba(255,255,255,.2);
   }
   .modeNote.rushNote { color: #f0e2b8; }
   .modeNote.rushNote b { color: #ffd91a; }
@@ -623,29 +647,42 @@
       <div class="kicker">Tilia, la polilla de la miel</div>
       <h1 class="title">HOLLOW KNIGHT</h1>
       <div class="subtitle">Canto de Miel</div>
-      <p class="tagline">Tilia, la polilla de la miel, ha llegado a Melaria, el reino de la miel, con su palito de miel dorado. Melaria no es un camino recto: la puerta de la Ciudadela está sellada y los 3 sellos de campana duermen en lugares distintos. Explora en el orden que quieras y encuentra atajos. Los bosses <b>no están repartidos por el mapa</b>: en Normal, Hard y Super Hardmode están <b>solo en la zona de bosses</b>, tras la Ciudadela, y el que te toque es <b>al azar</b> en cada partida: Florinda, Madre Raíz, el Tañedor o Vespera… o incluso <b>Vespera Amarga</b>, muy difícil de encontrar en Normal (<b>5%</b>), con probabilidad media en Hard Mode (<b>20%</b>) y mucho más fácil en Super Hardmode (<b>40%</b>). Y ojo: <b>todos los bosses hacen 2 de daño</b> por golpe (<b>3 en Super Hardmode</b>, donde todo hace una máscara más de daño).</p>
+      <p class="tagline">Tilia, la polilla de la miel, ha llegado a Melaria, el reino de la miel, con su palito de miel dorado. Hay <b>dos modos</b>: el <b>modo Normal</b>, para explorar Melaria en el orden que quieras, reunir los 3 sellos de campana y abrir la Ciudadela, y la <b>Boss Rush</b>, 5 bosses seguidos sin explorar. Los dos modos tienen las mismas <b>tres dificultades</b>: <b>Normal</b>, <b>Difícil</b> y <b>Súper Difícil</b>. En el modo Normal los bosses <b>no están repartidos por el mapa</b>: están <b>solo en la zona de bosses</b>, tras la Ciudadela, y el que te toque es <b>al azar</b> en cada partida: Florinda, Madre Raíz, el Tañedor o Vespera… o incluso <b>Vespera Amarga</b>, muy difícil de encontrar en Normal (<b>5%</b>), con probabilidad media en Difícil (<b>20%</b>) y mucho más fácil en Súper Difícil (<b>40%</b>). Y ojo: <b>todos los bosses hacen 2 de daño</b> por golpe (<b>3 en Súper Difícil</b>, donde todo hace una máscara más de daño).</p>
       <div class="ornament"><span></span></div>
-      <div class="modeButtons">
-        <button class="btn" id="startBtn">Jugar</button>
-        <button class="btn hardBtn" id="hardBtn">Hard Mode</button>
-        <button class="btn superBtn" id="superBtn">Super Hardmode</button>
-        <button class="btn rushBtn" id="rushBtn">Boss Rush</button>
+      <div class="modeGroups">
+        <div class="modeGroup">
+          <div class="modeGroupTitle">Modo Normal</div>
+          <div class="modeButtons">
+            <button class="btn diffBtn modePick" data-mode="normal" data-diff="normal">Normal</button>
+            <button class="btn diffBtn hardBtn modePick" data-mode="normal" data-diff="dificil">Difícil</button>
+            <button class="btn diffBtn superBtn modePick" data-mode="normal" data-diff="superDificil">Súper Difícil</button>
+          </div>
+        </div>
+        <div class="modeGroup">
+          <div class="modeGroupTitle rushTitle">Boss Rush</div>
+          <div class="modeButtons">
+            <button class="btn diffBtn rushBtn modePick" data-mode="rush" data-diff="normal">Normal</button>
+            <button class="btn diffBtn rushHardBtn modePick" data-mode="rush" data-diff="dificil">Difícil</button>
+            <button class="btn diffBtn rushSuperBtn modePick" data-mode="rush" data-diff="superDificil">Súper Difícil</button>
+          </div>
+        </div>
       </div>
-      <p class="modeNote">En <b>Hard Mode</b> los enemigos normales quitan <b>2</b> máscaras por golpe y los bosses hacen <b>2 de daño</b>.<br>
-      En <b>Super Hardmode</b> <b>todo hace una máscara más de daño</b> que en Hard Mode: los enemigos normales y <b>todos los bosses</b> (Florinda, Madre Raíz, el Tañedor, Vespera y Vespera Amarga, al tocarlos y con todos sus ataques) quitan <b>3 máscaras</b> por golpe, y las espinas quitan <b>2</b>. Además, los enemigos y los bosses tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>. Marga, la coleccionista del refugio, cobra <b>×1,5</b> en vez de ×2. Y ojo con el sorteo del boss: <b>Vespera Amarga</b> sale con un <b>5%</b> en Normal, un <b>20%</b> en Hard Mode y un <b>40%</b> en Super Hardmode.</p>
-      <p class="modeNote rushNote">En <b>Boss Rush</b> peleas contra <b>5 bosses seguidos</b> en la zona de bosses, sin explorar: Florinda, Madre Raíz, el Tañedor, Vespera y, al final, <b>Vespera Amarga</b>. Empiezas con <b>6 máscaras</b> y la miel llena; al vencer a cada boss recuperas <b>2 máscaras</b> y toda la miel. No hay bancos ni tienda: solo tu palito y el cronómetro.</p>
+      <p class="modeNote">En <b>Normal</b> los enemigos normales quitan <b>1</b> máscara por golpe y <b>todos los bosses hacen 2 de daño</b>.<br>
+      En <b>Difícil</b> los enemigos normales quitan <b>2</b> máscaras por golpe y los bosses siguen haciendo <b>2 de daño</b>.<br>
+      En <b>Súper Difícil</b> <b>todo hace una máscara más de daño</b> que en Difícil: los enemigos normales y <b>todos los bosses</b> (Florinda, Madre Raíz, el Tañedor, Vespera y Vespera Amarga, al tocarlos y con todos sus ataques) quitan <b>3 máscaras</b> por golpe, y las espinas quitan <b>2</b>. Además, los enemigos y los bosses tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>. Marga, la coleccionista del refugio, cobra <b>×1,5</b> en vez de ×2. Y ojo con el sorteo del boss en el modo Normal: <b>Vespera Amarga</b> sale con un <b>5%</b> en Normal, un <b>20%</b> en Difícil y un <b>40%</b> en Súper Difícil.</p>
+      <p class="modeNote rushNote">En <b>Boss Rush</b> peleas contra <b>5 bosses seguidos</b> en la zona de bosses, sin explorar: Florinda, Madre Raíz, el Tañedor, Vespera y, al final, <b>Vespera Amarga</b>. Empiezas con <b>6 máscaras</b> y la miel llena; al vencer a cada boss recuperas toda la miel y <b>2 máscaras en Normal</b> o solo <b>1 en Difícil y Súper Difícil</b>. En <b>Súper Difícil</b> los bosses quitan <b>3 máscaras</b>, tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> y untarte cuesta <b>60</b>. No hay bancos ni tienda: solo tu palito y el cronómetro.</p>
       <div class="howto">
         <div><span class="dot">◆</span><span><b>Moverse</b> — joystick (la inclinación marca la velocidad) o flechas / A D</span></div>
         <div><span class="dot">◆</span><span><b>Salto</b> — pulsa dos veces y Tilia aletea para el doble salto</span></div>
         <div><span class="dot">◆</span><span><b>Palito de miel</b> — ataca; al acertar, el golpe te echa bastante hacia atrás. Joystick abajo + palito en el aire: Tilia se impulsa hacia abajo en picado y rebota si acierta</span></div>
         <div><span class="dot">◆</span><span><b>Aleteo</b> — atraviesa el aire y esquiva golpes</span></div>
-        <div><span class="dot">◆</span><span><b>Untar</b> — úntate miel (40; 60 en Super Hardmode) para curarte 2 máscaras. Si agarras la <b>Cucharilla de Miel</b> escondida detrás del inicio, te curas <b>3</b> (en Super Hardmode no está)</span></div>
+        <div><span class="dot">◆</span><span><b>Untar</b> — úntate miel (40; 60 en Súper Difícil) para curarte 2 máscaras. Si agarras la <b>Cucharilla de Miel</b> escondida detrás del inicio, te curas <b>3</b> (en Súper Difícil no está)</span></div>
         <div><span class="dot">◆</span><span><b>Canto de Miel ½</b> — chorro de miel potente que atraviesa enemigos y hace 4 de daño, a cambio de la mitad de tu miel actual (necesitas al menos 40; tecla F). Solo sale en cruz — izquierda, derecha, arriba o abajo según inclines el joystick, nunca en diagonal. La marca clara de la barra enseña cuánta miel te quedará</span></div>
         <div><span class="dot">◆</span><span><b>Recoger</b> — los sellos, el Corazón de Miel y la Cucharilla no se agarran solos: acércate y pulsa <b>Recoger</b> (tecla E). El botón brilla cuando hay algo cerca</span></div>
-        <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
-        <div><span class="dot">◆</span><span><b>Fragmentos de coraza</b> — cada enemigo suelta <b>2</b> al caer. En el <b>Refugio de Detrás</b>, <b>Marga</b> te cambia <b>6 fragmentos por 15 gotas</b> o, por <b>10</b>, reinicia Melaria sin quitarte lo que ya conseguiste. En <b>Super Hardmode</b> cobra <b>×1,5</b>: 9 y 15 fragmentos</span></div>
-        <div><span class="dot">◆</span><span><b>Bosses</b> — en Normal, Hard y Super Hardmode los bosses están <b>solo en la zona de bosses</b>, tras la Ciudadela: <b>no hay ningún boss repartido por el mapa</b> ni guardando los sellos, así que los 3 sellos se agarran sin pelear con ningún boss (por el camino solo hay enemigos normales). Al entrar en la zona de bosses sale <b>un boss al azar</b>, distinto en cada partida: puede tocarte <b>Florinda</b>, <b>Madre Raíz</b>, <b>el Tañedor</b> o <b>Vespera</b>, y nunca sabes quién te espera hasta llegar. <b>Vespera Amarga</b> también entra en el sorteo: es muy difícil de encontrar en Normal (<b>5%</b> de probabilidad), tiene una probabilidad media en Hard Mode (<b>20%</b>) y es mucho más fácil que te toque en Super Hardmode (<b>40%</b>); si no sale ella, los otros cuatro se reparten el resto a partes iguales. <b>Todos los bosses hacen 2 de daño</b> por golpe —Florinda, Madre Raíz, el Tañedor, Vespera y Vespera Amarga, al tocarlos y con todos sus ataques (ondas, polen y aguijones)— y en <b>Super Hardmode hacen 3</b>, porque allí todo hace una máscara más de daño (los enemigos normales también quitan 3 y las espinas, 2). <b>Solo Vespera Amarga</b>, su segunda forma, al saltar hace la <b>onda 3 veces</b> seguidas y a mitad del dash lanza <b>3 aguijones</b> en abanico sin frenar; la Vespera normal no lo hace ni cuando le queda la mitad de la vida. <b>Madre Raíz</b> tiene <b>muchísima vida</b>, pero brota <b>pocas raíces</b> y son <b>más pequeñas</b>. Una vez brotadas, el <b>tronco no hace daño</b> y te <b>corta el paso</b> como un muro, pero la <b>punta pincha</b>: tocarla o apoyarte en ella te hace <b>2 de daño</b> (<b>3 en Super Hardmode</b>). Tienen <b>1 de vida</b> y duran <b>6 segundos</b> clavadas en el suelo: rómpelas a golpes con el palito (o rebotando en picado sobre ellas, o con el Canto de Miel), salta por encima sin tocar la punta o espera a que se replieguen solas. Si caes contra el boss, despiertas en el último banco y el boss se recupera, pero sigue siendo el mismo que te tocó en esa partida; los bancos no curan mientras peleas</span></div>
-        <div><span class="dot">◆</span><span><b>Boss Rush</b> — los 5 bosses seguidos en la zona de bosses, con cronómetro. Entre boss y boss recuperas 2 máscaras y la miel</span></div>
+        <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Súper Difícil</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
+        <div><span class="dot">◆</span><span><b>Fragmentos de coraza</b> — cada enemigo suelta <b>2</b> al caer. En el <b>Refugio de Detrás</b>, <b>Marga</b> te cambia <b>6 fragmentos por 15 gotas</b> o, por <b>10</b>, reinicia Melaria sin quitarte lo que ya conseguiste. En <b>Súper Difícil</b> cobra <b>×1,5</b>: 9 y 15 fragmentos</span></div>
+        <div><span class="dot">◆</span><span><b>Bosses</b> — en el modo Normal los bosses están <b>solo en la zona de bosses</b>, tras la Ciudadela: <b>no hay ningún boss repartido por el mapa</b> ni guardando los sellos, así que los 3 sellos se agarran sin pelear con ningún boss (por el camino solo hay enemigos normales). Al entrar en la zona de bosses sale <b>un boss al azar</b>, distinto en cada partida: puede tocarte <b>Florinda</b>, <b>Madre Raíz</b>, <b>el Tañedor</b> o <b>Vespera</b>, y nunca sabes quién te espera hasta llegar. <b>Vespera Amarga</b> también entra en el sorteo: es muy difícil de encontrar en Normal (<b>5%</b> de probabilidad), tiene una probabilidad media en Difícil (<b>20%</b>) y es mucho más fácil que te toque en Súper Difícil (<b>40%</b>); si no sale ella, los otros cuatro se reparten el resto a partes iguales. <b>Todos los bosses hacen 2 de daño</b> por golpe —Florinda, Madre Raíz, el Tañedor, Vespera y Vespera Amarga, al tocarlos y con todos sus ataques (ondas, polen y aguijones)— y en <b>Súper Difícil hacen 3</b>, porque allí todo hace una máscara más de daño (los enemigos normales también quitan 3 y las espinas, 2). <b>Solo Vespera Amarga</b>, su segunda forma, al saltar hace la <b>onda 3 veces</b> seguidas y a mitad del dash lanza <b>3 aguijones</b> en abanico sin frenar; la Vespera normal no lo hace ni cuando le queda la mitad de la vida. <b>Madre Raíz</b> tiene <b>muchísima vida</b>, pero brota <b>pocas raíces</b> y son <b>más pequeñas</b>. Una vez brotadas, el <b>tronco no hace daño</b> y te <b>corta el paso</b> como un muro, pero la <b>punta pincha</b>: tocarla o apoyarte en ella te hace <b>2 de daño</b> (<b>3 en Súper Difícil</b>). Tienen <b>1 de vida</b> y duran <b>6 segundos</b> clavadas en el suelo: rómpelas a golpes con el palito (o rebotando en picado sobre ellas, o con el Canto de Miel), salta por encima sin tocar la punta o espera a que se replieguen solas. Si caes contra el boss, despiertas en el último banco y el boss se recupera, pero sigue siendo el mismo que te tocó en esa partida; los bancos no curan mientras peleas</span></div>
+        <div><span class="dot">◆</span><span><b>Boss Rush</b> — los 5 bosses seguidos en la zona de bosses, con cronómetro, en Normal, Difícil o Súper Difícil, igual que el modo Normal. Entre boss y boss recuperas la miel y 2 máscaras en Normal, 1 en Difícil y Súper Difícil</span></div>
         <div><span class="dot">◆</span><span><b>Bancos</b> — descansa para curarte y guardar tu avance</span></div>
         <div><span class="dot">◆</span><span><b>Explorar</b> — sube, baja, desvíate y mira también detrás de donde empiezas: hay sellos, atajos y tesoros fuera del camino. Sin los 3 sellos, la Ciudadela no se abre</span></div>
         <div><span class="dot">◆</span><span><b>Mapa</b> — botón del mapa o tecla M, para ver qué lugares has descubierto</span></div>
@@ -675,8 +712,8 @@
       <div class="modeButtons">
         <button class="btn" id="resumeBtn">Seguir</button>
         <button class="btn ghost" id="restartBtn">Reiniciar</button>
-        <button class="btn hardBtn" id="modeSwitchBtn">Reiniciar en Hard Mode</button>
-        <button class="btn superBtn" id="modeSwitchBtn2">Reiniciar en Super Hardmode</button>
+        <button class="btn hardBtn" id="modeSwitchBtn">Reiniciar en Difícil</button>
+        <button class="btn superBtn" id="modeSwitchBtn2">Reiniciar en Súper Difícil</button>
         <button class="btn rushBtn" id="pauseRushBtn">Boss Rush</button>
       </div>
     </div>
@@ -1040,7 +1077,7 @@
       { type: "crawler", x: 4080, y: 438, w: 46, h: 42, hp: 4, dir: -1, min: 3980, max: 4340, speed: 95, t: rand(0, 9), flash: 0, dead: false, vx: 0, vy: 0 }
       // Cerca de la zona de bosses no hay enemigos voladores.
     ];
-    // Super Hardmode: cada enemigo aguanta el doble de golpes.
+    // Súper Difícil: cada enemigo aguanta el doble de golpes.
     if (superMode) list.forEach(function (e) { e.hp *= 2; });
     return list;
   }
@@ -1048,13 +1085,34 @@
   /* ================= State ================= */
   var state = "menu"; // menu | playing | paused | dead | won
   var player, enemies, beads, projectiles, particles, ghosts, boss, seals;
-  // Bosses: en Normal, Hard y Super Hardmode hay un solo boss,
-  // elegido al azar en cada partida, y está solo en la zona de
-  // bosses, tras la Ciudadela; por el mapa no hay ninguno. En
-  // Boss Rush salen cinco seguidos en esa misma zona. `boss`
-  // apunta siempre al boss de la pelea actual.
+  // Bosses: en el modo Normal hay un solo boss, elegido al azar
+  // en cada partida, y está solo en la zona de bosses, tras la
+  // Ciudadela; por el mapa no hay ninguno. En Boss Rush salen
+  // cinco seguidos en esa misma zona. `boss` apunta siempre al
+  // boss de la pelea actual.
   var bosses = [];
+  /* Dos modos y nada más: el modo Normal (explorar Melaria) y la
+     Boss Rush (5 bosses seguidos). Los dos tienen las mismas
+     tres dificultades: Normal, Difícil y Súper Difícil.
+     `hardMode` y `superMode` son el atajo interno de la
+     dificultad: Difícil y Súper Difícil respectivamente. */
+  var gameMode = "normal"; // "normal" | "rush"
+  var difficulty = "normal"; // "normal" | "dificil" | "superDificil"
   var bossRush = false;
+  var DIFF_LABEL = { normal: "Normal", dificil: "Difícil", superDificil: "Súper Difícil" };
+  var MODE_DIFFS = ["normal", "dificil", "superDificil"];
+  function diffLabel() { return DIFF_LABEL[difficulty]; }
+  function modeLabel() { return bossRush ? "Boss Rush" : "Modo Normal"; }
+  function applyModeDifficulty(mode, diff) {
+    gameMode = mode === "rush" ? "rush" : "normal";
+    difficulty = MODE_DIFFS.indexOf(diff) >= 0 ? diff : "normal";
+    bossRush = gameMode === "rush";
+    hardMode = difficulty === "dificil";
+    superMode = difficulty === "superDificil";
+  }
+  // Máscaras que recuperas entre boss y boss en la Boss Rush:
+  // 2 en Normal, solo 1 en Difícil y Súper Difícil.
+  function rushHeal() { return difficulty === "normal" ? 2 : 1; }
   var rushIdx = 0, rushIntermission = -1, bossesDefeated = 0;
   var RUSH_ORDER = ["florinda", "raiz", "tanedor", "vespera", "vesperaAmarga"];
   var cam = { x: 0, y: 0, shake: 0 };
@@ -1069,7 +1127,7 @@
   var heart = { x: 3250, y: 824 };
   // Cucharilla de Miel: objeto escondido en el Refugio de Detrás.
   // Al agarrarla, untarte cura 3 máscaras en lugar de 2.
-  // En Super Hardmode el objeto no está: el pedestal queda vacío.
+  // En Súper Difícil el objeto no está: el pedestal queda vacío.
   var dedalTaken = false;
   var dedal = { x: -1320, y: 366 };
   // Lo que dice Tilia en un bocadillo sobre su cabeza.
@@ -1077,20 +1135,20 @@
   function say(lines, secs) {
     speech.lines = lines; speech.dur = secs || 3.4; speech.t = speech.dur;
   }
-  // En Super Hardmode el pedestal está vacío: si intentas
+  // En Súper Difícil el pedestal está vacío: si intentas
   // recoger lo que no está, Tilia lo comenta (y cada vez dice
   // otra cosa).
   var dedalSpeechIdx = 0;
   var DEDAL_EMPTY_LINES = [
     ["¿Eh? Aquí había algo", "brillante… ¿o lo soñé?"],
     ["Vacío. Ni una gota.", "Ni una mota de polvo."],
-    ["Super Hardmode, ¿eh?", "Muy gracioso, Melaria."]
+    ["Súper Difícil, ¿eh?", "Muy gracioso, Melaria."]
   ];
   /* Marga, la coleccionista de corazas, vive en el Refugio de
      Detrás. Los enemigos sueltan fragmentos de coraza al caer y
      ella los acepta como pago: los cambia por gotas o reinicia
-     Melaria sin quitarte lo que ya conseguiste. En Super
-     Hardmode sus precios suben ×1,5, no ×2 como los de Bruno. */
+     Melaria sin quitarte lo que ya conseguiste. En Súper
+     Difícil sus precios suben ×1,5, no ×2 como los de Bruno. */
   var MARGA = { x: -1120, y: 480 };
   var shellFragments = 0;
   var corazaOpen = false;
@@ -1106,9 +1164,9 @@
      entre los estantes y los pedestales: cada objeto está en su
      sitio y se compra acercándose y pulsando Comprar. Bruno, un
      escarabajo tendero con gafas y bigote, atiende tras el
-     mostrador y tiene mucho que decir. En Super Hardmode todo
+     mostrador y tiene mucho que decir. En Súper Difícil todo
      cuesta el doble y la miel espesa está quitada: su pedestal
-     queda vacío. En Normal y Hard Mode la miel espesa cuesta
+     queda vacío. En Normal y Difícil la miel espesa cuesta
      50 gotas. Lo comprado se queda contigo aunque caigas;
      solo se pierde al reiniciar la partida. */
   var SHOP = { x: 520, y: 480 }; // puerta de la tienda, suelo de la Gruta
@@ -1143,10 +1201,10 @@
     for (var i = 0; i < SHOP_ITEMS.length; i++) if (SHOP_ITEMS[i].id === id) return SHOP_ITEMS[i];
     return null;
   }
-  // Super Hardmode: la tienda entera cuesta el doble.
+  // Súper Difícil: la tienda entera cuesta el doble.
   function shopPrice(item) { return superMode ? item.price * 2 : item.price; }
-  // …y la Miel espesa está quitada: en Super Hardmode su pedestal
-  // queda vacío y no se puede comprar. En los otros modos cuesta
+  // …y la Miel espesa está quitada: en Súper Difícil su pedestal
+  // queda vacío y no se puede comprar. En Normal y Difícil cuesta
   // 50 gotas.
   function shopItemAvailable(item) { return !(superMode && item.id === "thick"); }
   /* Diálogos de Bruno: saluda al entrar, comenta cada compra,
@@ -1164,11 +1222,11 @@
     rich: "¡Madre mía, cuántas gotas! Con eso te llevas el corazón extra y aún te sobra para un capricho.",
     poor: "Uy, vienes con los bolsillos ligeros. Date una vuelta por Melaria, recoge gotas brillantes y vuelve: te guardo el corazón.",
     allOwned: "¡Mi mejor clienta! Ya te has llevado todo lo bueno de la tienda. Solo me queda rellenarte la miel cuando quieras.",
-    superMode: "Super Hardmode, ¿eh? Valiente… Pues ojo: aquí todo cuesta el doble y de miel espesa ni rastro. No me mires así, que Vespera me cobra el alquiler en aguijones.",
+    superMode: "Súper Difícil, ¿eh? Valiente… Pues ojo: aquí todo cuesta el doble y de miel espesa ni rastro. No me mires así, que Vespera me cobra el alquiler en aguijones.",
     noThick: [
-      "¿La miel espesa? En Super Hardmode no hay ni una gota, polilla. El pedestal se queda vacío.",
+      "¿La miel espesa? En Súper Difícil no hay ni una gota, polilla. El pedestal se queda vacío.",
       "Esa miel no la vendo aquí… porque no tengo. Vespera se quedó hasta la cuchara.",
-      "Ni lo mires: en Super Hardmode la miel espesa ha desaparecido de mi tienda."
+      "Ni lo mires: en Súper Difícil la miel espesa ha desaparecido de mi tienda."
     ],
     talk: [
       "¿Sabías que este cuerno mío levantó una vez una campana entera? Bueno… casi. La campana ganó.",
@@ -1225,24 +1283,26 @@
     shopSpeech.text = text;
     shopSpeech.t = secs || 4.6;
   }
-  // Daño que recibe Tilia, por modo:
+  // Daño que recibe Tilia, por dificultad (la misma en el modo
+  // Normal y en la Boss Rush):
   // - Normal: enemigos 1, todos los bosses 2, espinas 1.
-  // - Hard Mode: enemigos 2, todos los bosses 2, espinas 1.
-  // - Super Hardmode: TODO hace una máscara más de daño que en
-  //   Hard Mode: enemigos 3, TODOS los bosses 3 (Florinda,
-  //   Madre Raíz —también la punta de sus raíces—, el Tañedor,
+  // - Difícil: enemigos 2, todos los bosses 2, espinas 1.
+  // - Súper Difícil: TODO hace una máscara más de daño que en
+  //   Difícil: enemigos 3, TODOS los bosses 3 (Florinda, Madre
+  //   Raíz —también la punta de sus raíces—, el Tañedor,
   //   Vespera y Vespera Amarga; al tocarlos y con todos sus
   //   ataques: ondas, polen y aguijones) y espinas 2.
-  // - Boss Rush: bosses 2, como en Normal.
-  // Además, en Super Hardmode los enemigos y los bosses tienen
-  // el doble de vida, la miel se recupera la mitad al golpear y
-  // untarte cuesta 60 en vez de 40.
+  // Además, en Súper Difícil los enemigos y los bosses tienen el
+  // doble de vida, la miel se recupera la mitad al golpear y
+  // untarte cuesta 60 en vez de 40. En la Boss Rush, Difícil y
+  // Súper Difícil solo te devuelven 1 máscara entre boss y boss
+  // (en Normal, 2).
   var hardMode = false;
   var superMode = false;
   function enemyDamage() { return superMode ? 3 : hardMode ? 2 : 1; }
   function bossDamage(b) {
     // Cada boss lleva su daño en BOSS_DEFS (dmgNormal / dmgHard /
-    // dmgSuper) y todos valen lo mismo: 2, y 3 en Super Hardmode.
+    // dmgSuper) y todos valen lo mismo: 2, y 3 en Súper Difícil.
     // Sin boss (punta de raíz, proyectil suelto) vale la regla
     // general, que es la misma para todos.
     if (superMode) return (b && b.dmgSuper) || 3;
@@ -1252,9 +1312,9 @@
   function hazardDamage() { return superMode ? 2 : 1; } // espinas y caídas
   function silkCost() { return superMode ? 60 : 40; }
   function healAmount() {
-    // 2 de base, +1 con la Cucharilla de Miel (que en Super
-    // Hardmode no está) y +1 con la Miel espesa de la tienda
-    // (que en Super Hardmode tampoco está).
+    // 2 de base, +1 con la Cucharilla de Miel y +1 con la Miel
+    // espesa de la tienda (en Súper Difícil no está ninguna de
+    // las dos).
     return 2 + ((dedalTaken && !superMode) ? 1 : 0) +
       ((shopOwned.thick && !superMode) ? 1 : 0);
   }
@@ -1299,16 +1359,17 @@
     };
   }
   /* ================= Bosses =================
-     En Normal, Hard y Super Hardmode los bosses están solo en
+     En el modo Normal los bosses están solo en
      la zona de bosses, tras la Ciudadela: ninguno está
      repartido por el mapa ni guarda ningún sello. En cada
      partida nueva sale un boss al azar de entre Florinda,
      Madre Raíz, el Tañedor y Vespera, y ese es el boss de la
      partida (si caes o Marga reinicia Melaria, sigue siendo el
      mismo). Vespera Amarga también entra en el sorteo, pero su
-     probabilidad depende del modo: muy difícil de encontrar en
-     Normal (5%), probabilidad media en Hard Mode (20%) y mucho
-     más fácil en Super Hardmode (40%); si no sale ella, los
+     probabilidad depende de la dificultad: muy difícil de
+encontrar en
+     Normal (5%), probabilidad media en Difícil (20%) y mucho
+     más fácil en Súper Difícil (40%); si no sale ella, los
      otros cuatro se reparten el resto a partes iguales. En Boss
      Rush los cuatro salen seguidos en la zona de bosses y
      cierra Vespera Amarga. */
@@ -1325,7 +1386,7 @@
     florinda: { name: "Florinda", title: "Reina del Jardín Colgante", hp: 12, w: 56, h: 72,
       dmgNormal: 2, dmgHard: 2, dmgSuper: 3, stalkSpeed: 120, staggerAt: 5, rewardBeads: 10, rewardFragments: 4 },
     // Madre Raíz: más grande y con muchísima vida (28, el doble
-    // en Super Hardmode), a cambio de brotar pocas raíces y más
+    // en Súper Difícil), a cambio de brotar pocas raíces y más
     // pequeñas. Cuesta más aturdirla y suelta mejor botín.
     raiz: { name: "Madre Raíz", title: "Corazón de la Cripta de Raíces", hp: 28, w: 80, h: 104,
       dmgNormal: 2, dmgHard: 2, dmgSuper: 3, stalkSpeed: 80, staggerAt: 9, rewardBeads: 16, rewardFragments: 7 },
@@ -1373,7 +1434,7 @@
   }
   function bossBarLabel(b) {
     if (bossRush) return b.name + " · " + fmtNum(rushIdx + 1) + "/" + fmtNum(RUSH_ORDER.length);
-    return b.name + (superMode ? " · Super Hardmode" : hardMode ? " · Hard" : "");
+    return b.name + (superMode ? " · Súper Difícil" : hardMode ? " · Difícil" : "");
   }
   function activateBoss(b) {
     if (!b || b.active || b.dead) return;
@@ -1490,7 +1551,7 @@
   var powerBtn = document.getElementById("btnPower");
   var pickupBtn = document.getElementById("btnPickup");
   // Lo más cercano que Tilia puede agarrar ahora mismo (o el
-  // pedestal vacío en Super Hardmode). Nada se recoge solo:
+  // pedestal vacío en Súper Difícil). Nada se recoge solo:
   // hay que pulsar el botón de Recoger estando cerca.
   function nearestPickup() {
     if (!player || player.dead || state !== "playing") return null;
@@ -1509,7 +1570,7 @@
       consider("shopExit", SHOP_ROOM.doorX, SHOP_ROOM.floor - 34, null, 84);
       consider("shopTalk", SHOP_ROOM.brunoX, SHOP_ROOM.floor - 58, null, 108);
       SHOP_ITEMS.forEach(function (item) {
-        // En Super Hardmode la miel espesa no está: su pedestal
+        // En Súper Difícil la miel espesa no está: su pedestal
         // vacío se puede mirar, pero no comprar.
         consider(shopItemAvailable(item) ? "shopItem" : "shopEmpty",
           item.x, SHOP_ROOM.floor - 44, null, 84, item);
@@ -1569,11 +1630,12 @@
     dedalBadge.style.display = dedalTaken ? "block" : "none";
     objectiveEl.innerHTML = bossRush
       ? 'Boss Rush <b class="rush">' + fmtNum(Math.min(rushIdx + 1, RUSH_ORDER.length)) + "/" +
-        fmtNum(RUSH_ORDER.length) + "</b>" + (boss ? " · " + boss.name : "")
+        fmtNum(RUSH_ORDER.length) + '</b> · <b class="rush">' + diffLabel() + "</b>" +
+        (boss ? " · " + boss.name : "")
       : "Sellos <b>" + fmtNum(sealsGot) + "/3</b> · Lugares <b>" +
-        fmtNum(discoveredCount()) + "/" + fmtNum(ZONES.length) + "</b>" +
-        (superMode ? ' · <b class="super">Super Hardmode</b>'
-          : hardMode ? ' · <b class="hard">Hard Mode</b>' : "");
+        fmtNum(discoveredCount()) + "/" + fmtNum(ZONES.length) + "</b> · " +
+        (superMode ? '<b class="super">Súper Difícil</b>'
+          : hardMode ? '<b class="hard">Difícil</b>' : "<b>Normal</b>");
     silkFill.style.width = clamp(player.silk, 0, 100) + "%";
     silkBar.classList.toggle("ready", player.silk >= silkCost() && player.hp < player.maxHp);
     silkCostMark.style.left = silkCost() + "%";
@@ -1871,7 +1933,7 @@
         if (state === "playing") {
           state = "dead";
           document.getElementById("deathText").textContent = bossRush
-            ? "La zona de bosses se queda en silencio… pero Tilia siempre vuelve a encenderse. La Boss Rush empieza de cero."
+            ? "La zona de bosses se queda en silencio… pero Tilia siempre vuelve a encenderse. La Boss Rush en " + diffLabel() + " empieza de cero."
             : "Pero Tilia siempre vuelve a encenderse. Despiertas en el último banco.";
           document.getElementById("respawnBtn").textContent =
             bossRush ? "Reintentar Boss Rush" : "Despertar";
@@ -1883,7 +1945,7 @@
     }
   }
   function gainSilk(n) {
-    // Super Hardmode: cada golpe recupera la mitad de miel.
+    // Súper Difícil: cada golpe recupera la mitad de miel.
     player.silk = clamp(player.silk + (superMode ? n / 2 : n), 0, 100);
     updateHUD();
   }
@@ -1971,13 +2033,16 @@
         if (rushIdx >= RUSH_ORDER.length - 1) {
           winTimer = 2.1;
         } else {
-          // Respiro entre bosses: 2 máscaras y la miel llena.
+          // Respiro entre bosses: la miel llena y 2 máscaras en
+          // Normal, solo 1 en Difícil y Súper Difícil.
           rushIntermission = 2.8;
-          player.hp = Math.min(player.maxHp, player.hp + 2);
+          player.hp = Math.min(player.maxHp, player.hp + rushHeal());
           player.silk = 100;
           sfx.heal();
           showToast("¡" + b.name + " ha caído!",
-            "Recuperas 2 máscaras y la miel · el siguiente boss viene…", 2600);
+            "Recuperas " + fmtNum(rushHeal()) +
+            (rushHeal() === 1 ? " máscara" : " máscaras") +
+            " y la miel · el siguiente boss viene…", 2600);
         }
       } else {
         gateClosed = false;
@@ -2373,7 +2438,7 @@
       }
     });
 
-    // Enemy contact (1 máscara en Normal, 2 en Hard, 3 en Super Hardmode)
+    // Enemy contact (1 máscara en Normal, 2 en Difícil, 3 en Súper Difícil)
     enemies.forEach(function (e) {
       if (!e.dead && overlap(p, e)) damagePlayer(enemyDamage(), e.x + e.w / 2);
     });
@@ -2433,14 +2498,14 @@
       } else if (grab && grab.kind === "shopItem") {
         buyShopItem(grab.item.id);
       } else if (grab && grab.kind === "shopEmpty") {
-        // Super Hardmode: la miel espesa está quitada y el
+        // Súper Difícil: la miel espesa está quitada y el
         // pedestal queda vacío. Bruno lo explica.
         brunoSay(brunoPick("noThick", BRUNO.noThick), 5.2);
-        showToast("Miel espesa", "En Super Hardmode no hay: el pedestal está vacío.", 2800);
+        showToast("Miel espesa", "En Súper Difícil no hay: el pedestal está vacío.", 2800);
         sfx.denied();
         burst(grab.x, grab.y + 16, 10, "#b8ad92", 90, 0.6, 2.6, 160);
       } else if (grab && grab.kind === "empty") {
-        // Super Hardmode: la Cucharilla no está y el pedestal queda
+        // Súper Difícil: la Cucharilla no está y el pedestal queda
         // vacío. Si vas a recogerlo, Tilia dice algo.
         say(DEDAL_EMPTY_LINES[dedalSpeechIdx % DEDAL_EMPTY_LINES.length], 3.6);
         dedalSpeechIdx++;
@@ -2470,7 +2535,7 @@
       zoneIdx = zi;
       updateHUD();
       if (!anyBossActive()) {
-        // En Super Hardmode el Refugio de Detrás sí existe y se
+        // En Súper Difícil el Refugio de Detrás sí existe y se
         // puede entrar; lo que no está es la Cucharilla de Miel.
         var zoneSub = (ZONES[zi].id === "detras" && superMode && !dedalTaken)
           ? "Detrás de donde despertaste · el pedestal está vacío"
@@ -2985,7 +3050,8 @@
           document.getElementById("statRosaries").textContent = fmtNum(rosaries);
           document.getElementById("statDeaths").textContent = fmtNum(deaths);
           document.getElementById("winKicker").textContent =
-            bossRush ? "Boss Rush superada" : "La Ciudadela canta";
+            bossRush ? "Boss Rush · " + diffLabel() + " superada"
+              : "La Ciudadela canta · " + diffLabel();
           document.getElementById("winTitle").textContent =
             bossRush ? "¡Campeona de la zona de bosses!" : "¡Victoria!";
           document.getElementById("winText").textContent = bossRush
@@ -3868,7 +3934,7 @@
       ctx.strokeStyle = "rgba(23,19,31,0.6)"; ctx.lineWidth = 1.8; ctx.stroke();
       if (!owned && available) drawShopItemIcon(item, item.x, floor - 66);
       else if (!available) {
-        // Pedestal vacío en Super Hardmode: una equis donde
+        // Pedestal vacío en Súper Difícil: una equis donde
         // estaría la miel espesa.
         ctx.strokeStyle = "rgba(184,173,146,0.85)"; ctx.lineWidth = 4;
         ctx.lineCap = "round";
@@ -3886,7 +3952,7 @@
         ctx.lineTo(item.x + 15, floor - 74);
         ctx.stroke();
       }
-      // Etiqueta: en Super Hardmode se ve el precio viejo y el
+      // Etiqueta: en Súper Difícil se ve el precio viejo y el
       // doble; la miel espesa quitada pone «No hay».
       var price = shopPrice(item);
       var tag = owned ? "Tuyo ✓"
@@ -3919,10 +3985,10 @@
       // Nombre y efecto del objeto que tienes delante
       if (isNear) {
         var lines = !available
-          ? [item.name, "En Super Hardmode no hay", "El pedestal está vacío"]
+          ? [item.name, "En Súper Difícil no hay", "El pedestal está vacío"]
           : [item.name, item.short,
             owned ? "Ya es tuyo"
-              : fmtNum(price) + " gotas" + (superMode ? " · Super Hardmode: el doble" : "") +
+              : fmtNum(price) + " gotas" + (superMode ? " · Súper Difícil: el doble" : "") +
                 " · tienes " + fmtNum(rosaries)];
         ctx.font = "700 17px Cinzel, serif";
         var bw = ctx.measureText(lines[0]).width;
@@ -4104,7 +4170,7 @@
 
   function drawCucharilla() {
     if (dedal.x < cam.x - 90 || dedal.x > cam.x + VW + 90) return;
-    // Pedestal de piedra sobre la repisa: en Super Hardmode queda
+    // Pedestal de piedra sobre la repisa: en Súper Difícil queda
     // vacío, porque allí la Cucharilla no está.
     ctx.fillStyle = "#4a3a42";
     ctx.beginPath();
@@ -5588,7 +5654,7 @@
     { title: "Antes, Melaria cantaba",
       text: "Las campanas de la Ciudadela marcaban las horas, las cosechas y hasta los sueños. Cada panal del reino zumbaba con su canto y la miel brillaba en los canales, y nadie tenía que preguntarse qué hora era: <b>se escuchaba</b>." },
     { title: "Una noche, callaron",
-      text: "Nadie sabe por qué. Solo que la gran puerta de la Ciudadela se cerró y sus <b>3 sellos de campana</b> quedaron escondidos en el Jardín, la Cripta y la Galería. Y los bosses de Melaria —<b>Florinda</b>, <b>Madre Raíz</b>, <b>el Tañedor</b>, la propia <b>Vespera</b> y, escondida entre las sombras, <b>Vespera Amarga</b>— se encerraron en la <b>zona de bosses</b>, tras la Ciudadela: por el resto del mapa no hay ninguno, y cuando alguien llega a su zona sale <b>uno al azar</b> a pelear. A Vespera Amarga casi nadie la ha visto en una partida normal; cuanto más duro es el modo, más fácil es que sea ella quien salga. Desde entonces, Melaria duerme a medias." },
+      text: "Nadie sabe por qué. Solo que la gran puerta de la Ciudadela se cerró y sus <b>3 sellos de campana</b> quedaron escondidos en el Jardín, la Cripta y la Galería. Y los bosses de Melaria —<b>Florinda</b>, <b>Madre Raíz</b>, <b>el Tañedor</b>, la propia <b>Vespera</b> y, escondida entre las sombras, <b>Vespera Amarga</b>— se encerraron en la <b>zona de bosses</b>, tras la Ciudadela: por el resto del mapa no hay ninguno, y cuando alguien llega a su zona sale <b>uno al azar</b> a pelear. A Vespera Amarga casi nadie la ha visto jugando en Normal; cuanto más dura es la dificultad, más fácil es que sea ella quien salga. Desde entonces, Melaria duerme a medias." },
     { title: "Y llegó Tilia",
       text: "Una polilla de la miel con un <b>palito de miel dorado</b> y la costumbre de seguir el olor de la miel que nadie más huele. Ese olor la trajo hasta la Gruta Musgosa, justo detrás de donde todo empezó a callar." },
     { title: "Que vuelvan a cantar",
@@ -5597,9 +5663,9 @@
   var loreIdx = 0;
   function lorePages() {
     var pages = LORE.slice();
-    if (superMode) pages.push({ title: "Super Hardmode",
+    if (superMode) pages.push({ title: "Súper Difícil",
       text: "En esta Melaria <b>todo hace una máscara más de daño</b> —enemigos y <b>todos los bosses</b> quitan <b>3 máscaras</b> por golpe— y todo aguanta el doble, la miel escasea, ni siquiera la <b>Cucharilla de Miel</b> te espera detrás del inicio… y Bruno cobra <b>el doble</b> en su tienda, donde además <b>no hay miel espesa</b>. Marga, en el refugio, cobra <b>×1,5</b> por sus fragmentos. Y <b>Vespera Amarga</b> sale en el sorteo del boss con un <b>40%</b> de probabilidad: aquí es mucho más fácil encontrársela. Buena suerte, Tilia." });
-    else if (hardMode) pages.push({ title: "Hard Mode",
+    else if (hardMode) pages.push({ title: "Difícil",
       text: "En esta Melaria cada golpe pesa el doble, el boss de la zona de bosses no perdona y <b>Vespera Amarga</b> ya no es tan rara: sale en el sorteo con un <b>20%</b> de probabilidad. Tilia lo sabe. Aun así, <b>despliega las alas</b>." });
     return pages;
   }
@@ -5637,9 +5703,11 @@
     hideOverlays();
     input.jumpPressed = input.attackPressed = input.dashPressed =
       input.bindPressed = input.powerPressed = input.pickupPressed = false;
-    showToast(bossRush ? "Boss Rush" : superMode ? "Super Hardmode" : hardMode ? "Hard Mode" : "Gruta Musgosa",
+    showToast(modeLabel() + " · " + diffLabel(),
       bossRush
-        ? "5 bosses seguidos en la zona de bosses · empiezas con 6 máscaras y la miel llena · al vencer a cada boss recuperas 2 máscaras"
+        ? "5 bosses seguidos en la zona de bosses · empiezas con 6 máscaras y la miel llena · al vencer a cada boss recuperas " +
+          fmtNum(rushHeal()) + (rushHeal() === 1 ? " máscara" : " máscaras") + " y la miel" +
+          (superMode ? " · los bosses quitan 3, tienen ×2 vida, la miel se recupera la mitad y untarte cuesta 60" : "")
         : superMode
           ? "Todo hace +1 máscara de daño: enemigos y todos los bosses quitan 3, espinas 2 · ×2 vida · Vespera Amarga sale con un 40% · miel la mitad, untarte cuesta 60 · tienda al doble y sin miel espesa · Marga ×1,5"
           : hardMode
@@ -5648,17 +5716,15 @@
     zoneIdx = zoneAt(player.x + 17, player.y + 29);
     if (bossRush) sfx.boss();
   }
-  function startGame(mode, withLore) {
+  function startGame(mode, diff, withLore) {
     ensureAudio();
-    // Con "normal", "hard", "super" o "rush" se elige modo; sin
-    // argumento (reiniciar, jugar otra vez) se mantiene el modo
-    // anterior. La intro de lore solo sale al empezar desde el
-    // menú, y nunca en Boss Rush: a la zona de bosses, directa.
-    if (typeof mode === "string") {
-      hardMode = mode === "hard";
-      superMode = mode === "super";
-      bossRush = mode === "rush";
-    }
+    // Hay dos modos ("normal" y "rush") y tres dificultades
+    // ("normal", "dificil" y "superDificil"), las mismas en los
+    // dos modos. Sin argumentos (reiniciar, jugar otra vez) se
+    // mantienen el modo y la dificultad anteriores. La intro de
+    // lore solo sale al empezar desde el menú, y nunca en Boss
+    // Rush: a la zona de bosses, directa.
+    if (typeof mode === "string") applyModeDifficulty(mode, diff);
     resetGame();
     // De pie en el suelo tras la intro, no flotando.
     player.y = 422; player.grounded = true;
@@ -5680,7 +5746,7 @@
       // En Boss Rush, caer significa empezar la rush de cero
       // (las caídas se siguen contando).
       var falls = deaths;
-      startGame("rush");
+      startGame("rush", difficulty);
       deaths = falls;
       updateHUD();
       return;
@@ -5716,36 +5782,43 @@
     if (state === "playing") {
       state = "paused";
       document.getElementById("pauseText").textContent = bossRush
-        ? "Boss Rush: vas por el boss " + fmtNum(rushIdx + 1) + " de " + fmtNum(RUSH_ORDER.length) +
-          ". Al vencer a cada boss recuperas 2 máscaras y la miel. Tilia pliega las alas."
+        ? "Boss Rush · " + diffLabel() + ": vas por el boss " + fmtNum(rushIdx + 1) +
+          " de " + fmtNum(RUSH_ORDER.length) + ". Al vencer a cada boss recuperas " +
+          fmtNum(rushHeal()) + (rushHeal() === 1 ? " máscara" : " máscaras") +
+          " y la miel" +
+          (superMode ? "; los bosses quitan 3 máscaras, tienen ×2 vida, la miel se recupera la mitad y untarte cuesta 60" : "") +
+          ". Tilia pliega las alas."
         : superMode
-          ? "Super Hardmode: todo hace una máscara más de daño (enemigos y todos los bosses quitan 3, espinas 2), enemigos y bosses tienen ×2 vida, el boss solo está en la zona de bosses, al azar, y Vespera Amarga sale con un 40% de probabilidad; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble, no hay miel espesa y Marga cobra ×1,5. Tilia pliega las alas."
+          ? "Modo Normal · Súper Difícil: todo hace una máscara más de daño (enemigos y todos los bosses quitan 3, espinas 2), enemigos y bosses tienen ×2 vida, el boss solo está en la zona de bosses, al azar, y Vespera Amarga sale con un 40% de probabilidad; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble, no hay miel espesa y Marga cobra ×1,5. Tilia pliega las alas."
           : hardMode
-            ? "Hard Mode: los enemigos quitan 2 máscaras, todos los bosses hacen 2 de daño, el boss solo está en la zona de bosses, al azar, y Vespera Amarga sale con un 20% de probabilidad. Tilia pliega las alas."
-            : "Tilia pliega las alas. Melaria no se mueve sin ti. El boss te espera solo en la zona de bosses, será uno al azar y Vespera Amarga es muy difícil de encontrar en Normal (5%).";
-      document.getElementById("pauseRushBtn").textContent =
-        bossRush ? "Reiniciar Boss Rush" : "Boss Rush";
-      var alternatives = bossRush ? ["normal", "super"]
-        : superMode ? ["normal", "hard"]
-        : hardMode ? ["normal", "super"] : ["hard", "super"];
-      var labels = {
-        normal: "Reiniciar en Normal",
-        hard: "Reiniciar en Hard Mode",
-        super: "Reiniciar en Super Hardmode"
-      };
+            ? "Modo Normal · Difícil: los enemigos quitan 2 máscaras, todos los bosses hacen 2 de daño, el boss solo está en la zona de bosses, al azar, y Vespera Amarga sale con un 20% de probabilidad. Tilia pliega las alas."
+            : "Modo Normal · Normal: Tilia pliega las alas. Melaria no se mueve sin ti. El boss te espera solo en la zona de bosses, será uno al azar y Vespera Amarga es muy difícil de encontrar en Normal (5%).";
+      // Cambiar de modo manteniendo la dificultad, o reiniciar en
+      // el mismo modo con una de las otras dos dificultades.
+      var otherMode = bossRush ? "normal" : "rush";
+      var rushBtn = document.getElementById("pauseRushBtn");
+      rushBtn.textContent = (bossRush ? "Modo Normal" : "Boss Rush") + " · " + diffLabel();
+      rushBtn.dataset.mode = otherMode;
+      rushBtn.dataset.diff = difficulty;
+      rushBtn.className = "btn " + (bossRush ? "ghost" : "rushBtn");
+      var alternatives = MODE_DIFFS.filter(function (d) { return d !== difficulty; });
       ["modeSwitchBtn", "modeSwitchBtn2"].forEach(function (id, i) {
         var btn = document.getElementById(id);
-        btn.textContent = labels[alternatives[i]];
-        btn.dataset.mode = alternatives[i];
-        btn.className = "btn " + (alternatives[i] === "super" ? "superBtn"
-          : alternatives[i] === "hard" ? "hardBtn" : "ghost");
+        btn.textContent = "Reiniciar en " + DIFF_LABEL[alternatives[i]];
+        btn.dataset.mode = gameMode;
+        btn.dataset.diff = alternatives[i];
+        btn.className = "btn " + (bossRush
+          ? (alternatives[i] === "superDificil" ? "rushSuperBtn"
+            : alternatives[i] === "dificil" ? "rushHardBtn" : "rushBtn")
+          : (alternatives[i] === "superDificil" ? "superBtn"
+            : alternatives[i] === "dificil" ? "hardBtn" : "ghost"));
       });
       showOverlay("pauseOverlay");
     }
     else if (state === "paused") { state = "playing"; hideOverlays(); }
   }
   function primaryAction() {
-    if (state === "menu") startGame("normal", true);
+    if (state === "menu") startGame("normal", "normal", true);
     else if (state === "won") startGame();
     else if (state === "dead") respawn();
     else if (state === "paused") togglePause();
@@ -5767,7 +5840,7 @@
     document.getElementById("mapCucharilla").classList.toggle("got", dedalTaken);
     if (bossRush) {
       document.getElementById("mapObjective").textContent =
-        "Boss Rush: 5 bosses seguidos en la zona de bosses. Vas por el " +
+        "Boss Rush · " + diffLabel() + ": 5 bosses seguidos en la zona de bosses. Vas por el " +
         fmtNum(Math.min(rushIdx + 1, RUSH_ORDER.length)) + " de " + fmtNum(RUSH_ORDER.length) + ".";
       var rushLines = RUSH_ORDER.map(function (kind, i) {
         var def = BOSS_DEFS[kind];
@@ -5775,7 +5848,9 @@
         if (i === rushIdx) return "<div>◆ " + def.name + " — " + def.title + " (ahora)</div>";
         return "<div>○ " + def.name + " — " + def.title + "</div>";
       });
-      rushLines.push('<div class="got">◆ Al vencer a cada boss recuperas 2 máscaras y toda la miel</div>');
+      rushLines.push('<div class="got">◆ Al vencer a cada boss recuperas ' +
+        fmtNum(rushHeal()) + (rushHeal() === 1 ? " máscara" : " máscaras") +
+        " y toda la miel</div>");
       document.getElementById("mapSeals").innerHTML = rushLines.join("");
       return;
     }
@@ -5798,9 +5873,9 @@
       ? '<div class="got">✓ Boss de la zona de bosses vencido: era ' + mapBoss.name + "</div>"
       : mapBoss && bossStarted
         ? '<div class="got">◆ En la zona de bosses te ha tocado ' + mapBoss.name + "</div>"
-        : "<div>○ En la zona de bosses, tras la Ciudadela, te espera un boss al azar: Florinda, Madre Raíz, el Tañedor, Vespera… o Vespera Amarga (" + fmtNum(Math.round(amargaChance() * 100)) + "% en este modo)</div>");
+        : "<div>○ En la zona de bosses, tras la Ciudadela, te espera un boss al azar: Florinda, Madre Raíz, el Tañedor, Vespera… o Vespera Amarga (" + fmtNum(Math.round(amargaChance() * 100)) + "% en " + diffLabel() + ")</div>");
     lines.push(superMode
-      ? "<div>○ En Super Hardmode la Cucharilla de Miel no está detrás del inicio</div>"
+      ? "<div>○ En Súper Difícil la Cucharilla de Miel no está detrás del inicio</div>"
       : dedalTaken
         ? '<div class="got">✓ Cucharilla de Miel del Refugio de Detrás: untarte cura 3</div>'
         : (discovered.detras
@@ -5812,12 +5887,12 @@
           ? "<div>○ Algo late al fondo de la Colmena Sumergida</div>"
           : "<div>○ Algo late en un lugar sin descubrir</div>"));
     lines.push('<div class="got">◆ Marga, en el Refugio de Detrás: cambia fragmentos de coraza por gotas o reinicia Melaria sin quitarte lo conseguido' +
-      (superMode ? " · Super Hardmode ×1,5" : "") +
+      (superMode ? " · Súper Difícil ×1,5" : "") +
       " · llevas " + fmtNum(shellFragments) + " fragmentos</div>");
     lines.push('<div class="got">◆ Puesto de Bruno, en la Gruta Musgosa: entra y muévete entre los estantes' +
       (shopOwned.heart ? " · corazón extra ya comprado"
         : " · corazón extra por " + fmtNum(shopPrice(shopItem("heart"))) + " gotas" +
-          (superMode ? " (Super Hardmode: el doble)" : "")) + "</div>");
+          (superMode ? " (Súper Difícil: el doble)" : "")) + "</div>");
     document.getElementById("mapSeals").innerHTML = lines.join("");
   }
 
@@ -5892,7 +5967,7 @@
     ensureAudio();
     if (!shopItemAvailable(item)) {
       brunoSay(brunoPick("noThick", BRUNO.noThick), 5.2);
-      showToast(item.name, "En Super Hardmode no hay: el pedestal está vacío.", 2800);
+      showToast(item.name, "En Súper Difícil no hay: el pedestal está vacío.", 2800);
       sfx.denied();
       return;
     }
@@ -5912,7 +5987,7 @@
     if (rosaries < price) {
       brunoSay(brunoPick("noMoney", BRUNO.noMoney) +
         " Te faltan " + fmtNum(price - rosaries) + " gotas para eso" +
-        (superMode ? " (en Super Hardmode cuesta el doble: " + fmtNum(price) + ")." : "."));
+        (superMode ? " (en Súper Difícil cuesta el doble: " + fmtNum(price) + ")." : "."));
       showToast(item.name, "Cuesta " + fmtNum(price) + " gotas y tienes " + fmtNum(rosaries) +
         ": te faltan " + fmtNum(price - rosaries) + ".", 3000);
       sfx.denied();
@@ -5957,7 +6032,7 @@
     if (!text) {
       if (corazaVisits <= 1) {
         text = "Soy Marga, coleccionista de corazas. Los enemigos sueltan fragmentos al caer: tráemelos y te doy gotas, o reinicio Melaria sin quitarte lo que ya conseguiste." +
-          (superMode ? " En Super Hardmode cobro ×1,5, no el doble. Bruno es el caro." : "");
+          (superMode ? " En Súper Difícil cobro ×1,5, no el doble. Bruno es el caro." : "");
       } else if (shellFragments >= resetCost) {
         text = "Hueles a coraza recién caída, polilla. Puedes cambiarla por gotas… o pedirme que Melaria vuelva a empezar sin perder tus tesoros.";
       } else if (shellFragments >= exchangeCost) {
@@ -5978,12 +6053,12 @@
     document.getElementById("corazaExchangeDetail").textContent =
       "Pagas " + fmtNum(exchangeCost) + " fragmentos y recibes " +
       fmtNum(CORAZA_EXCHANGE_REWARD) + " gotas" +
-      (superMode ? " · Super Hardmode ×1,5 (antes " + fmtNum(CORAZA_EXCHANGE_COST) + ")" : "") +
+      (superMode ? " · Súper Difícil ×1,5 (antes " + fmtNum(CORAZA_EXCHANGE_COST) + ")" : "") +
       (shellFragments < exchangeCost
         ? " · te faltan " + fmtNum(exchangeCost - shellFragments) : "") + ".";
     document.getElementById("corazaResetDetail").textContent =
       "Pagas " + fmtNum(resetCost) + " fragmentos y todo vuelve a empezar, menos lo que ya conseguiste" +
-      (superMode ? " · Super Hardmode ×1,5 (antes " + fmtNum(CORAZA_RESET_COST) + ")" : "") +
+      (superMode ? " · Súper Difícil ×1,5 (antes " + fmtNum(CORAZA_RESET_COST) + ")" : "") +
       (shellFragments < resetCost
         ? " · te faltan " + fmtNum(resetCost - shellFragments) : "") + ".";
     updateHUD();
@@ -6105,11 +6180,16 @@
   }
   document.getElementById("mapBtn").addEventListener("click", toggleMap);
   document.getElementById("mapCloseBtn").addEventListener("click", toggleMap);
-  document.getElementById("startBtn").addEventListener("click", function () { startGame("normal", true); });
-  document.getElementById("hardBtn").addEventListener("click", function () { startGame("hard", true); });
-  document.getElementById("superBtn").addEventListener("click", function () { startGame("super", true); });
-  document.getElementById("rushBtn").addEventListener("click", function () { startGame("rush"); });
-  document.getElementById("pauseRushBtn").addEventListener("click", function () { startGame("rush"); });
+  // Menú: dos modos (Normal y Boss Rush), cada uno con Normal,
+  // Difícil y Súper Difícil. El lore solo sale en el modo Normal.
+  document.querySelectorAll(".modePick").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      startGame(btn.dataset.mode, btn.dataset.diff, btn.dataset.mode === "normal");
+    });
+  });
+  document.getElementById("pauseRushBtn").addEventListener("click", function () {
+    startGame(this.dataset.mode || "rush", this.dataset.diff || difficulty);
+  });
   document.getElementById("loreNextBtn").addEventListener("click", nextLore);
   document.getElementById("loreSkipBtn").addEventListener("click", endLore);
   document.getElementById("lorePanel").addEventListener("click", function (e) {
@@ -6119,8 +6199,12 @@
   document.getElementById("respawnBtn").addEventListener("click", respawn);
   document.getElementById("resumeBtn").addEventListener("click", togglePause);
   document.getElementById("restartBtn").addEventListener("click", function () { startGame(); });
-  document.getElementById("modeSwitchBtn").addEventListener("click", function () { startGame(this.dataset.mode || "hard"); });
-  document.getElementById("modeSwitchBtn2").addEventListener("click", function () { startGame(this.dataset.mode || "super"); });
+  document.getElementById("modeSwitchBtn").addEventListener("click", function () {
+    startGame(this.dataset.mode || gameMode, this.dataset.diff || "dificil");
+  });
+  document.getElementById("modeSwitchBtn2").addEventListener("click", function () {
+    startGame(this.dataset.mode || gameMode, this.dataset.diff || "superDificil");
+  });
   document.getElementById("pauseBtn").addEventListener("click", function () { ensureAudio(); togglePause(); });
   document.getElementById("soundBtn").addEventListener("click", function () {
     ensureAudio();
