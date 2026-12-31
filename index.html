@@ -670,7 +670,7 @@
       <p class="modeNote">En <b>Normal</b> los enemigos normales quitan <b>1</b> máscara por golpe y <b>todos los bosses hacen 2 de daño</b>.<br>
       En <b>Difícil</b> los enemigos normales quitan <b>2</b> máscaras por golpe y los bosses siguen haciendo <b>2 de daño</b>.<br>
       En <b>Súper Difícil</b> <b>todo hace una máscara más de daño</b> que en Difícil: los enemigos normales y <b>todos los bosses</b> (Florinda, Madre Raíz, el Tañedor, Vespera y Vespera Amarga, al tocarlos y con todos sus ataques) quitan <b>3 máscaras</b> por golpe, y las espinas quitan <b>2</b>. Además, los enemigos y los bosses tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>. Marga, la coleccionista del refugio, cobra <b>×1,5</b> en vez de ×2. Y ojo con el sorteo del boss en el modo Normal: <b>Vespera Amarga</b> sale con un <b>5%</b> en Normal, un <b>20%</b> en Difícil y un <b>40%</b> en Súper Difícil.</p>
-      <p class="modeNote rushNote">En <b>Boss Rush</b> peleas contra <b>5 bosses seguidos</b> en la zona de bosses, sin explorar: Florinda, Madre Raíz, el Tañedor, Vespera y, al final, <b>Vespera Amarga</b>. Empiezas con <b>6 máscaras</b> y la miel llena; al vencer a cada boss recuperas toda la miel y <b>2 máscaras en Normal</b> o solo <b>1 en Difícil y Súper Difícil</b>. En <b>Súper Difícil</b> los bosses quitan <b>3 máscaras</b>, tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> y untarte cuesta <b>60</b>. No hay bancos ni tienda: solo tu palito y el cronómetro.</p>
+      <p class="modeNote rushNote">En <b>Boss Rush</b> peleas contra <b>5 bosses seguidos</b> en la zona de bosses, sin explorar: Florinda, Madre Raíz, el Tañedor, Vespera y, al final, <b>Vespera Amarga</b>. Empiezas con <b>(6+1) máscaras</b> y la miel llena; al vencer a cada boss recuperas toda la miel y <b>2 máscaras en Normal</b> o solo <b>1 en Difícil y Súper Difícil</b>. En <b>Súper Difícil</b> los bosses quitan <b>3 máscaras</b>, tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> y untarte cuesta <b>60</b>. No hay bancos ni tienda: solo tu palito y el cronómetro.</p>
       <div class="howto">
         <div><span class="dot">◆</span><span><b>Moverse</b> — joystick (la inclinación marca la velocidad) o flechas / A D</span></div>
         <div><span class="dot">◆</span><span><b>Salto</b> — pulsa dos veces y Tilia aletea para el doble salto</span></div>
@@ -1515,7 +1515,7 @@ encontrar en
     document.getElementById("bossName").textContent = boss ? boss.name : "Boss";
     document.getElementById("bossBar").classList.remove("show");
     if (bossRush) {
-      // Boss Rush: directo a la zona de bosses, con 6 máscaras y la miel
+      // Boss Rush: directo a la zona de bosses, con (6+1) máscaras y la miel
       // llena. Sin sellos que buscar ni bancos donde descansar.
       enemies = [];
       beads = beads.filter(function (bd) { return bd.x > 4400; });
@@ -1523,7 +1523,7 @@ encontrar en
       sealsGot = 3;
       discovered = { arena: true };
       player.x = 4620; player.y = 422; player.face = 1; player.grounded = true;
-      player.maxHp = 6; player.hp = 6; player.silk = 100;
+      player.maxHp = 7; player.hp = 7; player.silk = 100;
       spawn = { x: 4620, y: 422 };
       zoneIdx = zoneAt(player.x + 17, player.y + 29);
       cam.x = clamp(player.x + 17 - VW / 2, 4400 - VW * 0.32, Math.max(4400 - VW * 0.32, WORLD_W - VW));
@@ -5705,7 +5705,7 @@ encontrar en
       input.bindPressed = input.powerPressed = input.pickupPressed = false;
     showToast(modeLabel() + " · " + diffLabel(),
       bossRush
-        ? "5 bosses seguidos en la zona de bosses · empiezas con 6 máscaras y la miel llena · al vencer a cada boss recuperas " +
+        ? "5 bosses seguidos en la zona de bosses · empiezas con " + fmtNum(player.maxHp) + " máscaras y la miel llena · al vencer a cada boss recuperas " +
           fmtNum(rushHeal()) + (rushHeal() === 1 ? " máscara" : " máscaras") + " y la miel" +
           (superMode ? " · los bosses quitan 3, tienen ×2 vida, la miel se recupera la mitad y untarte cuesta 60" : "")
         : superMode
