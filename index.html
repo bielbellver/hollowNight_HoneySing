@@ -644,7 +644,7 @@
         <div><span class="dot">◆</span><span><b>Recoger</b> — los sellos, el Corazón de Miel y la Cucharilla no se agarran solos: acércate y pulsa <b>Recoger</b> (tecla E). El botón brilla cuando hay algo cerca</span></div>
         <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
         <div><span class="dot">◆</span><span><b>Fragmentos de coraza</b> — cada enemigo suelta <b>2</b> al caer. En el <b>Refugio de Detrás</b>, <b>Marga</b> te cambia <b>6 fragmentos por 15 gotas</b> o, por <b>10</b>, reinicia Melaria sin quitarte lo que ya conseguiste. En <b>Super Hardmode</b> cobra <b>×1,5</b>: 9 y 15 fragmentos</span></div>
-        <div><span class="dot">◆</span><span><b>Bosses</b> — en Normal, Hard y Super Hardmode, <b>Florinda</b>, <b>Madre Raíz</b> y <b>el Tañedor</b> aparecen <b>al azar</b>: cada partida guardan un sello distinto entre el Jardín Colgante, la Cripta de Raíces y la Galería de Campanas, así que nunca sabes quién te espera. <b>Todos los bosses hacen 2 de daño</b> por golpe, también Vespera. <b>Madre Raíz</b> viene bufeada: más vida, más rápida y brota más raíces. Hasta que no venzas al guardián, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
+        <div><span class="dot">◆</span><span><b>Bosses</b> — en Normal, Hard y Super Hardmode, <b>Florinda</b>, <b>Madre Raíz</b> y <b>el Tañedor</b> aparecen <b>al azar</b>: cada partida guardan un sello distinto entre el Jardín Colgante, la Cripta de Raíces y la Galería de Campanas, así que nunca sabes quién te espera. <b>Todos los bosses hacen 2 de daño</b> por golpe, también Vespera. <b>Madre Raíz</b> viene bufeada: más vida, más rápida y brota más raíces. Sus raíces son <b>enormes y larguísimas</b> y tienen <b>1 de vida</b>: se quedan clavadas en el suelo <b>sin replegarse solas</b>, así que si las quieres quitar, <b>golpéalas</b> con el palito (o rebota en picado sobre ellas, o deshazlas con el Canto de Miel). Hasta que no venzas al guardián, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
         <div><span class="dot">◆</span><span><b>Boss Rush</b> — los 5 bosses seguidos en la arena, con cronómetro. Entre boss y boss recuperas 2 máscaras y la miel</span></div>
         <div><span class="dot">◆</span><span><b>Bancos</b> — descansa para curarte y guardar tu avance</span></div>
         <div><span class="dot">◆</span><span><b>Explorar</b> — sube, baja, desvíate y mira también detrás de donde empiezas: hay sellos, atajos y tesoros fuera del camino. Sin los 3 sellos, la Ciudadela no se abre</span></div>
@@ -1390,6 +1390,11 @@
     b.hp = b.maxHp; b.active = false; b.mode = "stalk"; b.modeT = 0.9;
     b.sinceStagger = 0; b.thrown = 0; b.summoned = false; b.flash = 0;
     enemies = enemies.filter(function (e) { return e.summonedBy !== b.kind; });
+    // Las raíces de Madre Raíz solo se retiran solas aquí, cuando
+    // el combate se resetea por alejarte (o al caer ella).
+    if (b.kind === "raiz") {
+      projectiles = projectiles.filter(function (pr) { return pr.kind !== "root"; });
+    }
     if (boss === b) document.getElementById("bossBar").classList.remove("show");
   }
   // Saca al siguiente boss de la Boss Rush en la arena.
@@ -1961,6 +1966,63 @@
     }
   }
 
+  /* Raíces de Madre Raíz: enormes y muchísimo más largas que
+     antes. Brotan del suelo y se quedan clavadas
+     indefinidamente, sin temporizador: no se repliegan solas.
+     Tienen 1 de vida, así que para quitarlas hay que
+     golpearlas con el palito (también vale rebotar en picado
+     sobre ellas o deshacerlas con el Canto de Miel). Solo
+     desaparecen solas al terminar el combate o si Madre Raíz
+     se resetea por alejarte. Que te golpeen a ti no las quita. */
+  var ROOT_H = 310, ROOT_W = 66, ROOT_WARN = 0.42, ROOT_MAX = 8;
+  function rootBox(pr) {
+    return { x: pr.x - ROOT_W / 2, y: pr.groundY - ROOT_H, w: ROOT_W, h: ROOT_H };
+  }
+  function spawnRoot(b, x) {
+    var lo = b.minX + 40, hi = b.maxX + b.w - 40;
+    var roots = projectiles.filter(function (pr) {
+      return pr.kind === "root" && pr.hp > 0;
+    });
+    // Tope de raíces vivas a la vez. Al llegar, no brota ninguna
+    // más: ninguna raíz se repliega sola para hacer sitio, así
+    // que si quieres espacio, a golpearlas.
+    if (roots.length >= ROOT_MAX) return;
+    // Que no broten dos raíces pegadas: se busca el hueco libre
+    // más cercano al punto pedido; si no hay, no brota.
+    var offsets = [0, 112, -112, 224, -224, 336, -336, 448, -448, 560, -560, 672, -672];
+    var placed = null;
+    for (var i = 0; i < offsets.length && placed === null; i++) {
+      var cand = clamp(x + offsets[i], lo, hi);
+      var free = true;
+      for (var j = 0; j < roots.length; j++) {
+        if (Math.abs(roots[j].x - cand) < 92) { free = false; break; }
+      }
+      if (free) placed = cand;
+    }
+    if (placed === null) return;
+    projectiles.push({
+      x: placed, y: b.groundY, vx: 0, vy: 0, r: ROOT_W / 2, kind: "root",
+      hp: 1, age: 0,
+      warnT: ROOT_WARN, warnTotal: ROOT_WARN, erupted: false,
+      groundY: b.groundY, dmg: bossDamage(b), seed: Math.random() * 6.28
+    });
+  }
+  function hitRoot(pr, dmg, opts) {
+    opts = opts || {};
+    if (pr.hp <= 0) return;
+    pr.hp -= dmg || stickDamage();
+    sfx.hit();
+    tone(160, 0.22, "sawtooth", 0.08, 60);
+    if (!opts.noSilk) gainSilk(12);
+    if (!opts.noRecoil) applyRecoil();
+    burst(pr.x, pr.groundY - ROOT_H * 0.45, 22, "#8fce6a", 300, 0.7, 4, 500);
+    burst(pr.x, pr.groundY - ROOT_H * 0.3, 18, "#6b4a2a", 260, 0.8, 4.4, 650);
+    burst(pr.x, pr.groundY - 30, 14, "#9a7fc9", 220, 0.6, 3.6, 420);
+    cam.shake = Math.max(cam.shake, 3.5);
+    // Si su vida llega a cero, updateProjectiles la retira: es la
+    // única forma de quitar una raíz durante el combate.
+  }
+
   /* ================= Update ================= */
   function updatePlayer(dt) {
     var p = player;
@@ -2132,6 +2194,14 @@
           hitEnemy(e);
         }
       });
+      // Las raíces de Madre Raíz tienen 1 de vida: un golpe y fuera.
+      projectiles.forEach(function (pr) {
+        if (pr.kind === "root" && pr.hp > 0 && pr.warnT <= 0 &&
+            pr.lastSwing !== p.swingId && overlap(rect, rootBox(pr))) {
+          pr.lastSwing = p.swingId;
+          hitRoot(pr);
+        }
+      });
       bosses.forEach(function (b) {
         if (b.active && !b.dead && b.lastSwing !== p.swingId && overlap(rect, b)) {
           b.lastSwing = p.swingId;
@@ -2150,6 +2220,14 @@
         if (!e.dead && e.lastSwing !== p.swingId && overlap(diveRect, e)) {
           e.lastSwing = p.swingId;
           hitEnemy(e);
+        }
+      });
+      // En picado también puedes rebotar sobre una raíz y partirla.
+      projectiles.forEach(function (pr) {
+        if (pr.kind === "root" && pr.hp > 0 && pr.warnT <= 0 &&
+            pr.lastSwing !== p.swingId && overlap(diveRect, rootBox(pr))) {
+          pr.lastSwing = p.swingId;
+          hitRoot(pr);
         }
       });
       if (p.diveT > 0) bosses.forEach(function (b) {
@@ -2568,11 +2646,7 @@
       var shouldRoot = Math.floor((1.15 - b.modeT) / 0.19);
       while (b.thrown < shouldRoot && b.thrown < rootTotal) {
         b.thrown++;
-        projectiles.push({
-          x: clamp(pcx + rand(-46, 46), b.minX + 30, b.maxX + b.w - 30),
-          y: b.groundY, vx: 0, vy: 0, r: 16, kind: "root",
-          life: 0.95, warnT: 0.36, groundY: b.groundY, dmg: bossDamage(b)
-        });
+        spawnRoot(b, pcx + rand(-46, 46));
         tone(140, 0.24, "sawtooth", 0.06, 70);
       }
       if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = rand(1.0, 1.6) / speedMul; }
@@ -2631,12 +2705,9 @@
             r: 13, kind: "wave", life: 1.3, groundY: b.groundY, dmg: bossDamage(b) });
         });
         if (b.kind === "raiz") {
-          // Su golpe también despierta tres raíces alrededor de Tilia.
-          [-130, 0, 130].forEach(function (off) {
-            projectiles.push({ x: clamp(pcx + off, b.minX + 30, b.maxX + b.w - 30), y: b.groundY,
-              vx: 0, vy: 0, r: 16, kind: "root", life: 0.95, warnT: 0.36,
-              groundY: b.groundY, dmg: bossDamage(b) });
-          });
+          // Su golpe también despierta tres raíces gigantes
+          // alrededor de Tilia, que se quedan hasta que las golpea.
+          [-150, 0, 150].forEach(function (off) { spawnRoot(b, pcx + off); });
         }
       }
       if (b.modeT <= 0 && b.mode === "leap") { b.mode = "stalk"; b.modeT = 1.2; }
@@ -2675,22 +2746,37 @@
 
   function updateProjectiles(dt) {
     projectiles = projectiles.filter(function (pr) {
-      pr.life -= dt;
       if (pr.kind === "root") {
-        // Raíz de Madre Raíz: primero se marca el suelo, luego brota.
+        // Raíz gigante de Madre Raíz: primero se marca el suelo,
+        // luego brota altísima y se queda clavada indefinidamente.
+        // No tiene temporizador: solo sale de aquí si su vida
+        // llega a cero a golpes (el fin del combate o el reseteo
+        // del boss la limpian desde fuera). Que te golpee a ti no
+        // la quita.
+        if (pr.hp <= 0) return false;
         pr.warnT -= dt;
-        if (pr.warnT > 0 && Math.random() < 0.8) {
-          burst(pr.x + rand(-14, 14), pr.groundY - 2, 2, "#9a7fc9", 70, 0.35, 2.6, 240);
-        }
-        var rootBox = { x: pr.x - 15, y: pr.groundY - 96, w: 30, h: 96 };
-        if (pr.warnT <= 0 && state === "playing" && !player.dead && overlap(rootBox, player)) {
-          if (player.dashT <= 0 && player.iframes <= 0) {
-            damagePlayer(pr.dmg || 1, pr.x);
-            return false;
+        if (pr.warnT > 0) {
+          if (Math.random() < 0.9) {
+            burst(pr.x + rand(-30, 30), pr.groundY - 2, 2, "#9a7fc9", 80, 0.35, 2.8, 260);
+          }
+        } else {
+          pr.age = (pr.age || 0) + dt;
+          if (!pr.erupted) {
+            pr.erupted = true;
+            cam.shake = Math.max(cam.shake, 5);
+            burst(pr.x, pr.groundY - 6, 26, "#6b4a2a", 320, 0.7, 4.2, 700);
+            burst(pr.x, pr.groundY - 40, 12, "#9a7fc9", 200, 0.5, 3.4, 300);
+            tone(90, 0.3, "sine", 0.14, 45);
+          }
+          if (state === "playing" && !player.dead && overlap(rootBox(pr), player)) {
+            if (player.dashT <= 0 && player.iframes <= 0) {
+              damagePlayer(pr.dmg || 2, pr.x);
+            }
           }
         }
-        return pr.life > 0;
+        return true;
       }
+      pr.life -= dt;
       if (pr.kind === "orb" || pr.kind === "pollen") pr.vy += 260 * dt;
       pr.x += pr.vx * dt; pr.y += pr.vy * dt;
       if (pr.kind === "wave") {
@@ -2723,7 +2809,13 @@
           }
         });
         projectiles.forEach(function (other) {
-          if (other !== pr && other.kind !== "silkblast" && other.life > 0 &&
+          if (other === pr || other.kind === "silkblast") return;
+          if (other.kind === "root") {
+            // El Canto de Miel también parte las raíces que atraviesa.
+            if (other.hp > 0 && other.warnT <= 0 && overlap(box, rootBox(other))) {
+              hitRoot(other, 4, { noSilk: true, noRecoil: true });
+            }
+          } else if (other.life > 0 &&
               Math.hypot(other.x - pr.x, other.y - pr.y) < pr.r + other.r + 8) {
             other.life = 0;
             burst(other.x, other.y, 9, "#bfe6f5", 190, 0.35, 3);
@@ -5068,33 +5160,76 @@
         [[-5, -3], [4, 2], [0, -7]].forEach(function (d) {
           ctx.beginPath(); ctx.arc(pr.x + d[0], pr.y + d[1], 2.2, 0, 6.29); ctx.fill();
         });
-      } else if (pr.kind === "root") {
-        // Raíz de Madre Raíz: grieta que avisa y luego brota.
+      } else if (pr.kind === "root" && pr.hp > 0) {
+        // Raíz gigante de Madre Raíz: grieta enorme que avisa y
+        // luego brota una raíz larguísima, de cinco puntas, que se
+        // queda clavada indefinidamente hasta que la golpeas
+        // (1 de vida); nunca se repliega sola.
         var gy = pr.groundY;
         if (pr.warnT > 0) {
+          ctx.fillStyle = "rgba(154,127,201,0.32)";
+          ctx.beginPath(); ctx.ellipse(pr.x, gy - 3, 56, 9, 0, 0, 6.29); ctx.fill();
           ctx.strokeStyle = "rgba(201,168,255," + (0.55 + Math.sin(time * 16) * 0.4) + ")";
-          ctx.lineWidth = 3; ctx.lineCap = "round";
+          ctx.lineWidth = 4; ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.moveTo(pr.x - 26, gy - 2); ctx.lineTo(pr.x - 8, gy - 6);
-          ctx.lineTo(pr.x + 4, gy - 2); ctx.lineTo(pr.x + 26, gy - 7);
+          ctx.moveTo(pr.x - 52, gy - 2); ctx.lineTo(pr.x - 30, gy - 9);
+          ctx.lineTo(pr.x - 12, gy - 3); ctx.lineTo(pr.x + 6, gy - 10);
+          ctx.lineTo(pr.x + 26, gy - 3); ctx.lineTo(pr.x + 52, gy - 9);
           ctx.stroke();
-          ctx.fillStyle = "rgba(201,168,255,0.35)";
-          ctx.beginPath(); ctx.ellipse(pr.x, gy - 3, 28, 6, 0, 0, 6.29); ctx.fill();
-        } else {
-          var grow = clamp((0.42 + 0.53 - pr.life) / 0.14, 0, 1);
-          var rh = 96 * grow;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(pr.x - 20, gy - 4); ctx.lineTo(pr.x - 34, gy - 14);
+          ctx.moveTo(pr.x + 16, gy - 5); ctx.lineTo(pr.x + 32, gy - 15);
+          ctx.stroke();
+          // Brote que asoma antes de salir del todo.
           ctx.fillStyle = "#4a3520";
-          ctx.strokeStyle = "#17131f"; ctx.lineWidth = 2.6;
-          [[-13, 0.72], [0, 1], [13, 0.8]].forEach(function (sp) {
+          ctx.beginPath();
+          ctx.moveTo(pr.x - 9, gy); ctx.quadraticCurveTo(pr.x, gy - 26, pr.x + 9, gy);
+          ctx.closePath(); ctx.fill();
+        } else {
+          var grow = clamp((pr.age || 0) / 0.16, 0, 1);
+          var rh = ROOT_H * grow;
+          var sway = Math.sin(time * 1.7 + (pr.seed || 0)) * 4;
+          // Montículo de tierra en la base.
+          ctx.fillStyle = "#33241a";
+          ctx.beginPath(); ctx.ellipse(pr.x, gy - 2, 52, 11, 0, 0, 6.29); ctx.fill();
+          [[-36, 0.6, -14], [-18, 0.84, -6], [0, 1, 0], [18, 0.88, 7], [36, 0.64, 15]].forEach(function (sp) {
+            var bx = pr.x + sp[0], tipX = bx + sp[2] + sway * sp[1], tipY = gy - rh * sp[1];
+            var halfW = sp[1] === 1 ? 17 : 12;
             ctx.beginPath();
-            ctx.moveTo(pr.x + sp[0] - 8, gy);
-            ctx.quadraticCurveTo(pr.x + sp[0] - 3, gy - rh * sp[1] * 0.6, pr.x + sp[0], gy - rh * sp[1]);
-            ctx.quadraticCurveTo(pr.x + sp[0] + 4, gy - rh * sp[1] * 0.55, pr.x + sp[0] + 8, gy);
-            ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.moveTo(bx - halfW, gy);
+            ctx.quadraticCurveTo(bx - halfW * 0.55 + sway * 0.4, gy - rh * sp[1] * 0.55, tipX, tipY);
+            ctx.quadraticCurveTo(bx + halfW * 0.6 + sway * 0.4, gy - rh * sp[1] * 0.5, bx + halfW, gy);
+            ctx.closePath();
+            ctx.fillStyle = "#4a3520"; ctx.fill();
+            ctx.strokeStyle = "#17131f"; ctx.lineWidth = 3; ctx.stroke();
+            // Veta clara a lo largo de la raíz.
+            ctx.strokeStyle = "rgba(214,178,128,0.5)"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(bx - halfW * 0.35, gy - 8);
+            ctx.quadraticCurveTo(bx - halfW * 0.2 + sway * 0.4, gy - rh * sp[1] * 0.55, tipX - 2, tipY + rh * sp[1] * 0.18);
+            ctx.stroke();
+            // Punta morada brillante.
+            ctx.fillStyle = "rgba(201,168,255,0.9)";
+            ctx.beginPath(); ctx.ellipse(tipX, tipY + 7, 3.4, 8, sp[2] * 0.02, 0, 6.29); ctx.fill();
           });
+          // Espinas laterales de la raíz central.
+          ctx.fillStyle = "#3d2a18";
+          [0.3, 0.48, 0.66].forEach(function (f, i) {
+            var dir = i % 2 ? 1 : -1;
+            var sy = gy - rh * f, sx = pr.x + sway * f;
+            ctx.beginPath();
+            ctx.moveTo(sx + dir * 8, sy);
+            ctx.lineTo(sx + dir * 30, sy - 16);
+            ctx.lineTo(sx + dir * 9, sy - 20);
+            ctx.closePath(); ctx.fill();
+          });
+          // Hojas grandes.
           ctx.fillStyle = "#8fce6a";
-          ctx.beginPath(); ctx.ellipse(pr.x + 6, gy - rh * 0.82, 8, 4, -0.6, 0, 6.29); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(pr.x - 9, gy - rh * 0.6, 7, 3.6, 0.6, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(pr.x + 20 + sway * 0.7, gy - rh * 0.78, 15, 7, -0.6, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(pr.x - 22 + sway * 0.5, gy - rh * 0.58, 13, 6.4, 0.6, 0, 6.29); ctx.fill();
+          ctx.fillStyle = "#6fae4e";
+          ctx.beginPath(); ctx.ellipse(pr.x + 12 + sway * 0.9, gy - rh * 0.92, 11, 5.4, -0.9, 0, 6.29); ctx.fill();
         }
       } else if (pr.kind === "needle") {
         // Aguijón de Vespera: punta oscura con franjas ámbar.
@@ -5606,7 +5741,9 @@
     player.y = SHOP_ROOM.floor - player.h;
     player.vx = 0; player.vy = 0; player.face = 1; player.grounded = true;
     player.dashT = 0; player.diveT = 0; player.bindT = 0;
-    projectiles = [];
+    // Las raíces clavadas de Madre Raíz no se borran por entrar
+    // en la tienda: solo caen a golpes o al acabar su combate.
+    projectiles = projectiles.filter(function (pr) { return pr.kind === "root"; });
     cam.x = clamp(player.x - VW / 2, SHOP_ROOM.x0, Math.max(SHOP_ROOM.x0, SHOP_ROOM.x1 - VW));
     cam.y = clamp(player.y + 29 - VH * 0.72, -170, Math.max(-170, 570 - VH));
     toastEl.classList.remove("show");
@@ -5633,7 +5770,7 @@
     player.x = back.x; player.y = back.y;
     player.vx = 0; player.vy = 0; player.face = back.face || -1;
     player.safeX = player.x; player.safeY = player.y;
-    projectiles = [];
+    projectiles = projectiles.filter(function (pr) { return pr.kind === "root"; });
     cam.x = clamp(player.x + 17 - VW / 2, WORLD_MIN_X, Math.max(WORLD_MIN_X, WORLD_W - VW));
     cam.y = clamp(player.y + 29 - VH * 0.56, -460, Math.max(-460, 1140 - VH));
     // Despedida de Bruno en un bocadillo sobre la puerta.
