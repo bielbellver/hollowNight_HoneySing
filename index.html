@@ -369,6 +369,17 @@
     border-color: #ff2e4d; color: #ffe3e8;
     box-shadow: 0 6px 24px rgba(0,0,0,.8), 0 0 34px rgba(255,30,70,.55), inset 0 0 0 1px rgba(255,120,140,.35), inset 0 1px 0 rgba(255,255,255,.2);
   }
+  /* Boss Rush: dorado como la miel, para que se distinga de los modos de dificultad. */
+  .btn.rushBtn {
+    background: linear-gradient(180deg, #8a5c1d, #4a2c08);
+    border-color: #ffd91a; color: #fff3cf;
+    box-shadow: 0 6px 24px rgba(0,0,0,.75), 0 0 30px rgba(255,217,26,.45), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .modeNote.rushNote { color: #f0e2b8; }
+  .modeNote.rushNote b { color: #ffd91a; }
+  #objective b.rush { color: #ffd91a; }
+  body.rush #bossName { color: #ffe9a8; }
+  body.rush #bossFill { background: linear-gradient(90deg, #8a5c1d, #f2b84b, #ffd91a); }
   .modeNote {
     margin: 12px auto 0; max-width: 480px;
     font-size: clamp(13px, 3.2vw, 15.5px); color: #e8c9cc; text-shadow: 0 2px 8px #000;
@@ -612,15 +623,17 @@
       <div class="kicker">Tilia, la polilla de la miel</div>
       <h1 class="title">HOLLOW KNIGHT</h1>
       <div class="subtitle">Canto de Miel</div>
-      <p class="tagline">Tilia, la polilla de la miel, ha llegado a Melaria, el reino de la miel, con su palito de miel dorado. Melaria no es un camino recto: la puerta de la Ciudadela está sellada y los 3 sellos de campana duermen en lugares distintos. Explora en el orden que quieras, encuentra atajos y vence a Vespera. En modo normal, cada golpe de Vespera quita 2 máscaras.</p>
+      <p class="tagline">Tilia, la polilla de la miel, ha llegado a Melaria, el reino de la miel, con su palito de miel dorado. Melaria no es un camino recto: la puerta de la Ciudadela está sellada y los 3 sellos de campana duermen en lugares distintos, cada uno guardado por un boss. Explora en el orden que quieras, vence a los guardianes, encuentra atajos y derrota a Vespera. En modo normal, cada golpe de Vespera quita 2 máscaras.</p>
       <div class="ornament"><span></span></div>
       <div class="modeButtons">
         <button class="btn" id="startBtn">Jugar</button>
         <button class="btn hardBtn" id="hardBtn">Hard Mode</button>
         <button class="btn superBtn" id="superBtn">Super Hardmode</button>
+        <button class="btn rushBtn" id="rushBtn">Boss Rush</button>
       </div>
-      <p class="modeNote">En <b>Hard Mode</b> los enemigos normales quitan <b>2</b> máscaras por golpe y Vespera quita <b>3</b>.<br>
-      En <b>Super Hardmode</b> es como Hard Mode, pero los enemigos y Vespera tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>. Marga, la coleccionista del refugio, cobra <b>×1,5</b> en vez de ×2.</p>
+      <p class="modeNote">En <b>Hard Mode</b> los enemigos normales quitan <b>2</b> máscaras por golpe y los bosses quitan una máscara más que en normal.<br>
+      En <b>Super Hardmode</b> es como Hard Mode, pero los enemigos y los bosses tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>. Marga, la coleccionista del refugio, cobra <b>×1,5</b> en vez de ×2.</p>
+      <p class="modeNote rushNote">En <b>Boss Rush</b> peleas contra <b>5 bosses seguidos</b> en la arena, sin explorar: Florinda, Madre Raíz, el Tañedor, Vespera y, al final, <b>Vespera Amarga</b>. Empiezas con <b>6 máscaras</b> y la miel llena; al vencer a cada boss recuperas <b>2 máscaras</b> y toda la miel. No hay bancos ni tienda: solo tu palito y el cronómetro.</p>
       <div class="howto">
         <div><span class="dot">◆</span><span><b>Moverse</b> — joystick (la inclinación marca la velocidad) o flechas / A D</span></div>
         <div><span class="dot">◆</span><span><b>Salto</b> — pulsa dos veces y Tilia aletea para el doble salto</span></div>
@@ -631,6 +644,8 @@
         <div><span class="dot">◆</span><span><b>Recoger</b> — los sellos, el Corazón de Miel y la Cucharilla no se agarran solos: acércate y pulsa <b>Recoger</b> (tecla E). El botón brilla cuando hay algo cerca</span></div>
         <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
         <div><span class="dot">◆</span><span><b>Fragmentos de coraza</b> — cada enemigo suelta <b>2</b> al caer. En el <b>Refugio de Detrás</b>, <b>Marga</b> te cambia <b>6 fragmentos por 15 gotas</b> o, por <b>10</b>, reinicia Melaria sin quitarte lo que ya conseguiste. En <b>Super Hardmode</b> cobra <b>×1,5</b>: 9 y 15 fragmentos</span></div>
+        <div><span class="dot">◆</span><span><b>Bosses</b> — cada sello lo guarda un boss: <b>Florinda</b> en el Jardín Colgante, <b>Madre Raíz</b> en la Cripta de Raíces y <b>el Tañedor</b> en la Galería de Campanas. Hasta que no lo venzas, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
+        <div><span class="dot">◆</span><span><b>Boss Rush</b> — los 5 bosses seguidos en la arena, con cronómetro. Entre boss y boss recuperas 2 máscaras y la miel</span></div>
         <div><span class="dot">◆</span><span><b>Bancos</b> — descansa para curarte y guardar tu avance</span></div>
         <div><span class="dot">◆</span><span><b>Explorar</b> — sube, baja, desvíate y mira también detrás de donde empiezas: hay sellos, atajos y tesoros fuera del camino. Sin los 3 sellos, la Ciudadela no se abre</span></div>
         <div><span class="dot">◆</span><span><b>Mapa</b> — botón del mapa o tecla M, para ver qué lugares has descubierto</span></div>
@@ -662,6 +677,7 @@
         <button class="btn ghost" id="restartBtn">Reiniciar</button>
         <button class="btn hardBtn" id="modeSwitchBtn">Reiniciar en Hard Mode</button>
         <button class="btn superBtn" id="modeSwitchBtn2">Reiniciar en Super Hardmode</button>
+        <button class="btn rushBtn" id="pauseRushBtn">Boss Rush</button>
       </div>
     </div>
   </div>
@@ -677,14 +693,14 @@
 
   <div class="overlay hidden" id="winOverlay">
     <div class="panel">
-      <div class="kicker">La Ciudadela canta</div>
-      <h2 class="endTitle">¡Victoria!</h2>
-      <p class="tagline">Vespera se inclina ante el palito de miel de Tilia. La polilla de la miel ha conquistado Melaria… por ahora.</p>
+      <div class="kicker" id="winKicker">La Ciudadela canta</div>
+      <h2 class="endTitle" id="winTitle">¡Victoria!</h2>
+      <p class="tagline" id="winText">Vespera se inclina ante el palito de miel de Tilia. La polilla de la miel ha conquistado Melaria… por ahora.</p>
       <div class="stats">
         <div class="stat"><div class="num" id="statTime">0:00</div><div class="lbl">Tiempo</div></div>
         <div class="stat"><div class="num" id="statRosaries">0</div><div class="lbl">Gotas</div></div>
         <div class="stat"><div class="num" id="statDeaths">0</div><div class="lbl">Caídas</div></div>
-        <div class="stat"><div class="num" id="statPlaces">1/9</div><div class="lbl">Lugares</div></div>
+        <div class="stat"><div class="num" id="statPlaces">1/9</div><div class="lbl" id="statPlacesLbl">Lugares</div></div>
       </div>
       <button class="btn" id="againBtn">Jugar otra vez</button>
     </div>
@@ -709,7 +725,7 @@
           <small id="corazaResetDetail"></small>
         </button>
       </div>
-      <p class="corazaNote">Al reiniciar vuelven los enemigos y las gotas sueltas, se apagan los bancos y Vespera regresa si aún no la venciste. Conservas sellos, objetos, compras, lugares descubiertos, gotas y los fragmentos que te queden.</p>
+      <p class="corazaNote">Al reiniciar vuelven los enemigos y las gotas sueltas y se apagan los bancos. Los bosses que ya venciste no vuelven. Conservas sellos, objetos, compras, lugares descubiertos, gotas y los fragmentos que te queden.</p>
       <button class="btn ghost" id="corazaCloseBtn">Seguir explorando</button>
     </div>
   </div>
@@ -933,7 +949,7 @@
   var benches = [
     { x: 300, y: 480, lit: false },
     { x: 640, y: 120, lit: false },
-    { x: 720, y: 880, lit: false },
+    { x: 1150, y: 880, lit: false },
     { x: 1760, y: 480, lit: false },
     { x: 2850, y: 880, lit: false },
     { x: 3180, y: 480, lit: false },
@@ -1032,6 +1048,13 @@
   /* ================= State ================= */
   var state = "menu"; // menu | playing | paused | dead | won
   var player, enemies, beads, projectiles, particles, ghosts, boss, seals;
+  // Bosses: en Melaria hay cuatro (tres guardianes de sello y
+  // Vespera); en Boss Rush salen cinco seguidos en la arena.
+  // `boss` apunta siempre al boss de la pelea actual.
+  var bosses = [];
+  var bossRush = false;
+  var rushIdx = 0, rushIntermission = -1, bossesDefeated = 0;
+  var RUSH_ORDER = ["florinda", "raiz", "tanedor", "vespera", "vesperaAmarga"];
   var cam = { x: 0, y: 0, shake: 0 };
   var rosaries = 0, deaths = 0, playTime = 0, zoneIdx = -1;
   var spawn = { x: 180, y: 400 };
@@ -1201,14 +1224,20 @@
     shopSpeech.t = secs || 4.6;
   }
   // Hard Mode: los enemigos normales quitan 2 máscaras por golpe
-  // y Vespera quita 3 (en normal: 1 y 2). Las espinas no cambian.
-  // Super Hardmode: igual que Hard Mode en daño, pero los enemigos
-  // y Vespera tienen el doble de vida, la miel se recupera la
-  // mitad al golpear y untarte cuesta 60 en vez de 40.
+  // y cada boss quita una máscara más que en normal (Vespera: 3
+  // en vez de 2; Florinda y Madre Raíz: 2 en vez de 1). Las
+  // espinas no cambian. Super Hardmode: igual que Hard Mode en
+  // daño, pero los enemigos y los bosses tienen el doble de
+  // vida, la miel se recupera la mitad al golpear y untarte
+  // cuesta 60 en vez de 40.
   var hardMode = false;
   var superMode = false;
   function enemyDamage() { return (hardMode || superMode) ? 2 : 1; }
-  function bossDamage() { return (hardMode || superMode) ? 3 : 2; }
+  function bossDamage(b) {
+    b = b || boss;
+    if (!b) return (hardMode || superMode) ? 3 : 2;
+    return (hardMode || superMode) ? b.dmgHard : b.dmgNormal;
+  }
   function silkCost() { return superMode ? 60 : 40; }
   function healAmount() {
     // 2 de base, +1 con la Cucharilla de Miel (que en Super
@@ -1257,13 +1286,116 @@
       dead: false
     };
   }
-  function newBoss() {
+  /* ================= Bosses =================
+     Cada sello tiene su guardián: Florinda (Jardín), Madre Raíz
+     (Cripta) y el Tañedor (Galería). Vespera espera en la arena
+     de la Ciudadela. En Boss Rush los cuatro salen seguidos en
+     la arena y cierra Vespera Amarga, más rápida y con más vida. */
+  var BOSS_DEFS = {
+    florinda: { name: "Florinda", title: "Reina del Jardín Colgante", hp: 12, w: 56, h: 72,
+      dmgNormal: 1, dmgHard: 2, stalkSpeed: 120, staggerAt: 5, rewardBeads: 10, rewardFragments: 4 },
+    raiz: { name: "Madre Raíz", title: "Corazón de la Cripta de Raíces", hp: 14, w: 72, h: 96,
+      dmgNormal: 1, dmgHard: 2, stalkSpeed: 58, staggerAt: 6, rewardBeads: 12, rewardFragments: 5 },
+    tanedor: { name: "El Tañedor", title: "Campanero ciego de la Galería", hp: 16, w: 54, h: 88,
+      dmgNormal: 2, dmgHard: 3, stalkSpeed: 88, staggerAt: 6, rewardBeads: 14, rewardFragments: 5 },
+    vespera: { name: "Vespera", title: "Guardiana de la Ciudadela", hp: 20, w: 52, h: 88,
+      dmgNormal: 2, dmgHard: 3, stalkSpeed: 98, staggerAt: 7, rewardBeads: 14, rewardFragments: 6 },
+    vesperaAmarga: { name: "Vespera Amarga", title: "La miel que nadie quiso probar", hp: 26, w: 52, h: 88,
+      dmgNormal: 2, dmgHard: 3, stalkSpeed: 122, staggerAt: 8, rewardBeads: 20, rewardFragments: 8 }
+  };
+  function makeBoss(kind, x, y, opts) {
+    opts = opts || {};
+    var def = BOSS_DEFS[kind];
+    var hp = def.hp * (superMode ? 2 : 1);
     return {
-      x: 4920, y: 392, w: 52, h: 88, vx: 0, vy: 0,
-      hp: superMode ? 40 : 20, maxHp: superMode ? 40 : 20, face: -1, active: false, dead: false,
+      kind: kind, name: def.name, title: def.title,
+      x: x, y: y, w: def.w, h: def.h, vx: 0, vy: 0,
+      homeX: x, homeY: y,
+      groundY: opts.groundY != null ? opts.groundY : y + def.h,
+      minX: opts.minX != null ? opts.minX : x - 420,
+      maxX: opts.maxX != null ? opts.maxX : x + 420,
+      sealPlace: opts.sealPlace || null,
+      final: !!opts.final,
+      triggerDist: opts.triggerDist || 400,
+      dmgNormal: def.dmgNormal, dmgHard: def.dmgHard,
+      stalkSpeed: def.stalkSpeed, staggerAt: def.staggerAt,
+      rewardBeads: def.rewardBeads, rewardFragments: def.rewardFragments,
+      hp: hp, maxHp: hp, face: -1, active: false, dead: false,
       mode: "stalk", modeT: 0.9, flash: 0, stagger: 0, sinceStagger: 0,
-      grounded: false, t: 0, thrown: 0
+      grounded: false, t: 0, thrown: 0, summoned: false, aimX: 0, aimY: 0
     };
+  }
+  function freshBosses() {
+    return [
+      makeBoss("florinda", 1240, 48, { groundY: 120, minX: 700, maxX: 1420, sealPlace: "jardin", triggerDist: 410 }),
+      makeBoss("raiz", 620, 784, { groundY: 880, minX: 300, maxX: 1040, sealPlace: "cripta", triggerDist: 360 }),
+      makeBoss("tanedor", 3040, 32, { groundY: 120, minX: 2700, maxX: 3320, sealPlace: "galeria", triggerDist: 410 }),
+      makeBoss("vespera", 4920, 392, { groundY: 480, minX: 4462, maxX: 5240, final: true })
+    ];
+  }
+  function newBoss() {
+    return makeBoss("vespera", 4920, 392, { groundY: 480, minX: 4462, maxX: 5240, final: true });
+  }
+  function vesperaBoss() {
+    for (var i = 0; i < bosses.length; i++) {
+      if (bosses[i].kind === "vespera" || bosses[i].kind === "vesperaAmarga") return bosses[i];
+    }
+    return boss;
+  }
+  function guardianFor(place) {
+    for (var i = 0; i < bosses.length; i++) if (bosses[i].sealPlace === place) return bosses[i];
+    return null;
+  }
+  function anyBossActive() {
+    return bosses.some(function (b) { return b.active && !b.dead; });
+  }
+  function bossBarLabel(b) {
+    if (bossRush) return b.name + " · " + fmtNum(rushIdx + 1) + "/" + fmtNum(RUSH_ORDER.length);
+    return b.name + (superMode ? " · Super Hardmode" : hardMode ? " · Hard" : "");
+  }
+  function activateBoss(b) {
+    if (!b || b.active || b.dead) return;
+    b.active = true;
+    b.mode = "stalk"; b.modeT = 1.1;
+    boss = b;
+    document.getElementById("bossName").textContent = bossBarLabel(b);
+    document.getElementById("bossBar").classList.add("show");
+    showToast(bossRush ? "Boss Rush · " + fmtNum(rushIdx + 1) + "/" + fmtNum(RUSH_ORDER.length) : b.name,
+      (bossRush ? b.name + " · " : "") + b.title + " · cada golpe quita " +
+      fmtNum(bossDamage(b)) + (bossDamage(b) === 1 ? " máscara" : " máscaras"), 3000);
+    sfx.boss();
+    cam.shake = Math.max(cam.shake, 6);
+    updateHUD();
+  }
+  function resetBossToHome(b) {
+    b.x = b.homeX; b.y = b.homeY; b.vx = 0; b.vy = 0;
+    b.hp = b.maxHp; b.active = false; b.mode = "stalk"; b.modeT = 0.9;
+    b.sinceStagger = 0; b.thrown = 0; b.summoned = false; b.flash = 0;
+    enemies = enemies.filter(function (e) { return e.summonedBy !== b.kind; });
+    if (boss === b) document.getElementById("bossBar").classList.remove("show");
+  }
+  // Saca al siguiente boss de la Boss Rush en la arena.
+  function spawnRushBoss(idx, silent) {
+    rushIdx = idx;
+    rushIntermission = -1;
+    enemies = [];
+    projectiles = projectiles.filter(function (pr) { return pr.kind === "silkblast"; });
+    var kind = RUSH_ORDER[idx];
+    var def = BOSS_DEFS[kind];
+    var b = makeBoss(kind, 4920, 480 - def.h,
+      { groundY: 480, minX: 4462, maxX: 5240, final: idx === RUSH_ORDER.length - 1 });
+    bosses = [b];
+    boss = b;
+    gateClosed = true;
+    if (silent) {
+      b.active = true; b.mode = "stalk"; b.modeT = 1.4;
+      document.getElementById("bossName").textContent = bossBarLabel(b);
+      document.getElementById("bossBar").classList.add("show");
+      updateHUD();
+    } else {
+      burst(b.x + b.w / 2, b.y + b.h / 2, 44, "#ffd678", 340, 1, 4.4, -30);
+      activateBoss(b);
+    }
   }
 
   function resetGame() {
@@ -1271,7 +1403,9 @@
     enemies = freshEnemies();
     beads = freshBeads();
     projectiles = []; particles = []; ghosts = [];
-    boss = newBoss();
+    bosses = freshBosses();
+    boss = bosses[bosses.length - 1];
+    bossesDefeated = 0; rushIdx = 0; rushIntermission = -1;
     seals = freshSeals();
     sealsGot = 0; heartTaken = false; gateHintShown = false; dedalTaken = false;
     shopOwned = { heart: false, stick: false, thick: false, wings: false };
@@ -1287,10 +1421,26 @@
     cam.x = 0; cam.y = 0; cam.shake = 0;
     document.body.classList.toggle("hard", hardMode || superMode);
     document.body.classList.toggle("super", superMode);
-    document.getElementById("bossName").textContent =
-      superMode ? "Vespera · Super Hardmode" : hardMode ? "Vespera · Hard" : "Vespera";
-    updateHUD();
+    document.body.classList.toggle("rush", bossRush);
+    document.getElementById("bossName").textContent = "Vespera";
     document.getElementById("bossBar").classList.remove("show");
+    if (bossRush) {
+      // Boss Rush: directo a la arena, con 6 máscaras y la miel
+      // llena. Sin sellos que buscar ni bancos donde descansar.
+      enemies = [];
+      beads = beads.filter(function (bd) { return bd.x > 4400; });
+      seals.forEach(function (seal) { seal.taken = true; });
+      sealsGot = 3;
+      discovered = { arena: true };
+      player.x = 4620; player.y = 422; player.face = 1; player.grounded = true;
+      player.maxHp = 6; player.hp = 6; player.silk = 100;
+      spawn = { x: 4620, y: 422 };
+      zoneIdx = zoneAt(player.x + 17, player.y + 29);
+      cam.x = clamp(player.x + 17 - VW / 2, 4400 - VW * 0.32, Math.max(4400 - VW * 0.32, WORLD_W - VW));
+      cam.y = clamp(player.y + 29 - VH * 0.56, -460, Math.max(-460, 1140 - VH));
+      spawnRushBoss(0, true);
+    }
+    updateHUD();
   }
 
   /* ================= HUD / DOM ================= */
@@ -1388,10 +1538,13 @@
       el.classList.toggle("lost", i >= player.hp);
     });
     dedalBadge.style.display = dedalTaken ? "block" : "none";
-    objectiveEl.innerHTML = "Sellos <b>" + fmtNum(sealsGot) + "/3</b> · Lugares <b>" +
-      fmtNum(discoveredCount()) + "/" + fmtNum(ZONES.length) + "</b>" +
-      (superMode ? ' · <b class="super">Super Hardmode</b>'
-        : hardMode ? ' · <b class="hard">Hard Mode</b>' : "");
+    objectiveEl.innerHTML = bossRush
+      ? 'Boss Rush <b class="rush">' + fmtNum(Math.min(rushIdx + 1, RUSH_ORDER.length)) + "/" +
+        fmtNum(RUSH_ORDER.length) + "</b>" + (boss ? " · " + boss.name : "")
+      : "Sellos <b>" + fmtNum(sealsGot) + "/3</b> · Lugares <b>" +
+        fmtNum(discoveredCount()) + "/" + fmtNum(ZONES.length) + "</b>" +
+        (superMode ? ' · <b class="super">Super Hardmode</b>'
+          : hardMode ? ' · <b class="hard">Hard Mode</b>' : "");
     silkFill.style.width = clamp(player.silk, 0, 100) + "%";
     silkBar.classList.toggle("ready", player.silk >= silkCost() && player.hp < player.maxHp);
     silkCostMark.style.left = silkCost() + "%";
@@ -1660,7 +1813,15 @@
       burst(player.x + 17, player.y + 28, 42, "#f4efe2", 320, 1.1, 4.5);
       burst(player.x + 17, player.y + 28, 24, "#c8323f", 240, 1, 5);
       setTimeout(function () {
-        if (state === "playing") { state = "dead"; showOverlay("deathOverlay"); }
+        if (state === "playing") {
+          state = "dead";
+          document.getElementById("deathText").textContent = bossRush
+            ? "La arena se queda en silencio… pero Tilia siempre vuelve a encenderse. La Boss Rush empieza de cero."
+            : "Pero Tilia siempre vuelve a encenderse. Despiertas en el último banco.";
+          document.getElementById("respawnBtn").textContent =
+            bossRush ? "Reintentar Boss Rush" : "Despertar";
+          showOverlay("deathOverlay");
+        }
       }, 950);
     } else {
       sfx.hurt();
@@ -1718,36 +1879,64 @@
       }
     }
   }
-  function hitBoss(dmg, opts) {
+  function hitBoss(dmg, opts, target) {
+    var b = target || boss;
+    if (!b || b.dead) return;
     dmg = dmg || stickDamage(); opts = opts || {};
-    boss.hp -= dmg;
-    boss.flash = 0.14;
-    boss.sinceStagger += dmg > 1 ? 2 : 1;
+    b.hp -= dmg;
+    b.flash = 0.14;
+    b.sinceStagger += dmg > 1 ? 2 : 1;
     if (!opts.noSilk) gainSilk(24);
     sfx.hit();
-    burst(boss.x + boss.w / 2, boss.y + 34, dmg > 1 ? 28 : 12, dmg > 1 ? "#bfe6f5" : "#ffe9b8", dmg > 1 ? 360 : 260, 0.55, 4.2);
+    burst(b.x + b.w / 2, b.y + b.h * 0.4, dmg > 1 ? 28 : 12, dmg > 1 ? "#bfe6f5" : "#ffe9b8", dmg > 1 ? 360 : 260, 0.55, 4.2);
     cam.shake = Math.max(cam.shake, dmg > 1 ? 6.5 : 3);
     if (!opts.noRecoil) applyRecoil();
-    updateHUD();
-    if (boss.hp <= 0 && !boss.dead) {
-      boss.dead = true;
-      boss.mode = "dying"; boss.modeT = 1.6;
-      projectiles = [];
+    if (boss === b) updateHUD();
+    if (b.hp <= 0 && !b.dead) {
+      b.dead = true;
+      b.mode = "dying"; b.modeT = 1.6;
+      b.vx = 0;
+      // Los proyectiles del boss se deshacen; tu Canto de Miel sigue.
+      projectiles = projectiles.filter(function (pr) { return pr.kind === "silkblast"; });
+      enemies = enemies.filter(function (e) { return e.summonedBy !== b.kind; });
       cam.shake = 12;
       sfx.slam();
-      burst(boss.x + 26, boss.y + 44, 70, "#f8f3e3", 420, 1.5, 5);
-      burst(boss.x + 26, boss.y + 44, 44, "#e8b04b", 340, 1.4, 4.5);
-      burst(boss.x + 26, boss.y + 44, 30, "#c8323f", 300, 1.3, 5);
-      for (var i = 0; i < 14; i++) {
-        beads.push({ x: boss.x + 26 + rand(-50, 50), y: boss.y + rand(0, 50), taken: false, phase: Math.random() * 6.28, drop: true, vy: rand(-320, -120), vx: rand(-220, 220) });
+      burst(b.x + b.w / 2, b.y + b.h / 2, 70, "#f8f3e3", 420, 1.5, 5);
+      burst(b.x + b.w / 2, b.y + b.h / 2, 44, "#e8b04b", 340, 1.4, 4.5);
+      burst(b.x + b.w / 2, b.y + b.h / 2, 30, "#c8323f", 300, 1.3, 5);
+      for (var i = 0; i < b.rewardBeads; i++) {
+        beads.push({ x: b.x + b.w / 2 + rand(-50, 50), y: b.y + rand(0, 50), taken: false, phase: Math.random() * 6.28, drop: true, vy: rand(-320, -120), vx: rand(-220, 220) });
       }
-      for (var bf = 0; bf < 6; bf++) {
-        beads.push({ kind: "fragment", x: boss.x + 26 + rand(-54, 54), y: boss.y + rand(0, 50), taken: false, phase: Math.random() * 6.28, drop: true, vy: rand(-330, -130), vx: rand(-230, 230) });
+      for (var bf = 0; bf < b.rewardFragments; bf++) {
+        beads.push({ kind: "fragment", x: b.x + b.w / 2 + rand(-54, 54), y: b.y + rand(0, 50), taken: false, phase: Math.random() * 6.28, drop: true, vy: rand(-330, -130), vx: rand(-230, 230) });
       }
-      winTimer = 2.1;
-    } else if (boss.sinceStagger >= 7 && boss.mode !== "leap" && boss.mode !== "slam") {
-      boss.sinceStagger = 0;
-      boss.mode = "stagger"; boss.modeT = 1.1; boss.vx = player.face * 160;
+      bossesDefeated++;
+      document.getElementById("bossBar").classList.remove("show");
+      if (bossRush) {
+        if (rushIdx >= RUSH_ORDER.length - 1) {
+          winTimer = 2.1;
+        } else {
+          // Respiro entre bosses: 2 máscaras y la miel llena.
+          rushIntermission = 2.8;
+          player.hp = Math.min(player.maxHp, player.hp + 2);
+          player.silk = 100;
+          sfx.heal();
+          showToast("¡" + b.name + " ha caído!",
+            "Recuperas 2 máscaras y la miel · el siguiente boss viene…", 2600);
+        }
+      } else if (b.final) {
+        gateClosed = false;
+        winTimer = 2.1;
+      } else {
+        sfx.seal();
+        showToast("¡" + b.name + " ha caído!",
+          "Su sello de campana ya no tiene guardián: agárralo", 3400);
+      }
+      updateHUD();
+    } else if (b.sinceStagger >= b.staggerAt && b.mode !== "leap" && b.mode !== "slam" && b.mode !== "swoop") {
+      b.sinceStagger = 0;
+      b.mode = "stagger"; b.modeT = 1.1; b.vx = player.face * 160;
+      if (b.kind === "florinda") b.vy = 120;
       showToast("", "", 1);
       toastEl.classList.remove("show");
     }
@@ -1924,10 +2113,12 @@
           hitEnemy(e);
         }
       });
-      if (boss.active && !boss.dead && boss.lastSwing !== p.swingId && overlap(rect, boss)) {
-        boss.lastSwing = p.swingId;
-        hitBoss();
-      }
+      bosses.forEach(function (b) {
+        if (b.active && !b.dead && b.lastSwing !== p.swingId && overlap(rect, b)) {
+          b.lastSwing = p.swingId;
+          hitBoss(null, null, b);
+        }
+      });
     }
 
     var wasGrounded = p.grounded;
@@ -1942,10 +2133,12 @@
           hitEnemy(e);
         }
       });
-      if (p.diveT > 0 && boss.active && !boss.dead && boss.lastSwing !== p.swingId && overlap(diveRect, boss)) {
-        boss.lastSwing = p.swingId;
-        hitBoss();
-      }
+      if (p.diveT > 0) bosses.forEach(function (b) {
+        if (b.active && !b.dead && b.lastSwing !== p.swingId && overlap(diveRect, b)) {
+          b.lastSwing = p.swingId;
+          hitBoss(null, null, b);
+        }
+      });
     }
     if (p.grounded && p.diveT > 0) {
       p.diveT = 0;
@@ -1987,9 +2180,9 @@
       }
     }
 
-    // Benches
+    // Benches (no curan ni guardan mientras un boss pelea contigo)
     benches.forEach(function (b) {
-      if (Math.abs(p.x + 17 - b.x) < 52 && Math.abs(p.y + p.h - b.y) < 46) {
+      if (!bossRush && !anyBossActive() && Math.abs(p.x + 17 - b.x) < 52 && Math.abs(p.y + p.h - b.y) < 46) {
         if (!b.lit || spawn.x !== b.x - 17) {
           b.lit = true;
           spawn = { x: b.x - 17, y: b.y - 62 };
@@ -2034,10 +2227,11 @@
     enemies.forEach(function (e) {
       if (!e.dead && overlap(p, e)) damagePlayer(enemyDamage(), e.x + e.w / 2);
     });
-    // Tocar a Vespera siempre hace daño, esté atacando o no,
-    // y quita lo mismo que todos sus ataques: 3 en Hard y Super
-    // Hardmode, 2 en normal.
-    if (!boss.dead && overlap(p, boss)) damagePlayer(bossDamage(), boss.x + boss.w / 2);
+    // Tocar a un boss en pelea siempre hace daño, esté atacando
+    // o no, y quita lo mismo que todos sus ataques.
+    bosses.forEach(function (b) {
+      if (b.active && !b.dead && overlap(p, b)) damagePlayer(bossDamage(b), b.x + b.w / 2);
+    });
 
     // Agarrar cosas: sellos de campana (Jardín, Cripta y
     // Galería, en cualquier orden), el Corazón de Miel del
@@ -2046,7 +2240,14 @@
     // botón de Recoger (que brilla cuando hay algo al alcance).
     if (input.pickupPressed) {
       var grab = nearestPickup();
-      if (grab && grab.kind === "seal") {
+      if (grab && grab.kind === "seal" && guardianFor(grab.seal.place) &&
+          !guardianFor(grab.seal.place).dead) {
+        // El sello está guardado: primero hay que vencer a su boss.
+        var guardian = guardianFor(grab.seal.place);
+        sfx.denied();
+        showToast("Sello guardado", guardian.name + " no te deja agarrarlo: véncele primero", 3000);
+        burst(grab.x, grab.y, 14, "#ff8b96", 180, 0.5, 3.2, -40);
+      } else if (grab && grab.kind === "seal") {
         grab.seal.taken = true;
         sealsGot++;
         sfx.seal();
@@ -2124,7 +2325,7 @@
       discovered[ZONES[zi].id] = true;
       zoneIdx = zi;
       updateHUD();
-      if (!bossStarted) {
+      if (!anyBossActive()) {
         // En Super Hardmode el Refugio de Detrás sí existe y se
         // puede entrar; lo que no está es la Cucharilla de Miel.
         var zoneSub = (ZONES[zi].id === "detras" && superMode && !dedalTaken)
@@ -2136,17 +2337,31 @@
       }
     }
 
-    // Boss trigger
-    if (!shopInside && !bossStarted && p.x > 4530) {
-      bossStarted = true;
-      gateClosed = true;
-      boss.active = true;
-      boss.mode = "stalk"; boss.modeT = 1.2;
-      document.getElementById("bossBar").classList.add("show");
-      showToast("Vespera", "Guardiana de la Ciudadela · cada golpe quita " + fmtNum(bossDamage()) + " máscaras" +
-        (superMode ? " · Super Hardmode" : hardMode ? " · Hard Mode" : ""), 2800);
-      sfx.boss();
-      cam.shake = 6;
+    // Boss triggers: cada guardián despierta cuando te acercas a
+    // su sello; Vespera, al entrar en su arena (y cierra la puerta).
+    // Si te alejas mucho de un guardián, se recupera y vuelve a
+    // su sitio: la pelea empieza de cero la próxima vez.
+    if (!shopInside && !bossRush && !p.dead) {
+      bosses.forEach(function (b) {
+        if (b.dead) return;
+        var bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+        var pcx2 = p.x + 17, pcy2 = p.y + 29;
+        if (!b.active) {
+          if (b.final) {
+            if (!bossStarted && p.x > 4530) {
+              bossStarted = true;
+              gateClosed = true;
+              activateBoss(b);
+            }
+          } else if (Math.abs(pcx2 - bcx) < b.triggerDist && Math.abs(pcy2 - bcy) < 300) {
+            activateBoss(b);
+          }
+        } else if (!b.final &&
+            (Math.abs(pcx2 - bcx) > 780 || Math.abs(pcy2 - bcy) > 520)) {
+          resetBossToHome(b);
+          showToast(b.name, "Se ha recuperado. Su sello sigue guardado…", 2600);
+        }
+      });
     }
   }
 
@@ -2192,59 +2407,198 @@
     });
   }
 
-  function updateBoss(dt) {
-    var b = boss, p = player;
+  function updateBosses(dt) {
+    bosses.forEach(function (b) { updateBoss(dt, b); });
+  }
+  function updateBoss(dt, b) {
+    b = b || boss;
+    var p = player;
     if (!b.active) return;
     b.t += dt;
     b.flash = Math.max(0, b.flash - dt);
     if (b.dead) {
       b.modeT -= dt;
-      b.vy += 1500 * dt;
-      moveBody(b, dt, false);
-      if (Math.random() < 0.5) burst(b.x + 26 + rand(-30, 30), b.y + rand(0, 80), 3, "#fff3cf", 160, 0.8, 3.4, -40);
+      if (b.kind === "florinda") {
+        b.vy += 900 * dt;
+        b.y = Math.min(b.y + b.vy * dt, b.groundY - b.h);
+      } else {
+        b.vy += 1500 * dt;
+        moveBody(b, dt, false);
+      }
+      if (Math.random() < 0.5) burst(b.x + b.w / 2 + rand(-30, 30), b.y + rand(0, b.h), 3, "#fff3cf", 160, 0.8, 3.4, -40);
       return;
     }
     var pcx = p.x + 17, bcx = b.x + b.w / 2;
-    var phase2 = b.hp <= b.maxHp * 0.55;
-    var speedMul = phase2 ? 1.35 : 1;
-    b.face = pcx > bcx ? 1 : -1;
+    var phase2 = b.hp <= b.maxHp * (b.kind === "vesperaAmarga" ? 0.65 : 0.55);
+    var speedMul = (phase2 ? 1.35 : 1) * (b.kind === "vesperaAmarga" ? 1.18 : 1);
+    if (b.mode !== "swoop" && b.mode !== "dash") b.face = pcx > bcx ? 1 : -1;
     b.modeT -= dt;
 
+    // Florinda, al enfadarse, llama a dos abejitas.
+    if (b.kind === "florinda" && phase2 && !b.summoned && b.mode === "stalk") {
+      b.summoned = true;
+      [-120, 120].forEach(function (off) {
+        enemies.push({ type: "flyer", x: bcx + off - 22, y: b.y + 10, w: 44, h: 38,
+          hp: superMode ? 4 : 2, dir: off > 0 ? -1 : 1, homeX: bcx + off - 22, homeY: b.y + 10,
+          speed: 86, t: rand(0, 9), flash: 0, dead: false, vx: 0, vy: 0, summonedBy: "florinda" });
+      });
+      showToast("Florinda", "¡Ha llamado a sus abejitas!", 2200);
+      sfx.boss();
+    }
+
     if (b.mode === "stalk") {
-      var dir = pcx > bcx ? 1 : -1;
-      b.vx = dir * 98 * speedMul;
-      b.vy += 1950 * dt;
+      if (b.kind === "florinda") {
+        // Vuela manteniendo la distancia, sobre tu cabeza.
+        var hoverX = pcx + (bcx > pcx ? 230 : -230) - b.w / 2;
+        var hoverY = b.groundY - 185 + Math.sin(b.t * 2.6) * 22;
+        b.x += clamp(hoverX - b.x, -185 * speedMul * dt, 185 * speedMul * dt);
+        b.y += clamp(hoverY - b.y, -165 * dt, 165 * dt);
+        b.vx = 0; b.vy = 0;
+      } else {
+        var dir = pcx > bcx ? 1 : -1;
+        b.vx = dir * b.stalkSpeed * speedMul;
+        b.vy += 1950 * dt;
+      }
       if (b.modeT <= 0 && !p.dead) {
         var dist = Math.abs(pcx - bcx);
         var roll = Math.random();
-        if (dist < 300 && roll < 0.55) { b.mode = "telegraph"; b.modeT = phase2 ? 0.5 : 0.62; b.vx = 0; }
-        else if (roll < 0.8) { b.mode = "leapTell"; b.modeT = phase2 ? 0.42 : 0.55; b.vx = 0; }
-        else { b.mode = "needlesTell"; b.modeT = phase2 ? 0.4 : 0.5; b.vx = 0; }
+        if (b.kind === "florinda") {
+          if (roll < 0.5) { b.mode = "swoopTell"; b.modeT = phase2 ? 0.42 : 0.55; }
+          else { b.mode = "pollenTell"; b.modeT = phase2 ? 0.4 : 0.52; }
+        } else if (b.kind === "raiz") {
+          if (dist < 260 && roll < 0.45) { b.mode = "telegraph"; b.modeT = phase2 ? 0.5 : 0.65; b.vx = 0; }
+          else if (roll < 0.78) { b.mode = "rootTell"; b.modeT = phase2 ? 0.5 : 0.65; b.vx = 0; }
+          else { b.mode = "leapTell"; b.modeT = phase2 ? 0.45 : 0.58; b.vx = 0; }
+        } else if (b.kind === "tanedor") {
+          if (dist < 300 && roll < 0.42) { b.mode = "telegraph"; b.modeT = phase2 ? 0.48 : 0.6; b.vx = 0; }
+          else if (roll < 0.78) { b.mode = "bellTell"; b.modeT = phase2 ? 0.45 : 0.58; b.vx = 0; }
+          else { b.mode = "leapTell"; b.modeT = phase2 ? 0.42 : 0.55; b.vx = 0; }
+        } else {
+          if (dist < 300 && roll < 0.55) { b.mode = "telegraph"; b.modeT = phase2 ? 0.5 : 0.62; b.vx = 0; }
+          else if (roll < 0.8) { b.mode = "leapTell"; b.modeT = phase2 ? 0.42 : 0.55; b.vx = 0; }
+          else { b.mode = "needlesTell"; b.modeT = phase2 ? 0.4 : 0.5; b.vx = 0; }
+        }
       }
-    } else if (b.mode === "leapTell" || b.mode === "needlesTell") {
-      // Long, clear warning before leaping or throwing.
+    } else if (b.mode === "swoopTell" || b.mode === "pollenTell") {
+      // Florinda se prepara en el aire, brillando.
+      b.vx = 0; b.vy = 0;
+      b.y += Math.sin(b.t * 9) * 14 * dt;
+      if (Math.random() < 0.7) burst(bcx, b.y + b.h, 2, "#ffd9e8", 90, 0.35, 2.6, 60);
+      if (b.modeT <= 0) {
+        if (b.mode === "swoopTell") {
+          b.mode = "swoop"; b.modeT = 0.5;
+          b.aimX = pcx; b.aimY = p.y + 26;
+          var sa = Math.atan2(b.aimY - (b.y + b.h / 2), b.aimX - bcx);
+          var swoopSpeed = 760 * (phase2 ? 1.15 : 1);
+          b.vx = Math.cos(sa) * swoopSpeed;
+          b.vy = Math.sin(sa) * swoopSpeed;
+          b.face = b.vx > 0 ? 1 : -1;
+          sfx.dash();
+        } else {
+          b.mode = "pollen"; b.modeT = 0.85; b.thrown = 0;
+        }
+      }
+    } else if (b.mode === "swoop") {
+      ghosts.push({ x: b.x, y: b.y, face: b.face, life: 0.28, bossGhost: true, kind: b.kind, mode: b.mode, t: b.t, w: b.w, h: b.h });
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.y > b.groundY - b.h) { b.y = b.groundY - b.h; b.vy = -260; }
+      if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = rand(0.9, 1.4) / speedMul; }
+    } else if (b.mode === "pollen") {
+      b.vx = 0; b.vy = 0;
+      var pollenTotal = phase2 ? 5 : 3;
+      var shouldSpray = Math.floor((0.85 - b.modeT) / 0.2);
+      while (b.thrown < shouldSpray && b.thrown < pollenTotal) {
+        b.thrown++;
+        var pa = Math.atan2((p.y + 26) - (b.y + 36), pcx - bcx) + (b.thrown - (pollenTotal + 1) / 2) * 0.22;
+        projectiles.push({
+          x: bcx, y: b.y + 36, vx: Math.cos(pa) * 380, vy: Math.sin(pa) * 380 - 30,
+          r: 10, kind: "pollen", life: 2.6, dmg: bossDamage(b)
+        });
+        tone(920, 0.16, "sine", 0.05, 520);
+      }
+      if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = rand(0.9, 1.5) / speedMul; }
+    } else if (b.mode === "rootTell" || b.mode === "bellTell" ||
+               b.mode === "leapTell" || b.mode === "needlesTell") {
+      // Aviso claro antes del ataque gordo.
       b.vx = 0; b.vy += 1950 * dt;
-      if (Math.random() < 0.6) burst(bcx, b.y + 84, 2, "#e8b04b", 90, 0.35, 2.6, 60);
+      if (Math.random() < 0.6) {
+        burst(bcx, b.groundY - 4, 2,
+          b.kind === "raiz" ? "#9a7fc9" : b.kind === "tanedor" ? "#a8d8ea" : "#e8b04b",
+          90, 0.35, 2.6, 60);
+      }
       if (b.modeT <= 0) {
         if (b.mode === "leapTell") {
-          b.mode = "leap"; b.modeT = 1.1; b.vy = -920;
+          b.mode = "leap"; b.modeT = 1.1; b.vy = b.kind === "raiz" ? -840 : -920;
           b.vx = clamp((pcx - bcx) * 1.25, -460, 460);
           tone(300, 0.3, "sine", 0.06, 640);
+        } else if (b.mode === "rootTell") {
+          b.mode = "roots"; b.modeT = 1.0; b.thrown = 0;
+          sfx.slam();
+          cam.shake = Math.max(cam.shake, 7);
+        } else if (b.mode === "bellTell") {
+          b.mode = "bell"; b.modeT = 0.7; b.thrown = 0;
         } else {
           b.mode = "needles"; b.modeT = 1.15; b.thrown = 0;
         }
       }
+    } else if (b.mode === "roots") {
+      // Madre Raíz hace brotar raíces bajo tus pies, una tras otra.
+      b.vx = 0; b.vy += 1950 * dt;
+      var rootTotal = phase2 ? 4 : 3;
+      var shouldRoot = Math.floor((1.0 - b.modeT) / 0.24);
+      while (b.thrown < shouldRoot && b.thrown < rootTotal) {
+        b.thrown++;
+        projectiles.push({
+          x: clamp(pcx + rand(-46, 46), b.minX + 30, b.maxX + b.w - 30),
+          y: b.groundY, vx: 0, vy: 0, r: 16, kind: "root",
+          life: 0.95, warnT: 0.42, groundY: b.groundY, dmg: bossDamage(b)
+        });
+        tone(140, 0.24, "sawtooth", 0.06, 70);
+      }
+      if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = rand(1.0, 1.6) / speedMul; }
+    } else if (b.mode === "bell") {
+      // El Tañedor toca su campana: anillo de agujas en todas direcciones.
+      b.vx = 0; b.vy += 1950 * dt;
+      if (b.thrown === 0) {
+        b.thrown = 1;
+        var bellTotal = phase2 ? 14 : 10;
+        var bellOffset = rand(0, 6.28);
+        for (var bi = 0; bi < bellTotal; bi++) {
+          var ba = bellOffset + bi / bellTotal * 6.283;
+          projectiles.push({
+            x: bcx, y: b.y + 34, vx: Math.cos(ba) * 345, vy: Math.sin(ba) * 345,
+            r: 8, kind: "needle", life: 2.0, angle: ba, tint: "#a8d8ea", dmg: bossDamage(b)
+          });
+        }
+        sfx.seal();
+        cam.shake = Math.max(cam.shake, 5);
+        burst(bcx, b.y + 34, 26, "#a8d8ea", 300, 0.6, 3.6, -20);
+      }
+      if (b.modeT <= 0) {
+        if (phase2 && Math.random() < 0.7 && !p.dead) {
+          // Y desaparece para aparecer al otro lado de Tilia.
+          ghosts.push({ x: b.x, y: b.y, face: b.face, life: 0.35, bossGhost: true, kind: b.kind, mode: b.mode, t: b.t, w: b.w, h: b.h });
+          burst(bcx, b.y + 44, 24, "#a8d8ea", 260, 0.6, 3.6, -30);
+          b.x = clamp(pcx + (bcx > pcx ? -300 : 300) - b.w / 2, b.minX, b.maxX);
+          b.y = b.groundY - b.h;
+          burst(b.x + b.w / 2, b.y + 44, 24, "#a8d8ea", 260, 0.6, 3.6, -30);
+          tone(1244, 0.4, "sine", 0.06, 622);
+        }
+        b.mode = "stalk"; b.modeT = rand(1.0, 1.5) / speedMul;
+      }
     } else if (b.mode === "telegraph") {
       b.vx = 0; b.vy += 1950 * dt;
-      if (Math.random() < 0.6) burst(bcx - b.face * 30, b.y + 80, 2, "#e8b04b", 90, 0.35, 2.6, 60);
+      if (Math.random() < 0.6) burst(bcx - b.face * 30, b.groundY - 4, 2, "#e8b04b", 90, 0.35, 2.6, 60);
       if (b.modeT <= 0) {
         b.mode = "dash"; b.modeT = 0.38;
-        b.vx = b.face * 640 * (phase2 ? 1.15 : 1);
+        b.vx = b.face * (b.kind === "raiz" ? 540 : 640) * (phase2 ? 1.15 : 1) *
+          (b.kind === "vesperaAmarga" ? 1.12 : 1);
         sfx.dash();
       }
     } else if (b.mode === "dash") {
       b.vy = 0;
-      ghosts.push({ x: b.x, y: b.y, face: b.face, life: 0.3, bossGhost: true, runT: 0 });
+      ghosts.push({ x: b.x, y: b.y, face: b.face, life: 0.3, bossGhost: true, kind: b.kind, mode: b.mode, t: b.t, w: b.w, h: b.h });
       if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = rand(1.0, 1.6) / speedMul; }
     } else if (b.mode === "leap") {
       b.vy += 1950 * dt;
@@ -2252,44 +2606,75 @@
         b.mode = "slam"; b.modeT = 1.05; b.vx = 0;
         sfx.slam();
         cam.shake = Math.max(cam.shake, 10);
-        burst(bcx, 480, 34, "#d8c9a3", 360, 0.7, 4.4, 700);
+        burst(bcx, b.groundY, 34, "#d8c9a3", 360, 0.7, 4.4, 700);
         [-1, 1].forEach(function (d) {
-          projectiles.push({ x: bcx + d * 36, y: 452, vx: d * 285 * speedMul, vy: 0, r: 13, kind: "wave", life: 1.3 });
+          projectiles.push({ x: bcx + d * 36, y: b.groundY - 28, vx: d * 285 * speedMul, vy: 0,
+            r: 13, kind: "wave", life: 1.3, groundY: b.groundY, dmg: bossDamage(b) });
         });
+        if (b.kind === "raiz") {
+          // Su golpe también despierta raíces cerca de Tilia.
+          projectiles.push({ x: clamp(pcx, b.minX + 30, b.maxX + b.w - 30), y: b.groundY,
+            vx: 0, vy: 0, r: 16, kind: "root", life: 0.95, warnT: 0.42,
+            groundY: b.groundY, dmg: bossDamage(b) });
+        }
       }
       if (b.modeT <= 0 && b.mode === "leap") { b.mode = "stalk"; b.modeT = 1.2; }
     } else if (b.mode === "slam" || b.mode === "stagger") {
-      b.vx *= Math.pow(0.001, dt);
-      b.vy += 1950 * dt;
+      if (b.kind === "florinda") {
+        b.vx *= Math.pow(0.001, dt);
+        b.vy = Math.min(b.vy + 700 * dt, 240);
+        b.x += b.vx * dt;
+        b.y = Math.min(b.y + b.vy * dt, b.groundY - b.h);
+      } else {
+        b.vx *= Math.pow(0.001, dt);
+        b.vy += 1950 * dt;
+      }
       if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = (b.mode === "stagger" ? rand(1.3, 1.9) : rand(1.0, 1.6)) / speedMul; }
     } else if (b.mode === "needles") {
       b.vx = 0; b.vy += 1950 * dt;
-      var shouldThrow = Math.floor((1.15 - b.modeT) / 0.34);
-      while (b.thrown < shouldThrow && b.thrown < 3) {
+      var needleTotal = b.kind === "vesperaAmarga" ? 5 : 3;
+      var shouldThrow = Math.floor((1.15 - b.modeT) / (1.15 / (needleTotal + 0.5)));
+      while (b.thrown < shouldThrow && b.thrown < needleTotal) {
         b.thrown++;
         var base = Math.atan2((p.y + 26) - (b.y + 30), pcx - bcx);
-        var spread = (b.thrown - 2) * 0.15;
+        var spread = (b.thrown - (needleTotal + 1) / 2) * 0.13;
         var a = base + spread;
         projectiles.push({
           x: bcx, y: b.y + 30, vx: Math.cos(a) * 470, vy: Math.sin(a) * 470,
-          r: 8, kind: "needle", life: 2.2, angle: a
+          r: 8, kind: "needle", life: 2.2, angle: a, dmg: bossDamage(b)
         });
         sfx.slash();
       }
       if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = rand(1.0, 1.6) / speedMul; }
     }
-    moveBody(b, dt, false);
-    b.x = clamp(b.x, 4462, 5240);
+    if (b.kind !== "florinda") moveBody(b, dt, false);
+    b.x = clamp(b.x, b.minX, b.maxX);
+    if (b.kind === "florinda") b.y = clamp(b.y, b.groundY - 330, b.groundY - b.h);
   }
 
   function updateProjectiles(dt) {
     projectiles = projectiles.filter(function (pr) {
       pr.life -= dt;
-      if (pr.kind === "orb") pr.vy += 260 * dt;
+      if (pr.kind === "root") {
+        // Raíz de Madre Raíz: primero se marca el suelo, luego brota.
+        pr.warnT -= dt;
+        if (pr.warnT > 0 && Math.random() < 0.8) {
+          burst(pr.x + rand(-14, 14), pr.groundY - 2, 2, "#9a7fc9", 70, 0.35, 2.6, 240);
+        }
+        var rootBox = { x: pr.x - 15, y: pr.groundY - 96, w: 30, h: 96 };
+        if (pr.warnT <= 0 && state === "playing" && !player.dead && overlap(rootBox, player)) {
+          if (player.dashT <= 0 && player.iframes <= 0) {
+            damagePlayer(pr.dmg || 1, pr.x);
+            return false;
+          }
+        }
+        return pr.life > 0;
+      }
+      if (pr.kind === "orb" || pr.kind === "pollen") pr.vy += 260 * dt;
       pr.x += pr.vx * dt; pr.y += pr.vy * dt;
       if (pr.kind === "wave") {
-        pr.y = 452;
-        if (Math.random() < 0.8) burst(pr.x, 478, 2, "#d8c9a3", 130, 0.4, 3.4, 500);
+        pr.y = (pr.groundY || 480) - 28;
+        if (Math.random() < 0.8) burst(pr.x, (pr.groundY || 480) - 2, 2, "#d8c9a3", 130, 0.4, 3.4, 500);
       }
       var box = { x: pr.x - pr.r, y: pr.y - pr.r, w: pr.r * 2, h: pr.r * 2 };
       if (pr.kind === "silkblast") {
@@ -2310,10 +2695,12 @@
             hitEnemy(e, 4, { noSilk: true, noRecoil: true, knockDir: knockDir || (e.x + e.w / 2 >= pr.x ? 1 : -1) });
           }
         });
-        if (boss.active && !boss.dead && pr.hit.indexOf(boss) < 0 && overlap(box, boss)) {
-          pr.hit.push(boss);
-          hitBoss(4, { noSilk: true, noRecoil: true });
-        }
+        bosses.forEach(function (b) {
+          if (b.active && !b.dead && pr.hit.indexOf(b) < 0 && overlap(box, b)) {
+            pr.hit.push(b);
+            hitBoss(4, { noSilk: true, noRecoil: true }, b);
+          }
+        });
         projectiles.forEach(function (other) {
           if (other !== pr && other.kind !== "silkblast" && other.life > 0 &&
               Math.hypot(other.x - pr.x, other.y - pr.y) < pr.r + other.r + 8) {
@@ -2324,13 +2711,13 @@
       }
       if (pr.kind !== "silkblast" && state === "playing" && !player.dead && overlap(box, player)) {
         if (player.dashT <= 0 && player.iframes <= 0) {
-          // Orbes de enemigos normales vs. aguijones y ondas de Vespera.
-          damagePlayer(pr.kind === "orb" ? enemyDamage() : bossDamage(), pr.x - pr.vx * 0.1);
+          // Orbes de enemigos normales vs. ataques de boss, que
+          // llevan su daño guardado desde que salieron.
+          damagePlayer(pr.kind === "orb" ? enemyDamage() : (pr.dmg || bossDamage()), pr.x - pr.vx * 0.1);
           return false;
         }
       }
-      if (pr.y > 500 && pr.kind !== "wave" && pr.kind !== "silkblast") return false;
-      if (pr.kind === "silkblast" && (pr.y > 1180 || pr.y < -460)) return false;
+      if (pr.y > 1180 || pr.y < -460) return false;
       return pr.life > 0 && pr.x > cam.x - 200 && pr.x < cam.x + VW + 300;
     });
   }
@@ -2365,8 +2752,13 @@
       if (!player.dead) updatePlayer(dt);
       else { player.vy += 1500 * dt; player.y += player.vy * dt; }
       // Dentro de la tienda el mundo de fuera espera quieto.
-      if (!shopInside) { updateEnemies(dt); updateBoss(dt); }
+      if (!shopInside) { updateEnemies(dt); updateBosses(dt); }
       updateProjectiles(dt);
+      // Boss Rush: tras el respiro, sale el siguiente boss.
+      if (bossRush && rushIntermission > 0 && !player.dead) {
+        rushIntermission -= dt;
+        if (rushIntermission <= 0) spawnRushBoss(rushIdx + 1);
+      }
       if (winTimer > 0) {
         winTimer -= dt;
         if (winTimer <= 0) {
@@ -2376,8 +2768,17 @@
           document.getElementById("statTime").textContent = fmtNum(mins) + ":" + (secs < 10 ? "0" : "") + fmtNum(secs);
           document.getElementById("statRosaries").textContent = fmtNum(rosaries);
           document.getElementById("statDeaths").textContent = fmtNum(deaths);
-          document.getElementById("statPlaces").textContent =
-            fmtNum(discoveredCount()) + "/" + fmtNum(ZONES.length);
+          document.getElementById("winKicker").textContent =
+            bossRush ? "Boss Rush superada" : "La Ciudadela canta";
+          document.getElementById("winTitle").textContent =
+            bossRush ? "¡Campeona de la arena!" : "¡Victoria!";
+          document.getElementById("winText").textContent = bossRush
+            ? "Los 5 bosses han caído uno tras otro, y Vespera Amarga se inclina ante el palito de miel de Tilia. Ni una campana se atreve a sonar más fuerte que ella."
+            : "Vespera se inclina ante el palito de miel de Tilia. La polilla de la miel ha conquistado Melaria… por ahora.";
+          document.getElementById("statPlacesLbl").textContent = bossRush ? "Bosses" : "Lugares";
+          document.getElementById("statPlaces").textContent = bossRush
+            ? fmtNum(bossesDefeated) + "/" + fmtNum(RUSH_ORDER.length)
+            : fmtNum(discoveredCount()) + "/" + fmtNum(ZONES.length);
           sfx.win();
           showOverlay("winOverlay");
         }
@@ -2395,7 +2796,9 @@
       // La cámara sigue a Tilia también hacia arriba (Jardín, Galería)
       // y hacia abajo (Cripta, Colmena).
       ty = clamp(player.y + 29 - VH * 0.56, -460, Math.max(-460, 1140 - VH));
-      if (bossStarted && !boss.dead) tx = clamp(tx, 4400 - VW * 0.32, WORLD_W - VW);
+      if (bossRush || (bossStarted && vesperaBoss() && !vesperaBoss().dead)) {
+        tx = clamp(tx, 4400 - VW * 0.32, WORLD_W - VW);
+      }
     }
     cam.x = lerp(cam.x, tx, 1 - Math.pow(0.001, dt * 1.6));
     cam.y = lerp(cam.y, ty, 1 - Math.pow(0.001, dt * 1.3));
@@ -3331,7 +3734,8 @@
   }
 
   function drawGate() {
-    if (!gateClosed || boss.dead) return;
+    if (!gateClosed) return;
+    if (!bossRush && vesperaBoss() && vesperaBoss().dead) return;
     var x = 4436;
     if (x < cam.x - 80 || x > cam.x + VW + 80) return;
     ctx.fillStyle = "rgba(20,16,28,0.92)";
@@ -3400,6 +3804,17 @@
       // anillo del sello
       ctx.strokeStyle = "rgba(255,243,207,0.85)"; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.arc(seal.x, y, 30 + Math.sin(time * 3 + seal.phase) * 2.5, 0, 6.29); ctx.stroke();
+      // Si su guardián sigue vivo, el sello lleva un cerco rojo:
+      // no se puede agarrar hasta vencer al boss.
+      var guardian = guardianFor(seal.place);
+      if (guardian && !guardian.dead) {
+        ctx.strokeStyle = "rgba(255,90,106," + (0.65 + Math.sin(time * 4 + seal.phase) * 0.3) + ")";
+        ctx.lineWidth = 3.4;
+        ctx.setLineDash([12, 9]);
+        ctx.lineDashOffset = -time * 26;
+        ctx.beginPath(); ctx.arc(seal.x, y, 42, 0, 6.29); ctx.stroke();
+        ctx.setLineDash([]);
+      }
       // campanita dorada
       ctx.translate(seal.x, y - 16);
       var bell = ctx.createLinearGradient(0, 0, 0, 34);
@@ -4123,27 +4538,311 @@
     ctx.restore();
   }
 
-  function drawBoss() {
-    var b = boss;
+  function drawBosses() {
+    bosses.forEach(drawBossOne);
+  }
+  function drawBossFigure(kind, x, y, face, alpha, src) {
+    if (kind === "florinda") drawFlorinda(x, y, face, alpha, src);
+    else if (kind === "raiz") drawRaiz(x, y, face, alpha, src);
+    else if (kind === "tanedor") drawTanedor(x, y, face, alpha, src);
+    else drawVespera(x, y, face, alpha, src);
+  }
+  function drawBossOne(b) {
+    if (b.x + b.w < cam.x - 110 || b.x > cam.x + VW + 110) return;
     if (!b.active && !b.dead) {
-      // Vespera waits, silhouetted, before the fight
-      if (b.x > cam.x - 80 && b.x < cam.x + VW + 80) drawVespera(b.x, b.y, -1, 0.55);
+      // El guardián espera, en silueta, junto a su sello.
+      drawBossFigure(b.kind, b.x, b.y, -1, 0.55, b);
       return;
     }
-    if (b.x + b.w < cam.x - 90 || b.x > cam.x + VW + 90) return;
-    var alpha = 1;
-    if (b.dead) alpha = clamp(b.modeT / 1.2, 0, 1);
+    var alpha = b.dead ? clamp(b.modeT / 1.2, 0, 1) : 1;
     if (b.flash > 0) {
       ctx.save();
       ctx.globalAlpha = 0.85;
       ctx.fillStyle = "#ffffff";
-      ctx.beginPath(); ctx.ellipse(b.x + 26, b.y + 44, 34, 50, 0, 0, 6.29); ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(b.x + b.w / 2, b.y + b.h / 2, b.w * 0.65, b.h * 0.58, 0, 0, 6.29);
+      ctx.fill();
       ctx.restore();
     }
-    drawVespera(b.x, b.y, b.face, alpha);
+    // Aviso de ataque gordo: anillo que pulsa alrededor del boss.
+    if (!b.dead && (b.mode === "swoopTell" || b.mode === "pollenTell" ||
+        b.mode === "rootTell" || b.mode === "bellTell")) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,139,150," + (0.6 + Math.sin(time * 14) * 0.35) + ")";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(b.x + b.w / 2, b.y + b.h / 2, b.w * 0.78, b.h * 0.62, 0, 0, 6.29);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawBossFigure(b.kind, b.x, b.y, b.face, alpha, b);
   }
-  function drawVespera(x, y, face, alpha) {
-    var b = boss;
+  // Florinda: abeja reina con corona de pétalos y aguijón.
+  function drawFlorinda(x, y, face, alpha, b) {
+    b = b || boss;
+    ctx.save();
+    ctx.translate(x + b.w / 2, y + b.h);
+    ctx.scale(face, 1);
+    ctx.globalAlpha = alpha;
+    var bob = Math.sin(time * 6) * 3;
+    ctx.translate(0, bob - 6);
+    var flap = Math.sin(time * 34) * 0.55;
+    // alas que zumban
+    [-1, 1].forEach(function (d) {
+      ctx.save();
+      ctx.translate(-6, -52);
+      ctx.rotate(d * (0.7 + flap * d));
+      ctx.beginPath(); ctx.ellipse(-22, 0, 26, 10, -0.4, 0, 6.29);
+      ctx.fillStyle = "rgba(220,242,255,0.5)"; ctx.fill();
+      ctx.strokeStyle = "rgba(255,251,232,0.8)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.restore();
+    });
+    // aguijón
+    ctx.beginPath();
+    ctx.moveTo(-24, -30); ctx.lineTo(-46, -20); ctx.lineTo(-23, -14);
+    ctx.closePath(); flat("#2a1c10", 2.4);
+    // cuerpo a rayas
+    ctx.beginPath(); ctx.ellipse(0, -32, 27, 31, 0.18, 0, 6.29); flat("#f2b84b", 3);
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(0, -32, 27, 31, 0.18, 0, 6.29); ctx.clip();
+    ctx.fillStyle = "#2a1c10";
+    [-44, -28, -12].forEach(function (sy) {
+      ctx.beginPath(); ctx.ellipse(-4, sy, 30, 6.5, 0.18, 0, 6.29); ctx.fill();
+    });
+    ctx.fillStyle = "rgba(255,243,207,0.55)";
+    ctx.beginPath(); ctx.ellipse(12, -48, 9, 14, 0.3, 0, 6.29); ctx.fill();
+    ctx.restore();
+    // patitas y bracitos
+    ctx.strokeStyle = "#2a1c10"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    [[-8, -6, -14, 6], [6, -5, 4, 8], [16, -10, 24, 2]].forEach(function (l) {
+      ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke();
+    });
+    var armWave = Math.sin(time * 5) * 5;
+    ctx.beginPath(); ctx.moveTo(18, -38); ctx.quadraticCurveTo(34, -34 + armWave, 38, -22 + armWave); ctx.stroke();
+    ctx.beginPath(); ctx.arc(39, -21 + armWave, 4.6, 0, 6.29); flat("#f8f3e3", 2);
+    // máscara con mejillas rosas
+    ctx.beginPath(); ctx.ellipse(10, -66, 15, 17, 0.05, 0, 6.29); flat("#f8f3e3", 3);
+    ctx.fillStyle = "rgba(255,150,180,0.65)";
+    ctx.beginPath(); ctx.ellipse(20, -58, 4, 3, 0, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(1, -58, 3.4, 2.6, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#120e18";
+    ctx.beginPath(); ctx.ellipse(16, -68, 3, 6.4, 0.1, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(6, -68, 2.5, 5.6, 0.1, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#ff8b96";
+    ctx.beginPath(); ctx.arc(16, -65.5, 1.3, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(6, -65.8, 1.1, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(8, -53); ctx.quadraticCurveTo(12, -50.5, 16, -53);
+    inkLine(2, "#a83a4e");
+    // antenas con bolitas de polen
+    ctx.strokeStyle = "#2a1c10"; ctx.lineWidth = 2.6;
+    [[4, -80, -8, -98], [16, -80, 24, -100]].forEach(function (a) {
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]);
+      ctx.quadraticCurveTo(a[0], a[1] - 12, a[2], a[3]); ctx.stroke();
+      ctx.beginPath(); ctx.arc(a[2], a[3], 4.4, 0, 6.29); flat("#ffd9e8", 2);
+    });
+    // corona de pétalos
+    for (var pi = 0; pi < 6; pi++) {
+      var pa = -2.7 + pi * 0.52;
+      ctx.save();
+      ctx.translate(10 + Math.cos(pa) * 13, -80 + Math.sin(pa) * 7);
+      ctx.rotate(pa + 1.57);
+      ctx.beginPath(); ctx.ellipse(0, -8, 5.5, 10, 0, 0, 6.29);
+      flat(pi % 2 ? "#ff9ec4" : "#ffd9e8", 2);
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(10, -82, 4.6, 0, 6.29); flat("#ffd91a", 2);
+    ctx.restore();
+  }
+  // Madre Raíz: tronco viviente con núcleo de ámbar.
+  function drawRaiz(x, y, face, alpha, b) {
+    b = b || boss;
+    ctx.save();
+    ctx.translate(x + b.w / 2, y + b.h);
+    ctx.scale(face, 1);
+    ctx.globalAlpha = alpha;
+    var sway = Math.sin(time * 1.8) * 2.4;
+    ctx.translate(sway, 0);
+    // raíces-pie
+    ctx.strokeStyle = "#3a2a1c"; ctx.lineCap = "round";
+    [[-14, -8, -38, 0], [-4, -6, -16, 1], [10, -6, 22, 1], [18, -10, 40, -1]].forEach(function (r) {
+      ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(r[0], r[1]);
+      ctx.quadraticCurveTo((r[0] + r[2]) / 2, r[1] - 8, r[2], r[3]); ctx.stroke();
+    });
+    // brazos-rama con garras
+    var reach = b.mode === "rootTell" ? -14 : Math.sin(time * 2.2) * 5;
+    [[-20, -62, -52, -34 + reach], [22, -64, 54, -40 - reach]].forEach(function (a, ai) {
+      ctx.strokeStyle = "#4a3520"; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]);
+      ctx.quadraticCurveTo((a[0] + a[2]) / 2, a[1] + 16, a[2], a[3]); ctx.stroke();
+      ctx.lineWidth = 4.4; ctx.strokeStyle = "#2e2013";
+      for (var ci = -1; ci <= 1; ci++) {
+        ctx.beginPath(); ctx.moveTo(a[2], a[3]);
+        ctx.lineTo(a[2] + (ai ? 13 : -13), a[3] + ci * 9 + 5); ctx.stroke();
+      }
+    });
+    // tronco
+    ctx.beginPath();
+    ctx.moveTo(-24, 0);
+    ctx.quadraticCurveTo(-30, -46, -17, -74);
+    ctx.quadraticCurveTo(-8, -92, 6, -92);
+    ctx.quadraticCurveTo(22, -90, 25, -66);
+    ctx.quadraticCurveTo(28, -34, 22, 0);
+    ctx.quadraticCurveTo(0, -7, -24, 0);
+    ctx.closePath(); flat("#5a4030", 3.2);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-24, 0); ctx.quadraticCurveTo(-30, -46, -17, -74);
+    ctx.quadraticCurveTo(-8, -92, 6, -92); ctx.quadraticCurveTo(22, -90, 25, -66);
+    ctx.quadraticCurveTo(28, -34, 22, 0); ctx.quadraticCurveTo(0, -7, -24, 0);
+    ctx.closePath(); ctx.clip();
+    ctx.fillStyle = "#43301f";
+    ctx.fillRect(-30, -96, 15, 100);
+    ctx.strokeStyle = "rgba(30,20,12,0.65)"; ctx.lineWidth = 2.4;
+    [-12, -2, 10, 18].forEach(function (bx) {
+      ctx.beginPath(); ctx.moveTo(bx, -88);
+      ctx.quadraticCurveTo(bx + 5, -48, bx - 2, -4); ctx.stroke();
+    });
+    // musgo y setitas
+    ctx.fillStyle = "#6fae62";
+    [[-16, -70], [14, -80], [18, -30], [-20, -26]].forEach(function (m) {
+      ctx.beginPath(); ctx.ellipse(m[0], m[1], 8, 4.6, 0.4, 0, 6.29); ctx.fill();
+    });
+    ctx.restore();
+    // núcleo de ámbar que late
+    var pulse = 1 + Math.sin(time * 4.4) * 0.14;
+    ctx.save();
+    ctx.translate(3, -42); ctx.scale(pulse, pulse);
+    ctx.shadowColor = "rgba(242,184,75,0.95)"; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.ellipse(0, 0, 10, 14, 0, 0, 6.29); flat("#f2b84b", 2.6);
+    ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.ellipse(-2, -4, 4, 6, 0.2, 0, 6.29);
+    ctx.fillStyle = "#fff3cf"; ctx.fill();
+    ctx.restore();
+    // cuernos-rama con hojas
+    [[-8, -88, -30, -116], [14, -88, 34, -112]].forEach(function (h) {
+      ctx.strokeStyle = "#4a3520"; ctx.lineWidth = 7; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(h[0], h[1]);
+      ctx.quadraticCurveTo(h[0] + (h[2] - h[0]) * 0.4, h[1] - 18, h[2], h[3]); ctx.stroke();
+      ctx.lineWidth = 3.6;
+      ctx.beginPath(); ctx.moveTo((h[0] + h[2]) / 2, h[1] - 12);
+      ctx.lineTo((h[0] + h[2]) / 2 + (h[2] > h[0] ? 12 : -12), h[1] - 26); ctx.stroke();
+      ctx.fillStyle = "#8fce6a";
+      ctx.beginPath(); ctx.ellipse(h[2], h[3] - 3, 9, 4.6, h[2] > h[0] ? -0.6 : 0.6, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(h[2] + (h[2] > h[0] ? 8 : -8), h[3] + 5, 7, 4, h[2] > h[0] ? 0.4 : -0.4, 0, 6.29); ctx.fill();
+    });
+    // máscara agrietada
+    ctx.beginPath(); ctx.ellipse(4, -76, 14.5, 17, 0.04, 0, 6.29); flat("#e9e2cf", 3);
+    ctx.beginPath();
+    ctx.moveTo(-4, -90); ctx.lineTo(-1, -82); ctx.lineTo(-5, -75); ctx.lineTo(-1, -67);
+    inkLine(1.7, "rgba(58,42,28,0.75)");
+    ctx.fillStyle = "#160f1e";
+    ctx.beginPath(); ctx.ellipse(11, -78, 3, 6.6, 0.1, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -78, 2.6, 5.8, 0.1, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#c9a8ff";
+    ctx.beginPath(); ctx.arc(11, -75.4, 1.4, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -75.8, 1.2, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(2, -64); ctx.quadraticCurveTo(6, -66.5, 10, -64);
+    inkLine(2.2, "#5a4030");
+    ctx.restore();
+  }
+  // El Tañedor: campanero ciego con una campana por sombrero.
+  function drawTanedor(x, y, face, alpha, b) {
+    b = b || boss;
+    ctx.save();
+    ctx.translate(x + b.w / 2, y + b.h);
+    ctx.scale(face, 1);
+    ctx.globalAlpha = alpha;
+    var bob = b.mode === "stalk" ? Math.abs(Math.sin(b.t * 6)) * -3 : Math.sin(time * 2) * 1.4;
+    var crouch = (b.mode === "telegraph" || b.mode === "bellTell" || b.mode === "leapTell") ? 8 : 0;
+    ctx.translate(0, bob + crouch);
+    var swing = Math.sin(time * (b.mode === "bell" ? 16 : 3)) * (b.mode === "bell" ? 0.34 : 0.1);
+    // túnica acampanada
+    ctx.beginPath();
+    ctx.moveTo(2, -78);
+    ctx.quadraticCurveTo(20, -66, 22, -30);
+    ctx.quadraticCurveTo(27, -8, 19, -1);
+    ctx.quadraticCurveTo(8, -7, 0, -2);
+    ctx.quadraticCurveTo(-10, -8, -18, -1);
+    ctx.quadraticCurveTo(-25, -26, -18, -58);
+    ctx.quadraticCurveTo(-12, -76, 2, -78);
+    ctx.closePath(); flat("#2c4a6e", 3);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(2, -78); ctx.quadraticCurveTo(20, -66, 22, -30);
+    ctx.quadraticCurveTo(27, -8, 19, -1); ctx.quadraticCurveTo(8, -7, 0, -2);
+    ctx.quadraticCurveTo(-10, -8, -18, -1); ctx.quadraticCurveTo(-25, -26, -18, -58);
+    ctx.quadraticCurveTo(-12, -76, 2, -78); ctx.closePath(); ctx.clip();
+    ctx.fillStyle = "#1c3250"; ctx.fillRect(-27, -80, 16, 82);
+    ctx.fillStyle = "rgba(168,216,234,0.75)";
+    [[10, -52], [15, -30], [4, -18], [-4, -40]].forEach(function (d) {
+      ctx.beginPath(); ctx.arc(d[0], d[1], 1.9, 0, 6.29); ctx.fill();
+    });
+    ctx.restore();
+    ctx.beginPath();
+    ctx.moveTo(18, -4); ctx.quadraticCurveTo(8, -10, 0, -5);
+    ctx.quadraticCurveTo(-10, -11, -17, -4);
+    inkLine(2.8, "#e8b04b");
+    // brazos con campanitas
+    [[14, -60, 36, -40], [-12, -60, -32, -34]].forEach(function (a, ai) {
+      var lift = b.mode === "bell" || b.mode === "bellTell" ? -16 : Math.sin(time * 3 + ai * 2) * 4;
+      ctx.strokeStyle = "#1c3250"; ctx.lineWidth = 9; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]);
+      ctx.quadraticCurveTo((a[0] + a[2]) / 2, a[1] + 8, a[2], a[3] + lift); ctx.stroke();
+      ctx.save();
+      ctx.translate(a[2], a[3] + lift);
+      ctx.rotate(swing * (ai ? -1 : 1));
+      ctx.beginPath();
+      ctx.moveTo(-4, -8); ctx.quadraticCurveTo(-10, 2, -11, 9);
+      ctx.lineTo(11, 9); ctx.quadraticCurveTo(10, 2, 4, -8);
+      ctx.closePath(); flat("#e8b04b", 2.4);
+      ctx.beginPath(); ctx.arc(0, 13, 3.4, 0, 6.29); flat("#8a5c1d", 2);
+      ctx.restore();
+    });
+    // máscara ciega: ojos cerrados con una venda
+    ctx.beginPath(); ctx.ellipse(3, -78, 13.5, 17.5, 0.05, 0, 6.29); flat("#f0ead8", 3);
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(3, -78, 13.5, 17.5, 0.05, 0, 6.29); ctx.clip();
+    ctx.fillStyle = "#27406a";
+    ctx.save(); ctx.translate(3, -82); ctx.rotate(-0.1);
+    ctx.fillRect(-16, -5, 32, 10);
+    ctx.restore();
+    ctx.fillStyle = "#e8b04b";
+    ctx.beginPath(); ctx.arc(3, -82, 3, 0, 6.29); ctx.fill();
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(1, -66); ctx.quadraticCurveTo(5, -64.6, 9, -66);
+    inkLine(2, "#5a6a8a");
+    // la gran campana-sombrero, que se balancea al tañer
+    ctx.save();
+    ctx.translate(3, -94);
+    ctx.rotate(swing);
+    var bellGrad = ctx.createLinearGradient(-20, -34, 20, 6);
+    bellGrad.addColorStop(0, "#fff3cf");
+    bellGrad.addColorStop(0.5, "#e8b04b");
+    bellGrad.addColorStop(1, "#9a6a24");
+    ctx.fillStyle = bellGrad;
+    ctx.strokeStyle = "#17131f"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-7, -32);
+    ctx.quadraticCurveTo(-20, -18, -22, 2);
+    ctx.lineTo(22, 2);
+    ctx.quadraticCurveTo(20, -18, 7, -32);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillRect(-23, -1, 46, 5);
+    ctx.strokeRect(-23, -1, 46, 5);
+    ctx.beginPath(); ctx.arc(0, -36, 5, 0, 6.29); flat("#c8323f", 2.2);
+    ctx.strokeStyle = "rgba(122,77,18,0.7)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-13, -24); ctx.quadraticCurveTo(-16, -10, -15, 0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(13, -24); ctx.quadraticCurveTo(16, -10, 15, 0); ctx.stroke();
+    ctx.restore();
+    ctx.restore();
+  }
+  function drawVespera(x, y, face, alpha, src) {
+    var b = src || boss;
+    // Vespera Amarga viste de miel quemada y rojo oscuro.
+    var amarga = b.kind === "vesperaAmarga";
+    var gown = amarga ? "#4a1020" : "#6e2a4a";
+    var gownDark = amarga ? "#2b0714" : "#4c1a38";
     ctx.save();
     ctx.translate(x + 26, y + 88);
     ctx.scale(face, 1);
@@ -4189,9 +4888,9 @@
       ctx.quadraticCurveTo(-13.5, -82, 3, -84);
       ctx.closePath();
     }
-    gownPath(); flat("#6e2a4a", 3);
+    gownPath(); flat(gown, 3);
     ctx.save(); gownPath(); ctx.clip();
-    ctx.fillStyle = "#4c1a38";
+    ctx.fillStyle = gownDark;
     ctx.beginPath();
     ctx.moveTo(-27, -86); ctx.lineTo(-6, -86);
     ctx.quadraticCurveTo(-11, -40, -13 + flutter * 0.6, 0);
@@ -4231,7 +4930,7 @@
       ctx.quadraticCurveTo((sx + hx) / 2 + sleeveDir * 6, (sy + hy) / 2, hx + sleeveDir * 7, hy + 15);
       ctx.quadraticCurveTo(hx + sleeveDir * 1, hy + 9, hx - sleeveDir * 4, hy + 13);
       ctx.quadraticCurveTo((sx + hx) / 2, (sy + hy) / 2 + 5, sx - 2, sy + 5);
-      ctx.closePath(); flat("#4c1a38", 2.6);
+      ctx.closePath(); flat(gownDark, 2.6);
       ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(hx, hy); inkLine(4.6);
     }
     var armSwing = b.mode === "dash" ? -0.9 : Math.sin(b.t * 3.2) * 0.35;
@@ -4336,6 +5035,46 @@
         g.addColorStop(1, "rgba(120,190,60,0)");
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(pr.x, pr.y, 15, 0, 6.29); ctx.fill();
+      } else if (pr.kind === "pollen") {
+        // Polen de Florinda: nube rosa y dorada.
+        var pg2 = ctx.createRadialGradient(pr.x, pr.y, 1, pr.x, pr.y, 17);
+        pg2.addColorStop(0, "#fff0f6");
+        pg2.addColorStop(0.45, "rgba(255,158,196,0.9)");
+        pg2.addColorStop(1, "rgba(242,184,75,0)");
+        ctx.fillStyle = pg2;
+        ctx.beginPath(); ctx.arc(pr.x, pr.y, 17, 0, 6.29); ctx.fill();
+        ctx.fillStyle = "#ffd91a";
+        [[-5, -3], [4, 2], [0, -7]].forEach(function (d) {
+          ctx.beginPath(); ctx.arc(pr.x + d[0], pr.y + d[1], 2.2, 0, 6.29); ctx.fill();
+        });
+      } else if (pr.kind === "root") {
+        // Raíz de Madre Raíz: grieta que avisa y luego brota.
+        var gy = pr.groundY;
+        if (pr.warnT > 0) {
+          ctx.strokeStyle = "rgba(201,168,255," + (0.55 + Math.sin(time * 16) * 0.4) + ")";
+          ctx.lineWidth = 3; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(pr.x - 26, gy - 2); ctx.lineTo(pr.x - 8, gy - 6);
+          ctx.lineTo(pr.x + 4, gy - 2); ctx.lineTo(pr.x + 26, gy - 7);
+          ctx.stroke();
+          ctx.fillStyle = "rgba(201,168,255,0.35)";
+          ctx.beginPath(); ctx.ellipse(pr.x, gy - 3, 28, 6, 0, 0, 6.29); ctx.fill();
+        } else {
+          var grow = clamp((0.42 + 0.53 - pr.life) / 0.14, 0, 1);
+          var rh = 96 * grow;
+          ctx.fillStyle = "#4a3520";
+          ctx.strokeStyle = "#17131f"; ctx.lineWidth = 2.6;
+          [[-13, 0.72], [0, 1], [13, 0.8]].forEach(function (sp) {
+            ctx.beginPath();
+            ctx.moveTo(pr.x + sp[0] - 8, gy);
+            ctx.quadraticCurveTo(pr.x + sp[0] - 3, gy - rh * sp[1] * 0.6, pr.x + sp[0], gy - rh * sp[1]);
+            ctx.quadraticCurveTo(pr.x + sp[0] + 4, gy - rh * sp[1] * 0.55, pr.x + sp[0] + 8, gy);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+          });
+          ctx.fillStyle = "#8fce6a";
+          ctx.beginPath(); ctx.ellipse(pr.x + 6, gy - rh * 0.82, 8, 4, -0.6, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(pr.x - 9, gy - rh * 0.6, 7, 3.6, 0.6, 0, 6.29); ctx.fill();
+        }
       } else if (pr.kind === "needle") {
         // Aguijón de Vespera: punta oscura con franjas ámbar.
         ctx.save();
@@ -4349,7 +5088,7 @@
         ctx.closePath();
         ctx.fillStyle = "#2a1c10"; ctx.fill();
         ctx.strokeStyle = "rgba(255,243,207,0.65)"; ctx.lineWidth = 1.4; ctx.stroke();
-        ctx.strokeStyle = "#f2b84b"; ctx.lineWidth = 3; ctx.lineCap = "round";
+        ctx.strokeStyle = pr.tint || "#f2b84b"; ctx.lineWidth = 3; ctx.lineCap = "round";
         [-9, -2, 5].forEach(function (sx) {
           ctx.beginPath(); ctx.moveTo(sx, -3.6); ctx.lineTo(sx + 2.5, 3.6); ctx.stroke();
         });
@@ -4389,17 +5128,18 @@
         ctx.restore();
       } else if (pr.kind === "wave") {
         var dir = pr.vx > 0 ? 1 : -1;
+        var wy = pr.groundY || 480;
         ctx.fillStyle = "rgba(216,201,163,0.92)";
         ctx.beginPath();
-        ctx.moveTo(pr.x - dir * 20, 480);
-        ctx.quadraticCurveTo(pr.x - dir * 4, 416, pr.x + dir * 12, 428);
-        ctx.quadraticCurveTo(pr.x + dir * 24, 452, pr.x + dir * 20, 480);
+        ctx.moveTo(pr.x - dir * 20, wy);
+        ctx.quadraticCurveTo(pr.x - dir * 4, wy - 64, pr.x + dir * 12, wy - 52);
+        ctx.quadraticCurveTo(pr.x + dir * 24, wy - 28, pr.x + dir * 20, wy);
         ctx.closePath(); ctx.fill();
         ctx.fillStyle = "rgba(255,244,214,0.85)";
         ctx.beginPath();
-        ctx.moveTo(pr.x - dir * 8, 480);
-        ctx.quadraticCurveTo(pr.x, 434, pr.x + dir * 12, 442);
-        ctx.quadraticCurveTo(pr.x + dir * 16, 462, pr.x + dir * 12, 480);
+        ctx.moveTo(pr.x - dir * 8, wy);
+        ctx.quadraticCurveTo(pr.x, wy - 46, pr.x + dir * 12, wy - 38);
+        ctx.quadraticCurveTo(pr.x + dir * 16, wy - 18, pr.x + dir * 12, wy);
         ctx.closePath(); ctx.fill();
       }
     });
@@ -4506,15 +5246,17 @@
         var g = groundBelow(e.x + e.w / 2, e.y + e.h);
         if (g !== null) drawShadow(e.x + e.w / 2, g, e.w * 0.42);
       });
-      if (boss.active || !boss.dead) drawShadow(boss.x + 26, 480, 30);
+      bosses.forEach(function (b) {
+        if (!b.dead) drawShadow(b.x + b.w / 2, b.groundY, b.w * 0.55);
+      });
     }
 
     enemies.forEach(drawEnemy);
-    drawBoss();
+    drawBosses();
     }
 
     ghosts.forEach(function (g) {
-      if (g.bossGhost) drawVespera(g.x, g.y, g.face, g.life * 0.9);
+      if (g.bossGhost) drawBossFigure(g.kind || "vespera", g.x, g.y, g.face, g.life * 0.9, g);
       else drawTilia(g.x, g.y, g.face, g.runT, { alpha: g.life * 1.4, air: true, diving: g.diving });
     });
 
@@ -4596,11 +5338,11 @@
     { title: "Antes, Melaria cantaba",
       text: "Las campanas de la Ciudadela marcaban las horas, las cosechas y hasta los sueños. Cada panal del reino zumbaba con su canto y la miel brillaba en los canales, y nadie tenía que preguntarse qué hora era: <b>se escuchaba</b>." },
     { title: "Una noche, callaron",
-      text: "Nadie sabe por qué. Solo que <b>Vespera</b>, la guardiana de la Ciudadela, cerró la gran puerta y escondió sus <b>3 sellos de campana</b> donde el reino aún sueña. Desde entonces, Melaria duerme a medias." },
+      text: "Nadie sabe por qué. Solo que <b>Vespera</b>, la guardiana de la Ciudadela, cerró la gran puerta y entregó sus <b>3 sellos de campana</b> a tres guardianes: <b>Florinda</b> en el Jardín, <b>Madre Raíz</b> en la Cripta y <b>el Tañedor</b> en la Galería. Desde entonces, Melaria duerme a medias." },
     { title: "Y llegó Tilia",
       text: "Una polilla de la miel con un <b>palito de miel dorado</b> y la costumbre de seguir el olor de la miel que nadie más huele. Ese olor la trajo hasta la Gruta Musgosa, justo detrás de donde todo empezó a callar." },
     { title: "Que vuelvan a cantar",
-      text: "Encuentra los 3 sellos, abre la Ciudadela y despierta a Vespera. Si las campanas vuelven a sonar, Melaria recordará cómo se sueña <b>despierto</b>." }
+      text: "Vence a los tres guardianes, reúne los 3 sellos, abre la Ciudadela y despierta a Vespera. Si las campanas vuelven a sonar, Melaria recordará cómo se sueña <b>despierto</b>." }
   ];
   var loreIdx = 0;
   function lorePages() {
@@ -4645,28 +5387,35 @@
     hideOverlays();
     input.jumpPressed = input.attackPressed = input.dashPressed =
       input.bindPressed = input.powerPressed = input.pickupPressed = false;
-    showToast(superMode ? "Super Hardmode" : hardMode ? "Hard Mode" : "Gruta Musgosa",
-      superMode
-        ? "Enemigos y Vespera: ×2 vida · daño como Hard (2 y 3) · miel la mitad, untarte cuesta 60 · tienda al doble y sin miel espesa · Marga ×1,5"
-        : hardMode
-          ? "Enemigos: 2 máscaras por golpe · Vespera: 3 · busca los 3 sellos"
-          : "Explora: la Ciudadela necesita los 3 sellos de campana", 3600);
+    showToast(bossRush ? "Boss Rush" : superMode ? "Super Hardmode" : hardMode ? "Hard Mode" : "Gruta Musgosa",
+      bossRush
+        ? "5 bosses seguidos en la arena · empiezas con 6 máscaras y la miel llena · al vencer a cada boss recuperas 2 máscaras"
+        : superMode
+          ? "Enemigos y bosses: ×2 vida · daño como Hard · miel la mitad, untarte cuesta 60 · tienda al doble y sin miel espesa · Marga ×1,5"
+          : hardMode
+            ? "Enemigos: 2 máscaras por golpe · los bosses quitan una máscara más · vence a los guardianes y reúne los 3 sellos"
+            : "Explora: cada sello lo guarda un boss y la Ciudadela necesita los 3", 3600);
     zoneIdx = zoneAt(player.x + 17, player.y + 29);
+    if (bossRush) sfx.boss();
   }
   function startGame(mode, withLore) {
     ensureAudio();
-    // Con "normal", "hard" o "super" se elige modo; sin argumento
-    // (reiniciar, jugar otra vez) se mantiene el modo anterior.
-    // La intro de lore solo sale al empezar desde el menú.
+    // Con "normal", "hard", "super" o "rush" se elige modo; sin
+    // argumento (reiniciar, jugar otra vez) se mantiene el modo
+    // anterior. La intro de lore solo sale al empezar desde el
+    // menú, y nunca en Boss Rush: a la arena, directa.
     if (typeof mode === "string") {
       hardMode = mode === "hard";
       superMode = mode === "super";
+      bossRush = mode === "rush";
     }
     resetGame();
     // De pie en el suelo tras la intro, no flotando.
     player.y = 422; player.grounded = true;
-    cam.x = 0; cam.y = clamp(player.y + 29 - VH * 0.56, -460, Math.max(-460, 1140 - VH));
-    if (withLore) {
+    if (!bossRush) {
+      cam.x = 0; cam.y = clamp(player.y + 29 - VH * 0.56, -460, Math.max(-460, 1140 - VH));
+    }
+    if (withLore && !bossRush) {
       state = "lore";
       loreIdx = 0;
       renderLore();
@@ -4677,6 +5426,15 @@
   }
   function respawn() {
     ensureAudio();
+    if (bossRush) {
+      // En Boss Rush, caer significa empezar la rush de cero
+      // (las caídas se siguen contando).
+      var falls = deaths;
+      startGame("rush");
+      deaths = falls;
+      updateHUD();
+      return;
+    }
     shopInside = false; shopReturn = null; shopSpeech.t = 0;
     player = newPlayer(spawn.x, spawn.y);
     player.silk = 60;
@@ -4689,12 +5447,13 @@
     palCurrent = null;
     enemies = freshEnemies();
     projectiles = [];
-    if (bossStarted && !boss.dead) {
-      boss = newBoss();
-      bossStarted = false;
-      gateClosed = false;
-      document.getElementById("bossBar").classList.remove("show");
-    }
+    // Los bosses que no venciste se recuperan en su sitio; los
+    // que ya cayeron se quedan caídos.
+    bosses.forEach(function (b) { if (!b.dead) resetBossToHome(b); });
+    boss = vesperaBoss();
+    if (boss && !boss.dead) bossStarted = false;
+    gateClosed = false;
+    document.getElementById("bossBar").classList.remove("show");
     cam.x = clamp(spawn.x - VW / 2, WORLD_MIN_X, Math.max(WORLD_MIN_X, WORLD_W - VW));
     state = "playing";
     hideOverlays();
@@ -4705,12 +5464,18 @@
     if (corazaOpen) { closeCoraza(); return; }
     if (state === "playing") {
       state = "paused";
-      document.getElementById("pauseText").textContent = superMode
-        ? "Super Hardmode: enemigos y Vespera tienen ×2 vida y quitan 2 y 3 máscaras; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble, no hay miel espesa y Marga cobra ×1,5. Tilia pliega las alas."
-        : hardMode
-          ? "Hard Mode: los enemigos quitan 2 máscaras y Vespera quita 3. Tilia pliega las alas."
-          : "Tilia pliega las alas. Melaria no se mueve sin ti.";
-      var alternatives = superMode ? ["normal", "hard"]
+      document.getElementById("pauseText").textContent = bossRush
+        ? "Boss Rush: vas por el boss " + fmtNum(rushIdx + 1) + " de " + fmtNum(RUSH_ORDER.length) +
+          ". Al vencer a cada boss recuperas 2 máscaras y la miel. Tilia pliega las alas."
+        : superMode
+          ? "Super Hardmode: enemigos y bosses tienen ×2 vida y quitan una máscara más; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble, no hay miel espesa y Marga cobra ×1,5. Tilia pliega las alas."
+          : hardMode
+            ? "Hard Mode: los enemigos quitan 2 máscaras y los bosses quitan una máscara más que en normal. Tilia pliega las alas."
+            : "Tilia pliega las alas. Melaria no se mueve sin ti.";
+      document.getElementById("pauseRushBtn").textContent =
+        bossRush ? "Reiniciar Boss Rush" : "Boss Rush";
+      var alternatives = bossRush ? ["normal", "super"]
+        : superMode ? ["normal", "hard"]
         : hardMode ? ["normal", "super"] : ["hard", "super"];
       var labels = {
         normal: "Reiniciar en Normal",
@@ -4749,16 +5514,37 @@
     });
     document.getElementById("mapHeart").classList.toggle("got", heartTaken);
     document.getElementById("mapCucharilla").classList.toggle("got", dedalTaken);
+    if (bossRush) {
+      document.getElementById("mapObjective").textContent =
+        "Boss Rush: 5 bosses seguidos en la arena. Vas por el " +
+        fmtNum(Math.min(rushIdx + 1, RUSH_ORDER.length)) + " de " + fmtNum(RUSH_ORDER.length) + ".";
+      var rushLines = RUSH_ORDER.map(function (kind, i) {
+        var def = BOSS_DEFS[kind];
+        if (i < bossesDefeated) return '<div class="got">✓ ' + def.name + " — " + def.title + "</div>";
+        if (i === rushIdx) return "<div>◆ " + def.name + " — " + def.title + " (ahora)</div>";
+        return "<div>○ " + def.name + " — " + def.title + "</div>";
+      });
+      rushLines.push('<div class="got">◆ Al vencer a cada boss recuperas 2 máscaras y toda la miel</div>');
+      document.getElementById("mapSeals").innerHTML = rushLines.join("");
+      return;
+    }
     document.getElementById("mapObjective").textContent = sealsGot >= 3
-      ? "Los 3 sellos cantan: la puerta de la Ciudadela está abierta, al este del Fondo Óseo."
-      : "La puerta de la Ciudadela necesita los 3 sellos de campana. Llevas " + fmtNum(sealsGot) + ".";
+      ? "Los 3 sellos cantan: la puerta de la Ciudadela está abierta, al este del Fondo Óseo. Vespera te espera en su arena."
+      : "La puerta de la Ciudadela necesita los 3 sellos de campana, y cada sello lo guarda un boss. Llevas " + fmtNum(sealsGot) + ".";
     var lines = seals.map(function (seal) {
       var place = null;
       ZONES.forEach(function (z) { if (z.id === seal.place) place = z; });
       var ofPlace = { jardin: "del Jardín Colgante", cripta: "de la Cripta de Raíces", galeria: "de la Galería de Campanas" }[seal.place];
+      var guardian = guardianFor(seal.place);
       if (seal.taken) return '<div class="got">✓ Sello ' + ofPlace + "</div>";
-      if (discovered[seal.place]) return "<div>○ Un sello duerme en " + place.name + "</div>";
-      return "<div>○ Un sello duerme en un lugar sin descubrir</div>";
+      if (guardian && guardian.dead) {
+        return '<div class="got">◆ ' + guardian.name + " ha caído: el sello " + ofPlace + " está libre</div>";
+      }
+      if (discovered[seal.place]) {
+        return "<div>○ El sello de " + place.name + " lo guarda " +
+          (guardian ? guardian.name : "un boss") + "</div>";
+      }
+      return "<div>○ Un sello duerme en un lugar sin descubrir, guardado por un boss</div>";
     });
     lines.push(superMode
       ? "<div>○ En Super Hardmode la Cucharilla de Miel no está detrás del inicio</div>"
@@ -4984,7 +5770,8 @@
   }
   function resetWorldKeepingAchievements() {
     var sealTaken = seals.map(function (seal) { return seal.taken; });
-    var bossWasDead = boss.dead;
+    var deadBossKinds = bosses.filter(function (b) { return b.dead; })
+      .map(function (b) { return b.kind; });
     enemies = freshEnemies();
     beads = freshBeads();
     seals = freshSeals();
@@ -4999,12 +5786,15 @@
     shopSpeech.t = 0; brunoLast = {}; brunoTalkIdx = 0;
     dedalSpeechIdx = 0; speech.t = 0; speech.lines = [];
     discovered.gruta = true;
-    if (bossWasDead) {
-      // Vencer a Vespera es un logro: no vuelve.
-      boss.active = false; bossStarted = true; gateClosed = false;
-    } else {
-      boss = newBoss(); bossStarted = false; gateClosed = false;
-    }
+    // Vencer a un boss es un logro: los que ya cayeron no vuelven.
+    bosses = freshBosses();
+    bosses.forEach(function (b) {
+      if (deadBossKinds.indexOf(b.kind) >= 0) { b.dead = true; b.active = false; b.hp = 0; }
+    });
+    bossesDefeated = deadBossKinds.length;
+    boss = vesperaBoss();
+    bossStarted = !!(boss && boss.dead);
+    gateClosed = false;
     document.getElementById("bossBar").classList.remove("show");
     player.x = 180; player.y = 422;
     player.vx = 0; player.vy = 0; player.face = 1;
@@ -5061,6 +5851,8 @@
   document.getElementById("startBtn").addEventListener("click", function () { startGame("normal", true); });
   document.getElementById("hardBtn").addEventListener("click", function () { startGame("hard", true); });
   document.getElementById("superBtn").addEventListener("click", function () { startGame("super", true); });
+  document.getElementById("rushBtn").addEventListener("click", function () { startGame("rush"); });
+  document.getElementById("pauseRushBtn").addEventListener("click", function () { startGame("rush"); });
   document.getElementById("loreNextBtn").addEventListener("click", nextLore);
   document.getElementById("loreSkipBtn").addEventListener("click", endLore);
   document.getElementById("lorePanel").addEventListener("click", function (e) {
