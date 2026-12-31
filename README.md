@@ -1,5 +1,7 @@
 # Hollow Knight: honey sing
 
+
+🎮 **Juga-hi aquí:** https://bielbellver.github.io/hollowNight_HoneySing/
 Joc de plataformes per a mòbil protagonitzat per la Tilia, la papallona de la mel. Explora Melaria, el regne de la mel, reuneix els 3 segells de campana i enfronta't a la Vespera, guardiana de la Ciutadella.
 
 ## Com jugar
