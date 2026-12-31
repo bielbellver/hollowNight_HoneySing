@@ -644,7 +644,7 @@
         <div><span class="dot">◆</span><span><b>Recoger</b> — los sellos, el Corazón de Miel y la Cucharilla no se agarran solos: acércate y pulsa <b>Recoger</b> (tecla E). El botón brilla cuando hay algo cerca</span></div>
         <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
         <div><span class="dot">◆</span><span><b>Fragmentos de coraza</b> — cada enemigo suelta <b>2</b> al caer. En el <b>Refugio de Detrás</b>, <b>Marga</b> te cambia <b>6 fragmentos por 15 gotas</b> o, por <b>10</b>, reinicia Melaria sin quitarte lo que ya conseguiste. En <b>Super Hardmode</b> cobra <b>×1,5</b>: 9 y 15 fragmentos</span></div>
-        <div><span class="dot">◆</span><span><b>Bosses</b> — en Normal, Hard y Super Hardmode, <b>Florinda</b>, <b>Madre Raíz</b> y <b>el Tañedor</b> aparecen <b>al azar</b>: cada partida guardan un sello distinto entre el Jardín Colgante, la Cripta de Raíces y la Galería de Campanas, así que nunca sabes quién te espera. <b>Todos los bosses hacen 2 de daño</b> por golpe, también Vespera. <b>Madre Raíz</b> tiene <b>muchísima vida</b>, pero brota <b>pocas raíces</b> y son <b>más pequeñas</b>. Una vez brotadas, el <b>tronco no hace daño</b> y te <b>corta el paso</b> como un muro, pero la <b>punta pincha</b>: tocarla o apoyarte en ella te hace <b>2 de daño</b>. Tienen <b>1 de vida</b> y duran <b>6 segundos</b> clavadas en el suelo: rómpelas a golpes con el palito (o rebotando en picado sobre ellas, o con el Canto de Miel), salta por encima sin tocar la punta o espera a que se replieguen solas. Hasta que no venzas al guardián, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
+        <div><span class="dot">◆</span><span><b>Bosses</b> — en Normal, Hard y Super Hardmode, <b>Florinda</b>, <b>Madre Raíz</b> y <b>el Tañedor</b> aparecen <b>al azar</b>: cada partida guardan un sello distinto entre el Jardín Colgante, la Cripta de Raíces y la Galería de Campanas, así que nunca sabes quién te espera. <b>Todos los bosses hacen 2 de daño</b> por golpe, también Vespera. <b>Vespera Amarga</b>, su segunda forma, al saltar hace la <b>onda 3 veces</b> seguidas y a mitad del dash lanza <b>3 aguijones</b> en abanico sin frenar; la Vespera normal hace lo mismo cuando entra en su segunda fase. <b>Madre Raíz</b> tiene <b>muchísima vida</b>, pero brota <b>pocas raíces</b> y son <b>más pequeñas</b>. Una vez brotadas, el <b>tronco no hace daño</b> y te <b>corta el paso</b> como un muro, pero la <b>punta pincha</b>: tocarla o apoyarte en ella te hace <b>2 de daño</b>. Tienen <b>1 de vida</b> y duran <b>6 segundos</b> clavadas en el suelo: rómpelas a golpes con el palito (o rebotando en picado sobre ellas, o con el Canto de Miel), salta por encima sin tocar la punta o espera a que se replieguen solas. Hasta que no venzas al guardián, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
         <div><span class="dot">◆</span><span><b>Boss Rush</b> — los 5 bosses seguidos en la arena, con cronómetro. Entre boss y boss recuperas 2 máscaras y la miel</span></div>
         <div><span class="dot">◆</span><span><b>Bancos</b> — descansa para curarte y guardar tu avance</span></div>
         <div><span class="dot">◆</span><span><b>Explorar</b> — sube, baja, desvíate y mira también detrás de donde empiezas: hay sellos, atajos y tesoros fuera del camino. Sin los 3 sellos, la Ciudadela no se abre</span></div>
@@ -1332,7 +1332,8 @@
       rewardBeads: def.rewardBeads, rewardFragments: def.rewardFragments,
       hp: hp, maxHp: hp, face: -1, active: false, dead: false,
       mode: "stalk", modeT: 0.9, flash: 0, stagger: 0, sinceStagger: 0,
-      grounded: false, t: 0, thrown: 0, summoned: false, aimX: 0, aimY: 0
+      grounded: false, t: 0, thrown: 0, summoned: false, aimX: 0, aimY: 0,
+      wavePulses: 0, waveTotal: 1, waveT: 0, dashNeedlesThrown: false
     };
   }
   function freshBosses() {
@@ -1390,6 +1391,7 @@
     b.x = b.homeX; b.y = b.homeY; b.vx = 0; b.vy = 0;
     b.hp = b.maxHp; b.active = false; b.mode = "stalk"; b.modeT = 0.9;
     b.sinceStagger = 0; b.thrown = 0; b.summoned = false; b.flash = 0;
+    b.wavePulses = 0; b.waveTotal = 1; b.waveT = 0; b.dashNeedlesThrown = false;
     enemies = enemies.filter(function (e) { return e.summonedBy !== b.kind; });
     // Al resetearse el combate por alejarte (o al caer ella),
     // las raíces de Madre Raíz se retiran de golpe.
@@ -2557,6 +2559,15 @@
     });
   }
 
+  // Una onda del golpe al aterrizar del salto: sale hacia los
+  // dos lados a la vez, pegada al suelo.
+  function spawnSlamWave(b, speedMul) {
+    var bcx = b.x + b.w / 2;
+    [-1, 1].forEach(function (d) {
+      projectiles.push({ x: bcx + d * 36, y: b.groundY - 28, vx: d * 285 * speedMul, vy: 0,
+        r: 13, kind: "wave", life: 1.3, groundY: b.groundY, dmg: bossDamage(b) });
+    });
+  }
   function updateBosses(dt) {
     bosses.forEach(function (b) { updateBoss(dt, b); });
   }
@@ -2581,6 +2592,11 @@
     var pcx = p.x + 17, bcx = b.x + b.w / 2;
     var phase2 = b.hp <= b.maxHp * ((b.kind === "vesperaAmarga" || b.kind === "raiz") ? 0.65 : 0.55);
     var speedMul = (phase2 ? 1.35 : 1) * (b.kind === "vesperaAmarga" ? 1.18 : 1) * (b.kind === "raiz" ? 1.12 : 1);
+    // La segunda forma de Vespera: Vespera Amarga lo es siempre,
+    // y la Vespera normal entra en ella en su segunda fase. En
+    // segunda forma, al saltar hace la onda 3 veces seguidas y
+    // a mitad del dash lanza 3 aguijones sin frenar.
+    var secondForm = b.kind === "vesperaAmarga" || (b.kind === "vespera" && phase2);
     if (b.mode !== "swoop" && b.mode !== "dash") b.face = pcx > bcx ? 1 : -1;
     b.modeT -= dt;
 
@@ -2739,6 +2755,7 @@
       if (Math.random() < 0.6) burst(bcx - b.face * 30, b.groundY - 4, 2, "#e8b04b", 90, 0.35, 2.6, 60);
       if (b.modeT <= 0) {
         b.mode = "dash"; b.modeT = 0.38;
+        b.dashNeedlesThrown = false;
         b.vx = b.face * (b.kind === "raiz" ? 660 : 640) * (phase2 ? 1.15 : 1) *
           (b.kind === "vesperaAmarga" ? 1.12 : 1);
         sfx.dash();
@@ -2746,18 +2763,40 @@
     } else if (b.mode === "dash") {
       b.vy = 0;
       ghosts.push({ x: b.x, y: b.y, face: b.face, life: 0.3, bossGhost: true, kind: b.kind, mode: b.mode, t: b.t, w: b.w, h: b.h });
+      // Segunda forma: a mitad de camino del dash (cuando modeT
+      // cruza la mitad de sus 0,38 s, y como la velocidad es
+      // constante, también es la mitad del recorrido) lanza 3
+      // aguijones en abanico hacia Tilia, sin frenar el dash.
+      if (secondForm && !b.dashNeedlesThrown && b.modeT <= 0.2) {
+        b.dashNeedlesThrown = true;
+        if (!p.dead) {
+          var dashBase = Math.atan2((p.y + 26) - (b.y + 30), pcx - bcx);
+          [-0.17, 0, 0.17].forEach(function (off) {
+            var na = dashBase + off;
+            projectiles.push({
+              x: bcx, y: b.y + 30, vx: Math.cos(na) * 500, vy: Math.sin(na) * 500,
+              r: 8, kind: "needle", life: 2.2, angle: na, dmg: bossDamage(b)
+            });
+          });
+          burst(bcx, b.y + 30, 14, "#e8b04b", 220, 0.4, 3.2, -20);
+          sfx.slash();
+        }
+      }
       if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = rand(1.0, 1.6) / speedMul; }
     } else if (b.mode === "leap") {
       b.vy += 1950 * dt;
       if (b.grounded && b.vy >= 0 && b.modeT < 0.55) {
-        b.mode = "slam"; b.modeT = 1.05; b.vx = 0;
+        // Segunda forma: la onda del aterrizaje sale 3 veces
+        // seguidas, una ahora y dos más cada 0,34 s durante el
+        // slam (por eso el slam dura un poco más).
+        b.mode = "slam"; b.modeT = secondForm ? 1.3 : 1.05; b.vx = 0;
+        b.waveTotal = secondForm ? 3 : 1;
+        b.wavePulses = 1;
+        b.waveT = 0.34;
         sfx.slam();
         cam.shake = Math.max(cam.shake, 10);
         burst(bcx, b.groundY, 34, "#d8c9a3", 360, 0.7, 4.4, 700);
-        [-1, 1].forEach(function (d) {
-          projectiles.push({ x: bcx + d * 36, y: b.groundY - 28, vx: d * 285 * speedMul, vy: 0,
-            r: 13, kind: "wave", life: 1.3, groundY: b.groundY, dmg: bossDamage(b) });
-        });
+        spawnSlamWave(b, speedMul);
         if (b.kind === "raiz") {
           // Su golpe también despierta dos raíces a los lados
           // de Tilia, que duran un tiempo si no las rompe.
@@ -2774,6 +2813,20 @@
       } else {
         b.vx *= Math.pow(0.001, dt);
         b.vy += 1950 * dt;
+      }
+      // Las ondas que faltan de la segunda forma: la 2ª y la 3ª
+      // salen cada 0,34 s, con su golpe de suelo y su temblor,
+      // para que se puedan saltar una a una.
+      if (b.mode === "slam" && b.wavePulses < b.waveTotal) {
+        b.waveT -= dt;
+        if (b.waveT <= 0) {
+          b.wavePulses++;
+          b.waveT = 0.34;
+          spawnSlamWave(b, speedMul);
+          sfx.slam();
+          cam.shake = Math.max(cam.shake, 7);
+          burst(bcx, b.groundY, 24, "#d8c9a3", 320, 0.6, 4, 700);
+        }
       }
       if (b.modeT <= 0) { b.mode = "stalk"; b.modeT = (b.mode === "stagger" ? rand(1.3, 1.9) : rand(1.0, 1.6)) / speedMul; }
     } else if (b.mode === "needles") {
