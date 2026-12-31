@@ -107,6 +107,17 @@
     background: radial-gradient(circle at 35% 30%, #fff3cf, #d9a84e 55%, #8a5c1d);
     box-shadow: 0 0 8px rgba(230,180,80,.65), inset 0 0 3px rgba(0,0,0,.4);
   }
+  #fragments {
+    display: flex; align-items: center; gap: 6px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 19px;
+    color: #d9f2e4; text-shadow: 0 2px 4px #000;
+  }
+  #fragments .shard {
+    width: 15px; height: 17px; flex: none;
+    clip-path: polygon(50% 0%, 92% 28%, 76% 100%, 18% 88%, 4% 34%);
+    background: linear-gradient(145deg, #f4efe2 0 34%, #8fc7b4 35% 68%, #466b63 69%);
+    filter: drop-shadow(0 0 6px rgba(143,199,180,.75));
+  }
   .iconBtn {
     width: 42px; height: 42px; min-height: 42px; border-radius: 50%;
     border: 1px solid rgba(236,229,216,.4);
@@ -275,6 +286,10 @@
     #joyKnob { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
     #silkWrap { width: 104px; }
     .mask { width: 17px; height: 22px; }
+    #hud { padding-left: 10px; padding-right: 10px; }
+    #hudRight { gap: 6px; }
+    #fragments, #rosaries { font-size: 16px; gap: 5px; }
+    .iconBtn { width: 36px; height: 36px; min-height: 36px; }
   }
   @media (max-width: 340px) {
     .ctl { width: 52px; height: 52px; min-height: 52px; }
@@ -453,6 +468,47 @@
   .loreButtons .btn.ghost { margin-left: 0; }
 
 
+  /* ---------- Marga, la coleccionista de corazas ---------- */
+  #corazaOverlay {
+    background: radial-gradient(ellipse at 50% 42%, rgba(16,24,24,.72), rgba(3,6,8,.94) 82%);
+    padding-bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  #corazaPanel { max-width: 560px; }
+  #corazaText {
+    font-style: italic; font-size: clamp(16px, 4vw, 20px); line-height: 1.55;
+    color: #e9dfc6; text-shadow: 0 2px 8px #000;
+    margin: 14px auto 0; max-width: 500px;
+  }
+  .corazaBalances {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px;
+    font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .06em;
+  }
+  .corazaBalances span {
+    border: 1px solid rgba(143,199,180,.55); border-radius: 99px;
+    background: rgba(10,18,18,.68); padding: 7px 13px; color: #eaf6ef;
+  }
+  .corazaBalances b { color: #ffd678; }
+  .serviceButtons { display: grid; gap: 11px; margin: 18px auto 0; max-width: 520px; }
+  .serviceBtn {
+    cursor: pointer; text-align: left; width: 100%;
+    border: 1px solid rgba(203,189,143,.65); border-radius: 7px;
+    background: linear-gradient(180deg, rgba(48,58,54,.94), rgba(18,26,28,.96));
+    color: #f6f0dd; padding: 14px 17px; min-height: 68px;
+    box-shadow: 0 7px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
+    font-family: "Spectral", Georgia, serif;
+  }
+  .serviceBtn:hover:not(:disabled) { filter: brightness(1.13); }
+  .serviceBtn:active:not(:disabled) { transform: scale(.985); }
+  .serviceBtn:disabled { opacity: .42; cursor: default; }
+  .serviceBtn strong {
+    display: block; font-family: "Cinzel", serif; font-size: 16px;
+    letter-spacing: .13em; text-transform: uppercase; color: #fff3cf;
+  }
+  .serviceBtn small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; color: #d8cfb6; }
+  .serviceBtn.resetService { background: linear-gradient(180deg, rgba(74,38,52,.95), rgba(30,16,30,.97)); }
+  .corazaNote { margin: 14px auto 0; max-width: 500px; font-size: 14.5px; line-height: 1.45; color: #cfc6ae; }
+  #corazaCloseBtn { margin-top: 16px; }
+
   /* ---------- Map ---------- */
   #mapOverlay { background: radial-gradient(ellipse at 50% 42%, rgba(10,12,22,.86), rgba(4,5,10,.94) 80%); }
   #mapPanel { max-width: 680px; }
@@ -492,6 +548,7 @@
       <div id="objective">Sellos <b>0/3</b> · Lugares <b>1/9</b></div>
     </div>
     <div id="hudRight">
+      <div id="fragments" title="Fragmentos de coraza"><span class="shard"></span><span id="fragmentCount">0</span></div>
       <div id="rosaries"><span class="bead"></span><span id="rosaryCount">0</span></div>
       <button class="iconBtn" id="mapBtn" aria-label="Abrir el mapa de Melaria">
         <svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
@@ -563,7 +620,7 @@
         <button class="btn superBtn" id="superBtn">Super Hardmode</button>
       </div>
       <p class="modeNote">En <b>Hard Mode</b> los enemigos normales quitan <b>2</b> máscaras por golpe y Vespera quita <b>3</b>.<br>
-      En <b>Super Hardmode</b> es como Hard Mode, pero los enemigos y Vespera tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>.</p>
+      En <b>Super Hardmode</b> es como Hard Mode, pero los enemigos y Vespera tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>. Marga, la coleccionista del refugio, cobra <b>×1,5</b> en vez de ×2.</p>
       <div class="howto">
         <div><span class="dot">◆</span><span><b>Moverse</b> — joystick (la inclinación marca la velocidad) o flechas / A D</span></div>
         <div><span class="dot">◆</span><span><b>Salto</b> — pulsa dos veces y Tilia aletea para el doble salto</span></div>
@@ -573,6 +630,7 @@
         <div><span class="dot">◆</span><span><b>Canto de Miel ½</b> — chorro de miel potente que atraviesa enemigos y hace 4 de daño, a cambio de la mitad de tu miel actual (necesitas al menos 40; tecla F). Solo sale en cruz — izquierda, derecha, arriba o abajo según inclines el joystick, nunca en diagonal. La marca clara de la barra enseña cuánta miel te quedará</span></div>
         <div><span class="dot">◆</span><span><b>Recoger</b> — los sellos, el Corazón de Miel y la Cucharilla no se agarran solos: acércate y pulsa <b>Recoger</b> (tecla E). El botón brilla cuando hay algo cerca</span></div>
         <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
+        <div><span class="dot">◆</span><span><b>Fragmentos de coraza</b> — cada enemigo suelta <b>2</b> al caer. En el <b>Refugio de Detrás</b>, <b>Marga</b> te cambia <b>6 fragmentos por 15 gotas</b> o, por <b>10</b>, reinicia Melaria sin quitarte lo que ya conseguiste. En <b>Super Hardmode</b> cobra <b>×1,5</b>: 9 y 15 fragmentos</span></div>
         <div><span class="dot">◆</span><span><b>Bancos</b> — descansa para curarte y guardar tu avance</span></div>
         <div><span class="dot">◆</span><span><b>Explorar</b> — sube, baja, desvíate y mira también detrás de donde empiezas: hay sellos, atajos y tesoros fuera del camino. Sin los 3 sellos, la Ciudadela no se abre</span></div>
         <div><span class="dot">◆</span><span><b>Mapa</b> — botón del mapa o tecla M, para ver qué lugares has descubierto</span></div>
@@ -629,6 +687,30 @@
         <div class="stat"><div class="num" id="statPlaces">1/9</div><div class="lbl">Lugares</div></div>
       </div>
       <button class="btn" id="againBtn">Jugar otra vez</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="corazaOverlay">
+    <div class="panel" id="corazaPanel">
+      <div class="kicker">Refugio de Detrás</div>
+      <h2 class="endTitle">Marga</h2>
+      <p id="corazaText">¿Traes fragmentos de coraza?</p>
+      <div class="corazaBalances">
+        <span>Fragmentos <b id="corazaFragments">0</b></span>
+        <span>Gotas <b id="corazaRosaries">0</b></span>
+      </div>
+      <div class="serviceButtons">
+        <button class="serviceBtn" id="corazaExchangeBtn">
+          <strong>Cambiar por gotas</strong>
+          <small id="corazaExchangeDetail"></small>
+        </button>
+        <button class="serviceBtn resetService" id="corazaResetBtn">
+          <strong>Reiniciar Melaria</strong>
+          <small id="corazaResetDetail"></small>
+        </button>
+      </div>
+      <p class="corazaNote">Al reiniciar vuelven los enemigos y las gotas sueltas, se apagan los bancos y Vespera regresa si aún no la venciste. Conservas sellos, objetos, compras, lugares descubiertos, gotas y los fragmentos que te queden.</p>
+      <button class="btn ghost" id="corazaCloseBtn">Seguir explorando</button>
     </div>
   </div>
 
@@ -979,6 +1061,19 @@
     ["Vacío. Ni una gota.", "Ni una mota de polvo."],
     ["Super Hardmode, ¿eh?", "Muy gracioso, Melaria."]
   ];
+  /* Marga, la coleccionista de corazas, vive en el Refugio de
+     Detrás. Los enemigos sueltan fragmentos de coraza al caer y
+     ella los acepta como pago: los cambia por gotas o reinicia
+     Melaria sin quitarte lo que ya conseguiste. En Super
+     Hardmode sus precios suben ×1,5, no ×2 como los de Bruno. */
+  var MARGA = { x: -1120, y: 480 };
+  var shellFragments = 0;
+  var corazaOpen = false;
+  var corazaVisits = 0;
+  var CORAZA_EXCHANGE_COST = 6;
+  var CORAZA_EXCHANGE_REWARD = 15;
+  var CORAZA_RESET_COST = 10;
+  function corazaPrice(base) { return superMode ? Math.ceil(base * 1.5) : base; }
   var mapOpen = false;
   /* ================= Tienda: el Puesto de Bruno =================
      En la Gruta Musgosa, pasado el primer banco, hay una tiendita
@@ -1127,7 +1222,7 @@
   // Cada lugar es un rectángulo del mundo; el orden importa:
   // los lugares de arriba y abajo se comprueban antes que el centro.
   var ZONES = [
-    { id: "detras", short: "Detrás", name: "Refugio de Detrás", sub: "Detrás de donde despertaste · algo brilla al fondo", x0: -1620, x1: -140, y0: -320, y1: 630, pal: 8 },
+    { id: "detras", short: "Detrás", name: "Refugio de Detrás", sub: "Detrás de donde despertaste · Marga colecciona corazas", x0: -1620, x1: -140, y0: -320, y1: 630, pal: 8 },
     { id: "jardin", short: "Jardín", name: "Jardín Colgante", sub: "Flores sobre la gruta · un sello duerme aquí", x0: 380, x1: 1560, y0: -320, y1: 250, pal: 1 },
     { id: "galeria", short: "Galería", name: "Galería de Campanas", sub: "Campanas mudas · un sello duerme aquí", x0: 2580, x1: 3400, y0: -320, y1: 250, pal: 4 },
     { id: "cripta", short: "Cripta", name: "Cripta de Raíces", sub: "Raíces que sueñan · un sello duerme aquí", x0: -200, x1: 2280, y0: 630, y1: 1120, pal: 2 },
@@ -1182,6 +1277,7 @@
     shopOwned = { heart: false, stick: false, thick: false, wings: false };
     shopInside = false; shopReturn = null; shopVisits = 0; shopSpeech.t = 0; brunoLast = {}; brunoTalkIdx = 0;
     dedalSpeechIdx = 0; speech.t = 0; speech.lines = [];
+    shellFragments = 0; corazaOpen = false; corazaVisits = 0;
     discovered = { gruta: true };
     benches.forEach(function (b) { b.lit = false; });
     rosaries = 0; deaths = 0; playTime = 0; zoneIdx = -1;
@@ -1244,6 +1340,8 @@
     if (seals) seals.forEach(function (seal) { if (!seal.taken) consider("seal", seal.x, seal.y, seal); });
     if (!heartTaken) consider("heart", heart.x, heart.y);
     if (!dedalTaken) consider(superMode ? "empty" : "dedal", dedal.x, dedal.y);
+    // Marga espera en el Refugio de Detrás, junto a su alfombra.
+    consider("coraza", MARGA.x, MARGA.y - 48, null, 112);
     // La puerta del Puesto de Bruno: el mismo botón sirve para entrar.
     consider("shop", SHOP.x, SHOP.y - 42, null, 118);
     return best;
@@ -1255,7 +1353,7 @@
     var label = !near ? "Recoger"
       : near.kind === "shop" ? "Entrar"
       : near.kind === "shopExit" ? "Salir"
-      : near.kind === "shopTalk" ? "Hablar"
+      : near.kind === "shopTalk" || near.kind === "coraza" ? "Hablar"
       : near.kind === "shopItem" ? "Comprar"
       : near.kind === "shopEmpty" ? "Mirar" : "Recoger";
     var labelEl = document.getElementById("pickupLabel");
@@ -1263,7 +1361,9 @@
     pickupBtn.setAttribute("aria-label",
       label === "Entrar" ? "Entrar en el Puesto de Bruno"
       : label === "Salir" ? "Salir de la tienda"
-      : label === "Hablar" ? "Hablar con Bruno, el tendero"
+      : label === "Hablar" ? (near.kind === "coraza"
+          ? "Hablar con Marga, la coleccionista de corazas"
+          : "Hablar con Bruno, el tendero")
       : label === "Comprar" ? "Comprar " + near.item.name + " por " + fmtNum(shopPrice(near.item)) + " gotas"
       : label === "Mirar" ? "Mirar el pedestal vacío de la miel espesa"
       : "Recoger lo que haya cerca");
@@ -1275,6 +1375,7 @@
     powerBtn.classList.toggle("notReady", !ready);
   }
   var rosaryCount = document.getElementById("rosaryCount");
+  var fragmentCount = document.getElementById("fragmentCount");
   var bossFill = document.getElementById("bossFill");
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
@@ -1298,6 +1399,7 @@
     silkHalfMark.style.display = player.silk >= 40 ? "" : "none";
     updatePowerBtn();
     rosaryCount.textContent = fmtNum(rosaries);
+    fragmentCount.textContent = fmtNum(shellFragments);
     if (boss) bossFill.style.width = clamp(boss.hp / boss.maxHp * 100, 0, 100) + "%";
   }
   function showToast(zone, sub, ms) {
@@ -1315,11 +1417,11 @@
     });
   }
   function showOverlay(id) {
-    ["menuOverlay", "loreOverlay", "pauseOverlay", "deathOverlay", "winOverlay", "mapOverlay"].forEach(function (o) {
+    ["menuOverlay", "loreOverlay", "pauseOverlay", "deathOverlay", "winOverlay", "mapOverlay", "corazaOverlay"].forEach(function (o) {
       document.getElementById(o).classList.toggle("hidden", o !== id);
     });
   }
-  function hideOverlays() { mapOpen = false; showOverlay("__none__"); }
+  function hideOverlays() { mapOpen = false; corazaOpen = false; showOverlay("__none__"); }
 
   /* ================= Input ================= */
   var input = { left: false, right: false, keyDown: false, keyUp: false, joyX: 0, joyY: 0, jump: false, jumpPressed: false, attackPressed: false, dashPressed: false, bindPressed: false, powerPressed: false, pickupPressed: false };
@@ -1427,6 +1529,10 @@
     if (state === "lore") {
       if (e.code === "Escape") endLore();
       else if (e.code === "Enter" || e.code === "Space" || e.code === "ArrowRight") nextLore();
+      return;
+    }
+    if (corazaOpen) {
+      if (e.code === "Escape" || e.code === "KeyE") closeCoraza();
       return;
     }
     if (e.code === "KeyM") toggleMap();
@@ -1605,6 +1711,11 @@
       for (var i = 0; i < 3; i++) {
         beads.push({ x: e.x + e.w / 2 + rand(-24, 24), y: e.y + rand(-6, 14), taken: false, phase: Math.random() * 6.28, drop: true, vy: rand(-160, -60), vx: rand(-90, 90) });
       }
+      // Cada enemigo también suelta 2 fragmentos de coraza,
+      // la moneda que Marga acepta en el Refugio de Detrás.
+      for (var fi = 0; fi < 2; fi++) {
+        beads.push({ kind: "fragment", x: e.x + e.w / 2 + rand(-28, 28), y: e.y + rand(-8, 12), taken: false, phase: Math.random() * 6.28, drop: true, vy: rand(-210, -90), vx: rand(-120, 120) });
+      }
     }
   }
   function hitBoss(dmg, opts) {
@@ -1629,6 +1740,9 @@
       burst(boss.x + 26, boss.y + 44, 30, "#c8323f", 300, 1.3, 5);
       for (var i = 0; i < 14; i++) {
         beads.push({ x: boss.x + 26 + rand(-50, 50), y: boss.y + rand(0, 50), taken: false, phase: Math.random() * 6.28, drop: true, vy: rand(-320, -120), vx: rand(-220, 220) });
+      }
+      for (var bf = 0; bf < 6; bf++) {
+        beads.push({ kind: "fragment", x: boss.x + 26 + rand(-54, 54), y: boss.y + rand(0, 50), taken: false, phase: Math.random() * 6.28, drop: true, vy: rand(-330, -130), vx: rand(-230, 230) });
       }
       winTimer = 2.1;
     } else if (boss.sinceStagger >= 7 && boss.mode !== "leap" && boss.mode !== "slam") {
@@ -1903,9 +2017,15 @@
       if (d2 < 6400 && d2 > 900) { b.x += dx * dt * 5; b.y += dy * dt * 5; }
       if (d2 < 1156) {
         b.taken = true;
-        rosaries++;
-        sfx.bead();
-        burst(b.x, b.y, 6, "#e8b04b", 120, 0.4, 2.6, 60);
+        if (b.kind === "fragment") {
+          shellFragments++;
+          tone(740, 0.14, "triangle", 0.055, 1180);
+          burst(b.x, b.y, 7, "#8fc7b4", 130, 0.42, 2.8, 80);
+        } else {
+          rosaries++;
+          sfx.bead();
+          burst(b.x, b.y, 6, "#e8b04b", 120, 0.4, 2.6, 60);
+        }
         updateHUD();
       }
     });
@@ -1957,6 +2077,8 @@
         silkThreads(p.x + 17, p.y + 30);
         showToast("Cucharilla de Miel", "Ahora, al untarte, te curas 3 máscaras en lugar de 2", 3600);
         updateHUD();
+      } else if (grab && grab.kind === "coraza") {
+        openCoraza();
       } else if (grab && grab.kind === "shop") {
         enterShop();
       } else if (grab && grab.kind === "shopExit") {
@@ -3416,6 +3538,193 @@
     }
   }
 
+  // Marga, la coleccionista de corazas: una cochinilla anciana
+  // con caparazón segmentado, bufanda, saco y una lupa. Espera
+  // sobre una alfombra en el Refugio de Detrás, rodeada de los
+  // fragmentos que los enemigos sueltan al caer.
+  function drawMarga() {
+    var x = MARGA.x, ground = MARGA.y;
+    if (x < cam.x - 190 || x > cam.x + VW + 190) return;
+    var bob = Math.sin(time * 2.1) * 2.2;
+    var look = clamp((player.x + 17 - x) / 240, -1, 1);
+    var near = state === "playing" && !player.dead && !corazaOpen &&
+      Math.abs(player.x + 17 - x) < 190 && Math.abs(player.y + player.h - ground) < 100;
+    if (near) {
+      var glow = ctx.createRadialGradient(x, ground - 58, 8, x, ground - 58, 150);
+      glow.addColorStop(0, "rgba(143,199,180,0.3)");
+      glow.addColorStop(1, "rgba(143,199,180,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(x, ground - 58, 150, 0, 6.29); ctx.fill();
+    }
+    drawShadow(x, ground, 72);
+    // Alfombra gastada y montoncitos de fragmentos
+    ctx.beginPath(); ctx.ellipse(x, ground + 5, 104, 17, 0, 0, 6.29);
+    ctx.fillStyle = "#5d3049"; ctx.fill();
+    ctx.strokeStyle = "rgba(255,214,120,0.55)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x, ground + 5, 76, 11, 0, 0, 6.29);
+    ctx.strokeStyle = "rgba(143,199,180,0.5)"; ctx.stroke();
+    function shardPile(px, py, n, seed) {
+      for (var i = 0; i < n; i++) {
+        var sx = px + ((i * 23 + seed) % 44) - 22;
+        var sy = py - Math.floor(i / 3) * 8;
+        ctx.save(); ctx.translate(sx, sy); ctx.rotate(((i * 37 + seed) % 9 - 4) * 0.16);
+        ctx.beginPath();
+        ctx.moveTo(0, -11); ctx.lineTo(8, -2); ctx.lineTo(5, 9);
+        ctx.lineTo(-6, 7); ctx.lineTo(-8, -3); ctx.closePath();
+        ctx.fillStyle = i % 2 ? "#8fc7b4" : "#e9e2cf"; ctx.fill();
+        ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(1, 8);
+        ctx.strokeStyle = "rgba(23,19,31,0.45)"; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.restore();
+      }
+    }
+    shardPile(x - 78, ground - 2, 7, 5);
+    shardPile(x + 82, ground - 1, 6, 13);
+    // Saco abierto con más fragmentos
+    ctx.beginPath();
+    ctx.moveTo(x - 104, ground - 38);
+    ctx.quadraticCurveTo(x - 116, ground - 4, x - 92, ground - 1);
+    ctx.lineTo(x - 62, ground - 1);
+    ctx.quadraticCurveTo(x - 46, ground - 16, x - 56, ground - 38);
+    ctx.quadraticCurveTo(x - 80, ground - 28, x - 104, ground - 38);
+    ctx.closePath();
+    ctx.fillStyle = "#7a5636"; ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x - 80, ground - 38, 25, 8, -0.04, 0, 6.29);
+    ctx.fillStyle = "#3d2a16"; ctx.fill(); ctx.stroke();
+    shardPile(x - 80, ground - 39, 4, 21);
+
+    ctx.save();
+    ctx.translate(x, ground + bob);
+    // Patitas y botas
+    [-1, 1].forEach(function (d) {
+      ctx.beginPath(); ctx.moveTo(d * 17, -15); ctx.lineTo(d * 23, -3); inkLine(6);
+      ctx.beginPath(); ctx.ellipse(d * 26, -3, 10, 4.6, 0, 0, 6.29);
+      ctx.fillStyle = "#33241c"; ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();
+    });
+    // Caparazón segmentado de cochinilla
+    ctx.beginPath();
+    ctx.moveTo(-43, -12);
+    ctx.quadraticCurveTo(-48, -76, -22, -101);
+    ctx.quadraticCurveTo(0, -116, 25, -102);
+    ctx.quadraticCurveTo(48, -78, 42, -12);
+    ctx.quadraticCurveTo(0, 2, -43, -12);
+    ctx.closePath();
+    ctx.fillStyle = "#466b63"; ctx.fill();
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = "#33524c";
+    ctx.beginPath(); ctx.ellipse(-31, -58, 24, 58, 0.08, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(217,242,228,0.5)"; ctx.lineWidth = 3;
+    [-82, -64, -46, -28].forEach(function (sy) {
+      ctx.beginPath();
+      ctx.moveTo(-47, sy + 12);
+      ctx.quadraticCurveTo(0, sy - 5, 47, sy + 12);
+      ctx.stroke();
+    });
+    ctx.fillStyle = "rgba(255,214,120,0.8)";
+    [[-24, -88], [18, -76], [28, -38], [-34, -34]].forEach(function (d) {
+      ctx.beginPath(); ctx.arc(d[0], d[1], 3, 0, 6.29); ctx.fill();
+    });
+    ctx.restore();
+    ctx.beginPath();
+    ctx.moveTo(-43, -12);
+    ctx.quadraticCurveTo(-48, -76, -22, -101);
+    ctx.quadraticCurveTo(0, -116, 25, -102);
+    ctx.quadraticCurveTo(48, -78, 42, -12);
+    ctx.quadraticCurveTo(0, 2, -43, -12);
+    ctx.closePath();
+    ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
+    // Bufanda y broche en forma de fragmento
+    ctx.beginPath();
+    ctx.moveTo(-27, -70);
+    ctx.quadraticCurveTo(0, -58, 29, -70);
+    ctx.quadraticCurveTo(24, -52, 0, -49);
+    ctx.quadraticCurveTo(-24, -52, -27, -70);
+    ctx.closePath();
+    ctx.fillStyle = "#a92435"; ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.save(); ctx.translate(0, -57); ctx.rotate(0.12);
+    ctx.beginPath();
+    ctx.moveTo(0, -9); ctx.lineTo(7, -1); ctx.lineTo(4, 9);
+    ctx.lineTo(-5, 7); ctx.lineTo(-7, -2); ctx.closePath();
+    ctx.fillStyle = "#d9f2e4"; ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.restore();
+    // Brazos: uno sostiene un fragmento y el otro una lupa
+    var wave = near ? Math.sin(time * 7) * 3 : 0;
+    ctx.beginPath(); ctx.moveTo(-34, -58);
+    ctx.quadraticCurveTo(-52, -45, -50, -28 + wave); inkLine(6.5);
+    ctx.save(); ctx.translate(-51, -34 + wave); ctx.rotate(-0.35);
+    ctx.beginPath();
+    ctx.moveTo(0, -15); ctx.lineTo(10, -3); ctx.lineTo(6, 13);
+    ctx.lineTo(-8, 10); ctx.lineTo(-10, -4); ctx.closePath();
+    ctx.fillStyle = "#e9e2cf"; ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(1, 12);
+    ctx.strokeStyle = "rgba(70,107,99,0.8)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(34, -58);
+    ctx.quadraticCurveTo(52, -48, 55, -34); inkLine(6.5);
+    ctx.beginPath(); ctx.moveTo(55, -34); ctx.lineTo(66, -20);
+    ctx.strokeStyle = "#8a5c1d"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(57, -47, 15, 0, 6.29);
+    ctx.fillStyle = "rgba(191,230,245,0.32)"; ctx.fill();
+    ctx.strokeStyle = "#e8b04b"; ctx.lineWidth = 3.4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(52, -52, 4.5, 0, 6.29);
+    ctx.fillStyle = "rgba(255,251,232,0.75)"; ctx.fill();
+    // Antenas con lucecitas
+    [-1, 1].forEach(function (d) {
+      ctx.beginPath();
+      ctx.moveTo(d * 10, -108);
+      ctx.quadraticCurveTo(d * 25, -126, d * 36, -121 + Math.sin(time * 3 + d) * 2);
+      inkLine(2.7);
+      ctx.beginPath(); ctx.arc(d * 37, -121 + Math.sin(time * 3 + d) * 2, 4, 0, 6.29);
+      ctx.fillStyle = "#ffd678"; ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+    });
+    // Cara anciana y amable
+    ctx.translate(look * 3, 0);
+    ctx.beginPath(); ctx.ellipse(0, -88, 25, 23, 0, 0, 6.29);
+    ctx.fillStyle = "#f2e3c2"; ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.8; ctx.stroke();
+    [-1, 1].forEach(function (d) {
+      ctx.beginPath(); ctx.arc(d * 10 + look * 2.5, -91, 3.2, 0, 6.29);
+      ctx.fillStyle = INK; ctx.fill();
+      ctx.beginPath(); ctx.arc(d * 9 + look * 2.5, -92.5, 1.1, 0, 6.29);
+      ctx.fillStyle = "#fffbe8"; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(d * 16, -99);
+      ctx.quadraticCurveTo(d * 10, -102, d * 4, -99);
+      inkLine(2.2, "#8a7a5c");
+      ctx.beginPath(); ctx.ellipse(d * 18, -82, 5, 3.2, 0, 0, 6.29);
+      ctx.fillStyle = "rgba(232,120,90,0.42)"; ctx.fill();
+    });
+    ctx.beginPath(); ctx.arc(0, -79, 7, 0.25, Math.PI - 0.25);
+    inkLine(2.2, "#8e4a3a");
+    ctx.beginPath(); ctx.moveTo(-4, -72); ctx.quadraticCurveTo(0, -70, 5, -72);
+    inkLine(1.6, "rgba(138,122,92,0.8)");
+    ctx.restore();
+
+    if (near) {
+      var label = shellFragments > 0 ? "¿Fragmentos de coraza?" : "Los enemigos sueltan corazas…";
+      ctx.font = "italic 600 16px Spectral, Georgia, serif";
+      var bw = ctx.measureText(label).width + 28;
+      var bx = clamp(x - bw / 2, cam.x + 8, cam.x + VW - bw - 8);
+      var by = ground - 188;
+      ctx.fillStyle = "rgba(10,18,18,0.92)";
+      ctx.beginPath();
+      ctx.moveTo(x - 7, by + 34); ctx.lineTo(x + 7, by + 34); ctx.lineTo(x, ground - 132);
+      ctx.closePath(); ctx.fill();
+      roundRect(bx, by, bw, 38, 12); ctx.fill();
+      ctx.strokeStyle = "rgba(143,199,180,0.9)"; ctx.lineWidth = 1.6;
+      roundRect(bx, by, bw, 38, 12); ctx.stroke();
+      ctx.fillStyle = "#f6f0dd";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(label, bx + bw / 2, by + 19);
+    }
+  }
+
   /* ---- Characters ---- */
   // Estilo dibujado a mano, como un juego indie: colores planos,
   // contorno de tinta grueso e irregular, formas simples y un poco
@@ -3979,6 +4288,25 @@
       if (b.taken) return;
       if (b.x < cam.x - 40 || b.x > cam.x + VW + 40) return;
       var bobY = b.drop ? 0 : Math.sin(time * 2.6 + b.phase) * 4;
+      if (b.kind === "fragment") {
+        ctx.save();
+        ctx.translate(b.x, b.y + bobY);
+        ctx.rotate(Math.sin(time * 3.2 + b.phase) * 0.35);
+        ctx.shadowColor = "rgba(143,199,180,0.85)";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.moveTo(0, -13); ctx.lineTo(9, -3); ctx.lineTo(6, 11);
+        ctx.lineTo(-7, 8); ctx.lineTo(-9, -4); ctx.closePath();
+        ctx.fillStyle = "#e9e2cf"; ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "#466b63"; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, -13); ctx.lineTo(1, 10);
+        ctx.strokeStyle = "rgba(70,107,99,0.75)"; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-8, -3); ctx.lineTo(8, -2);
+        ctx.strokeStyle = "rgba(143,199,180,0.8)"; ctx.stroke();
+        ctx.restore();
+        return;
+      }
       var g = ctx.createRadialGradient(b.x - 2, b.y + bobY - 2, 1, b.x, b.y + bobY, 11);
       g.addColorStop(0, "#fff3cf");
       g.addColorStop(0.55, "#e0aa4e");
@@ -4164,6 +4492,7 @@
     drawSeals();
     drawHeart();
     drawCucharilla();
+    drawMarga();
 
     // shadows
     var pg = groundBelow(player.x + 17, player.y + player.h);
@@ -4277,7 +4606,7 @@
   function lorePages() {
     var pages = LORE.slice();
     if (superMode) pages.push({ title: "Super Hardmode",
-      text: "En esta Melaria todo aguanta el doble, la miel escasea, ni siquiera la <b>Cucharilla de Miel</b> te espera detrás del inicio… y Bruno cobra <b>el doble</b> en su tienda, donde además <b>no hay miel espesa</b>. Buena suerte, Tilia." });
+      text: "En esta Melaria todo aguanta el doble, la miel escasea, ni siquiera la <b>Cucharilla de Miel</b> te espera detrás del inicio… y Bruno cobra <b>el doble</b> en su tienda, donde además <b>no hay miel espesa</b>. Marga, en el refugio, cobra <b>×1,5</b> por sus fragmentos. Buena suerte, Tilia." });
     else if (hardMode) pages.push({ title: "Hard Mode",
       text: "En esta Melaria cada golpe pesa el doble, y Vespera no perdona. Tilia lo sabe. Aun así, <b>despliega las alas</b>." });
     return pages;
@@ -4318,7 +4647,7 @@
       input.bindPressed = input.powerPressed = input.pickupPressed = false;
     showToast(superMode ? "Super Hardmode" : hardMode ? "Hard Mode" : "Gruta Musgosa",
       superMode
-        ? "Enemigos y Vespera: ×2 vida · daño como Hard (2 y 3) · miel la mitad, untarte cuesta 60 · tienda al doble y sin miel espesa"
+        ? "Enemigos y Vespera: ×2 vida · daño como Hard (2 y 3) · miel la mitad, untarte cuesta 60 · tienda al doble y sin miel espesa · Marga ×1,5"
         : hardMode
           ? "Enemigos: 2 máscaras por golpe · Vespera: 3 · busca los 3 sellos"
           : "Explora: la Ciudadela necesita los 3 sellos de campana", 3600);
@@ -4373,10 +4702,11 @@
     silkThreads(player.x + 17, player.y + 30);
   }
   function togglePause() {
+    if (corazaOpen) { closeCoraza(); return; }
     if (state === "playing") {
       state = "paused";
       document.getElementById("pauseText").textContent = superMode
-        ? "Super Hardmode: enemigos y Vespera tienen ×2 vida y quitan 2 y 3 máscaras; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble y no hay miel espesa. Tilia pliega las alas."
+        ? "Super Hardmode: enemigos y Vespera tienen ×2 vida y quitan 2 y 3 máscaras; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble, no hay miel espesa y Marga cobra ×1,5. Tilia pliega las alas."
         : hardMode
           ? "Hard Mode: los enemigos quitan 2 máscaras y Vespera quita 3. Tilia pliega las alas."
           : "Tilia pliega las alas. Melaria no se mueve sin ti.";
@@ -4442,6 +4772,9 @@
       : (discovered.taller
           ? "<div>○ Algo late al fondo de la Colmena Sumergida</div>"
           : "<div>○ Algo late en un lugar sin descubrir</div>"));
+    lines.push('<div class="got">◆ Marga, en el Refugio de Detrás: cambia fragmentos de coraza por gotas o reinicia Melaria sin quitarte lo conseguido' +
+      (superMode ? " · Super Hardmode ×1,5" : "") +
+      " · llevas " + fmtNum(shellFragments) + " fragmentos</div>");
     lines.push('<div class="got">◆ Puesto de Bruno, en la Gruta Musgosa: entra y muévete entre los estantes' +
       (shopOwned.heart ? " · corazón extra ya comprado"
         : " · corazón extra por " + fmtNum(shopPrice(shopItem("heart"))) + " gotas" +
@@ -4574,7 +4907,147 @@
     silkThreads(player.x + 17, player.y + 30);
     updateHUD();
   }
+  /* ================= Marga: fragmentos, gotas y reinicio ================= */
+  function updateCorazaPanel(message) {
+    var exchangeCost = corazaPrice(CORAZA_EXCHANGE_COST);
+    var resetCost = corazaPrice(CORAZA_RESET_COST);
+    var text = message;
+    if (!text) {
+      if (corazaVisits <= 1) {
+        text = "Soy Marga, coleccionista de corazas. Los enemigos sueltan fragmentos al caer: tráemelos y te doy gotas, o reinicio Melaria sin quitarte lo que ya conseguiste." +
+          (superMode ? " En Super Hardmode cobro ×1,5, no el doble. Bruno es el caro." : "");
+      } else if (shellFragments >= resetCost) {
+        text = "Hueles a coraza recién caída, polilla. Puedes cambiarla por gotas… o pedirme que Melaria vuelva a empezar sin perder tus tesoros.";
+      } else if (shellFragments >= exchangeCost) {
+        text = "Eso ya es una buena colección. Te alcanza para gotas; para reiniciar Melaria necesitarás un poco más.";
+      } else if (shellFragments > 0) {
+        text = "Bonitos fragmentos. Aún te faltan unos cuantos: cada enemigo suelta 2 al caer.";
+      } else {
+        text = "Sin fragmentos no hay trato, cariño. Vence enemigos y recoge las corazas que suelten.";
+      }
+    }
+    document.getElementById("corazaText").textContent = text;
+    document.getElementById("corazaFragments").textContent = fmtNum(shellFragments);
+    document.getElementById("corazaRosaries").textContent = fmtNum(rosaries);
+    var exchangeBtn = document.getElementById("corazaExchangeBtn");
+    var resetBtn = document.getElementById("corazaResetBtn");
+    exchangeBtn.disabled = shellFragments < exchangeCost;
+    resetBtn.disabled = shellFragments < resetCost;
+    document.getElementById("corazaExchangeDetail").textContent =
+      "Pagas " + fmtNum(exchangeCost) + " fragmentos y recibes " +
+      fmtNum(CORAZA_EXCHANGE_REWARD) + " gotas" +
+      (superMode ? " · Super Hardmode ×1,5 (antes " + fmtNum(CORAZA_EXCHANGE_COST) + ")" : "") +
+      (shellFragments < exchangeCost
+        ? " · te faltan " + fmtNum(exchangeCost - shellFragments) : "") + ".";
+    document.getElementById("corazaResetDetail").textContent =
+      "Pagas " + fmtNum(resetCost) + " fragmentos y todo vuelve a empezar, menos lo que ya conseguiste" +
+      (superMode ? " · Super Hardmode ×1,5 (antes " + fmtNum(CORAZA_RESET_COST) + ")" : "") +
+      (shellFragments < resetCost
+        ? " · te faltan " + fmtNum(resetCost - shellFragments) : "") + ".";
+    updateHUD();
+  }
+  function openCoraza() {
+    if (state !== "playing" || player.dead || shopInside || corazaOpen) return;
+    ensureAudio();
+    corazaOpen = true;
+    corazaVisits++;
+    clearInputFlags();
+    toastEl.classList.remove("show");
+    updateCorazaPanel();
+    showOverlay("corazaOverlay");
+    tone(659, 0.32, "sine", 0.055, 880);
+  }
+  function closeCoraza() {
+    if (!corazaOpen) return;
+    ensureAudio();
+    hideOverlays();
+    clearInputFlags();
+    tone(587, 0.24, "sine", 0.045, 440);
+  }
+  function exchangeFragments() {
+    if (!corazaOpen) return;
+    ensureAudio();
+    var cost = corazaPrice(CORAZA_EXCHANGE_COST);
+    if (shellFragments < cost) {
+      sfx.denied();
+      updateCorazaPanel("Te faltan " + fmtNum(cost - shellFragments) +
+        " fragmentos para eso. Cada enemigo suelta 2 al caer.");
+      return;
+    }
+    shellFragments -= cost;
+    rosaries += CORAZA_EXCHANGE_REWARD;
+    sfx.buy();
+    burst(MARGA.x, MARGA.y - 72, 28, "#8fc7b4", 250, 0.9, 3.8, 110);
+    burst(player.x + 17, player.y + 28, 18, "#ffd678", 210, 0.8, 3.4, 80);
+    updateCorazaPanel("Trato hecho: " + fmtNum(cost) + " fragmentos por " +
+      fmtNum(CORAZA_EXCHANGE_REWARD) + " gotas. Bruno va a ponerse celoso.");
+  }
+  function resetWorldKeepingAchievements() {
+    var sealTaken = seals.map(function (seal) { return seal.taken; });
+    var bossWasDead = boss.dead;
+    enemies = freshEnemies();
+    beads = freshBeads();
+    seals = freshSeals();
+    seals.forEach(function (seal, i) { seal.taken = !!sealTaken[i]; });
+    sealsGot = sealTaken.filter(Boolean).length;
+    projectiles = []; ghosts = [];
+    benches.forEach(function (b) { b.lit = false; });
+    movers[0].t = 0; movers[1].t = 2.4;
+    spawn = { x: 180, y: 400 };
+    gateHintShown = false;
+    shopInside = false; shopReturn = null; shopVisits = 0;
+    shopSpeech.t = 0; brunoLast = {}; brunoTalkIdx = 0;
+    dedalSpeechIdx = 0; speech.t = 0; speech.lines = [];
+    discovered.gruta = true;
+    if (bossWasDead) {
+      // Vencer a Vespera es un logro: no vuelve.
+      boss.active = false; bossStarted = true; gateClosed = false;
+    } else {
+      boss = newBoss(); bossStarted = false; gateClosed = false;
+    }
+    document.getElementById("bossBar").classList.remove("show");
+    player.x = 180; player.y = 422;
+    player.vx = 0; player.vy = 0; player.face = 1;
+    player.maxHp = 5 + (heartTaken ? 1 : 0) + (shopOwned.heart ? 1 : 0);
+    player.hp = player.maxHp;
+    player.silk = 60;
+    player.grounded = true; player.jumps = 0;
+    player.dashT = 0; player.diveT = 0; player.bindT = 0;
+    player.iframes = 0; player.dead = false;
+    player.safeX = player.x; player.safeY = player.y; player.safeT = 0;
+    zoneIdx = -1; palCurrent = null;
+    cam.x = 0;
+    cam.y = clamp(player.y + 29 - VH * 0.56, -460, Math.max(-460, 1140 - VH));
+    cam.shake = 0;
+  }
+  function buyCorazaReset() {
+    if (!corazaOpen) return;
+    ensureAudio();
+    var cost = corazaPrice(CORAZA_RESET_COST);
+    if (shellFragments < cost) {
+      sfx.denied();
+      updateCorazaPanel("Para reiniciar Melaria te faltan " +
+        fmtNum(cost - shellFragments) + " fragmentos. Cada enemigo suelta 2 al caer.");
+      return;
+    }
+    shellFragments -= cost;
+    resetWorldKeepingAchievements();
+    hideOverlays();
+    clearInputFlags();
+    sfx.gate();
+    setTimeout(function () { sfx.bench(); }, 260);
+    burst(player.x + 17, player.y + 28, 42, "#8fc7b4", 320, 1.1, 4.2, 90);
+    burst(player.x + 17, player.y + 28, 26, "#ffd678", 240, 1, 3.6, 40);
+    showToast("Melaria, otra vez",
+      "Enemigos y gotas han vuelto · lo que conseguiste sigue contigo", 3800);
+    updateHUD();
+  }
+  document.getElementById("corazaExchangeBtn").addEventListener("click", exchangeFragments);
+  document.getElementById("corazaResetBtn").addEventListener("click", buyCorazaReset);
+  document.getElementById("corazaCloseBtn").addEventListener("click", closeCoraza);
+
   function toggleMap() {
+    if (corazaOpen) return;
     if (mapOpen) { mapOpen = false; hideOverlays(); return; }
     if (state !== "playing") return;
     ensureAudio();
@@ -4607,7 +5080,7 @@
     if (soundOn) sfx.bead();
   });
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && state === "playing" && !mapOpen) togglePause();
+    if (document.hidden && state === "playing" && !mapOpen && !corazaOpen) togglePause();
   });
 
   /* ================= Main loop ================= */
@@ -4622,7 +5095,7 @@
     var dt = Math.min((now - last) / 1000, 0.033);
     last = now;
     document.body.classList.toggle("playing", state === "playing");
-    if (state !== "paused" && !mapOpen) update(dt);
+    if (state !== "paused" && !mapOpen && !corazaOpen) update(dt);
     else {
       input.jumpPressed = input.attackPressed = input.dashPressed = input.bindPressed = input.powerPressed = input.pickupPressed = false;
     }
