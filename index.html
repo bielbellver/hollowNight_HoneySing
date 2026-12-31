@@ -644,7 +644,7 @@
         <div><span class="dot">◆</span><span><b>Recoger</b> — los sellos, el Corazón de Miel y la Cucharilla no se agarran solos: acércate y pulsa <b>Recoger</b> (tecla E). El botón brilla cuando hay algo cerca</span></div>
         <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
         <div><span class="dot">◆</span><span><b>Fragmentos de coraza</b> — cada enemigo suelta <b>2</b> al caer. En el <b>Refugio de Detrás</b>, <b>Marga</b> te cambia <b>6 fragmentos por 15 gotas</b> o, por <b>10</b>, reinicia Melaria sin quitarte lo que ya conseguiste. En <b>Super Hardmode</b> cobra <b>×1,5</b>: 9 y 15 fragmentos</span></div>
-        <div><span class="dot">◆</span><span><b>Bosses</b> — en Normal, Hard y Super Hardmode, <b>Florinda</b>, <b>Madre Raíz</b> y <b>el Tañedor</b> aparecen <b>al azar</b>: cada partida guardan un sello distinto entre el Jardín Colgante, la Cripta de Raíces y la Galería de Campanas, así que nunca sabes quién te espera. <b>Todos los bosses hacen 2 de daño</b> por golpe, también Vespera. <b>Madre Raíz</b> tiene <b>muchísima vida</b>, pero brota <b>pocas raíces</b> y son <b>más pequeñas</b>. Tienen <b>1 de vida</b> y duran <b>6 segundos</b> clavadas en el suelo: si no las rompes a golpes con el palito (o rebotando en picado sobre ellas, o con el Canto de Miel), se repliegan solas al cabo de ese tiempo. Hasta que no venzas al guardián, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
+        <div><span class="dot">◆</span><span><b>Bosses</b> — en Normal, Hard y Super Hardmode, <b>Florinda</b>, <b>Madre Raíz</b> y <b>el Tañedor</b> aparecen <b>al azar</b>: cada partida guardan un sello distinto entre el Jardín Colgante, la Cripta de Raíces y la Galería de Campanas, así que nunca sabes quién te espera. <b>Todos los bosses hacen 2 de daño</b> por golpe, también Vespera. <b>Madre Raíz</b> tiene <b>muchísima vida</b>, pero brota <b>pocas raíces</b> y son <b>más pequeñas</b>. Una vez brotadas <b>no hacen daño</b>: te <b>cortan el paso</b> como un muro. Tienen <b>1 de vida</b> y duran <b>6 segundos</b> clavadas en el suelo: rómpelas a golpes con el palito (o rebotando en picado sobre ellas, o con el Canto de Miel), salta por encima o espera a que se replieguen solas. Hasta que no venzas al guardián, su sello no se puede agarrar. Si te alejas mucho, el boss se recupera; los bancos no curan mientras peleas</span></div>
         <div><span class="dot">◆</span><span><b>Boss Rush</b> — los 5 bosses seguidos en la arena, con cronómetro. Entre boss y boss recuperas 2 máscaras y la miel</span></div>
         <div><span class="dot">◆</span><span><b>Bancos</b> — descansa para curarte y guardar tu avance</span></div>
         <div><span class="dot">◆</span><span><b>Explorar</b> — sube, baja, desvíate y mira también detrás de donde empiezas: hay sellos, atajos y tesoros fuera del camino. Sin los 3 sellos, la Ciudadela no se abre</span></div>
@@ -1774,7 +1774,16 @@
   }
   function moveBody(b, dt, isPlayer) {
     var list = solids();
+    // Las raíces ya brotadas de Madre Raíz son un muro solo para
+    // Tilia: le cortan el paso (también en pleno aleteo), pero no
+    // le hacen daño. Madre Raíz y los demás enemigos las atraviesan.
+    if (isPlayer && !shopInside && projectiles) {
+      projectiles.forEach(function (pr) {
+        if (pr.kind === "root" && pr.hp > 0 && pr.warnT <= 0) list.push(rootSolidBox(pr));
+      });
+    }
     // X axis
+    var prevCx = b.x + b.w / 2;
     b.x += b.vx * dt;
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
@@ -1786,7 +1795,11 @@
       // teletransportaba a Tilia fuera de la plataforma: la echaba.
       if (b.y + b.h <= p.y + 10 || b.y >= p.y + p.h - 10) continue;
       if (overlap(b, p)) {
-        if (b.vx > 0) b.x = p.x - b.w;
+        // Con una raíz manda el lado desde el que venías: si brota
+        // justo debajo de Tilia, la aparta hacia ese lado sin
+        // teletransportarla al otro lado del muro.
+        if (p.root) b.x = prevCx < p.x + p.w / 2 ? p.x - b.w : p.x + p.w;
+        else if (b.vx > 0) b.x = p.x - b.w;
         else if (b.vx < 0) b.x = p.x + p.w;
         else b.x = (b.x + b.w / 2 < p.x + p.w / 2) ? p.x - b.w : p.x + p.w;
         if (isPlayer && player.dashT > 0) player.dashT = 0;
@@ -1803,6 +1816,15 @@
       if (!overlap(b, q)) continue;
       if (q.oneWay) {
         if (b.vy >= 0 && prevBottom <= q.y + 14) {
+          b.y = q.y - b.h; b.vy = 0; b.grounded = true; b.standingOn = q;
+        }
+        continue;
+      }
+      if (q.root) {
+        // Sobre la punta de una raíz sí te puedes apoyar, pero el
+        // choque de lado lo resuelve el eje X: nunca te hunde
+        // hasta el suelo ni te sube de golpe a la punta.
+        if (b.vy >= 0 && prevBottom <= q.y + 22) {
           b.y = q.y - b.h; b.vy = 0; b.grounded = true; b.standingOn = q;
         }
         continue;
@@ -1970,15 +1992,25 @@
   /* Raíces de Madre Raíz: pocas, altas pero finas de grosor.
      Brotan del suelo y se quedan clavadas un tiempo
      (ROOT_LIFE segundos); si no las rompes, se repliegan
-     solas al cabo de ese tiempo. Tienen 1 de vida, así que un
-     golpe con el palito las parte al momento (también vale
-     rebotar en picado sobre ellas o deshacerlas con el Canto
-     de Miel). También desaparecen al terminar el combate o si
-     Madre Raíz se resetea por alejarte. Que te golpeen a ti
-     no las quita. */
-  var ROOT_H = 310, ROOT_W = 24, ROOT_WARN = 0.42, ROOT_MAX = 4, ROOT_LIFE = 6;
+     solas al cabo de ese tiempo. Una vez puestas no hacen
+     daño: cortan el paso a Tilia como un muro (ver moveBody),
+     así que hay que romperlas, saltarlas o esperar. Tienen 1
+     de vida, así que un golpe con el palito las parte al
+     momento (también vale rebotar en picado sobre ellas o
+     deshacerlas con el Canto de Miel). También desaparecen al
+     terminar el combate o si Madre Raíz se resetea por
+     alejarte. */
+  var ROOT_H = 265, ROOT_W = 24, ROOT_WARN = 0.42, ROOT_MAX = 4, ROOT_LIFE = 6;
   function rootBox(pr) {
     return { x: pr.x - ROOT_W / 2, y: pr.groundY - ROOT_H, w: ROOT_W, h: ROOT_H };
+  }
+  // La caja que bloquea a Tilia crece al brotar y se encoge al
+  // replegarse, igual que el dibujo: nada de muros invisibles.
+  function rootSolidBox(pr) {
+    var grow = clamp((pr.age || 0) / 0.16, 0, 1);
+    var wilt = pr.life == null ? 1 : clamp(pr.life / 0.5, 0, 1);
+    var h = ROOT_H * grow * wilt;
+    return { x: pr.x - ROOT_W / 2, y: pr.groundY - h, w: ROOT_W, h: h, root: true };
   }
   function spawnRoot(b, x) {
     var lo = b.minX + 40, hi = b.maxX + b.w - 40;
@@ -2006,7 +2038,7 @@
       x: placed, y: b.groundY, vx: 0, vy: 0, r: ROOT_W / 2, kind: "root",
       hp: 1, age: 0, life: ROOT_LIFE,
       warnT: ROOT_WARN, warnTotal: ROOT_WARN, erupted: false,
-      groundY: b.groundY, dmg: bossDamage(b), seed: Math.random() * 6.28
+      groundY: b.groundY, seed: Math.random() * 6.28
     });
   }
   function hitRoot(pr, dmg, opts) {
@@ -2261,7 +2293,7 @@
     // la dejaba hundida o flotando y la plataforma la echaba.)
 
     // Safe ground memory + spikes / falling
-    if (p.grounded && p.standingOn && movers.indexOf(p.standingOn) < 0) {
+    if (p.grounded && p.standingOn && !p.standingOn.root && movers.indexOf(p.standingOn) < 0) {
       p.safeT += dt;
       if (p.safeT > 0.35) { p.safeX = p.x; p.safeY = p.y; p.safeT = 0; }
     }
@@ -2752,11 +2784,12 @@
     projectiles = projectiles.filter(function (pr) {
       if (pr.kind === "root") {
         // Raíz de Madre Raíz: primero se marca el suelo, luego
-        // brota y se queda clavada ROOT_LIFE segundos. Sale de
-        // aquí si su vida llega a cero a golpes o si se le acaba
-        // el tiempo y se repliega sola (el fin del combate o el
-        // reseteo del boss también la limpian desde fuera). Que
-        // te golpee a ti no la quita.
+        // brota y se queda clavada ROOT_LIFE segundos cortando
+        // el paso a Tilia, sin hacerle daño (el bloqueo está en
+        // moveBody). Sale de aquí si su vida llega a cero a
+        // golpes o si se le acaba el tiempo y se repliega sola
+        // (el fin del combate o el reseteo del boss también la
+        // limpian desde fuera).
         if (pr.hp <= 0) return false;
         pr.warnT -= dt;
         if (pr.warnT > 0) {
@@ -2783,12 +2816,6 @@
           if (pr.life < 0.6 && Math.random() < 0.7) {
             // Avisos de que está a punto de replegarse.
             burst(pr.x + rand(-12, 12), pr.groundY - rand(6, ROOT_H * 0.5), 1, "#8fce6a", 70, 0.4, 2.6, 300);
-          }
-          // Al replegarse (último medio segundo) ya no hace daño.
-          if (pr.life > 0.5 && state === "playing" && !player.dead && overlap(rootBox(pr), player)) {
-            if (player.dashT <= 0 && player.iframes <= 0) {
-              damagePlayer(pr.dmg || 2, pr.x);
-            }
           }
         }
         return true;
