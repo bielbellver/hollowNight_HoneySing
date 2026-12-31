@@ -563,7 +563,7 @@
         <button class="btn superBtn" id="superBtn">Super Hardmode</button>
       </div>
       <p class="modeNote">En <b>Hard Mode</b> los enemigos normales quitan <b>2</b> máscaras por golpe y Vespera quita <b>3</b>.<br>
-      En <b>Super Hardmode</b> es como Hard Mode, pero los enemigos y Vespera tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b> y en la tienda todo cuesta <b>el doble</b>.</p>
+      En <b>Super Hardmode</b> es como Hard Mode, pero los enemigos y Vespera tienen <b>×2 de vida</b>, la miel se recupera <b>la mitad</b> al golpear, untarte cuesta <b>60</b> de miel en vez de 40, el objeto escondido detrás del inicio <b>no está</b>, en la tienda todo cuesta <b>el doble</b> y <b>no hay miel espesa</b>.</p>
       <div class="howto">
         <div><span class="dot">◆</span><span><b>Moverse</b> — joystick (la inclinación marca la velocidad) o flechas / A D</span></div>
         <div><span class="dot">◆</span><span><b>Salto</b> — pulsa dos veces y Tilia aletea para el doble salto</span></div>
@@ -572,7 +572,7 @@
         <div><span class="dot">◆</span><span><b>Untar</b> — úntate miel (40; 60 en Super Hardmode) para curarte 2 máscaras. Si agarras la <b>Cucharilla de Miel</b> escondida detrás del inicio, te curas <b>3</b> (en Super Hardmode no está)</span></div>
         <div><span class="dot">◆</span><span><b>Canto de Miel ½</b> — chorro de miel potente que atraviesa enemigos y hace 4 de daño, a cambio de la mitad de tu miel actual (necesitas al menos 40; tecla F). Solo sale en cruz — izquierda, derecha, arriba o abajo según inclines el joystick, nunca en diagonal. La marca clara de la barra enseña cuánta miel te quedará</span></div>
         <div><span class="dot">◆</span><span><b>Recoger</b> — los sellos, el Corazón de Miel y la Cucharilla no se agarran solos: acércate y pulsa <b>Recoger</b> (tecla E). El botón brilla cuando hay algo cerca</span></div>
-        <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b></span></div>
+        <div><span class="dot">◆</span><span><b>Tienda</b> — en la Gruta Musgosa está el <b>Puesto de Bruno</b>: pulsa <b>Entrar</b> y muévete por dentro entre los estantes. Acércate a cada objeto y pulsa <b>Comprar</b> para gastarte las gotas en un <b>corazón extra</b> y más mejoras; acércate a Bruno y pulsa <b>Hablar</b>. La <b>miel espesa</b> cuesta <b>50 gotas</b>. En <b>Super Hardmode</b> todo cuesta <b>el doble</b> y la <b>miel espesa no está</b></span></div>
         <div><span class="dot">◆</span><span><b>Bancos</b> — descansa para curarte y guardar tu avance</span></div>
         <div><span class="dot">◆</span><span><b>Explorar</b> — sube, baja, desvíate y mira también detrás de donde empiezas: hay sellos, atajos y tesoros fuera del camino. Sin los 3 sellos, la Ciudadela no se abre</span></div>
         <div><span class="dot">◆</span><span><b>Mapa</b> — botón del mapa o tecla M, para ver qué lugares has descubierto</span></div>
@@ -987,7 +987,9 @@
      sitio y se compra acercándose y pulsando Comprar. Bruno, un
      escarabajo tendero con gafas y bigote, atiende tras el
      mostrador y tiene mucho que decir. En Super Hardmode todo
-     cuesta el doble. Lo comprado se queda contigo aunque caigas;
+     cuesta el doble y la miel espesa está quitada: su pedestal
+     queda vacío. En Normal y Hard Mode la miel espesa cuesta
+     50 gotas. Lo comprado se queda contigo aunque caigas;
      solo se pierde al reiniciar la partida. */
   var SHOP = { x: 520, y: 480 }; // puerta de la tienda, suelo de la Gruta
   // El interior vive en unas coordenadas propias, lejos del mapa:
@@ -1007,7 +1009,7 @@
     { id: "stick", name: "Palito reforzado", price: 45, unique: true, x: 7000,
       short: "Cada golpe hace 2 de daño",
       desc: "Bruno baña tu palito en miel dura como el ámbar: cada golpe hace 2 de daño en lugar de 1." },
-    { id: "thick", name: "Miel espesa", price: 25, unique: true, x: 7180,
+    { id: "thick", name: "Miel espesa", price: 50, unique: true, x: 7180,
       short: "Al untarte te curas +1 máscara",
       desc: "Un tarro de miel de la buena: al untarte te curas +1 máscara más (se suma a la Cucharilla, si la tienes)." },
     { id: "wings", name: "Alas ligeras", price: 20, unique: true, x: 7360,
@@ -1023,10 +1025,15 @@
   }
   // Super Hardmode: la tienda entera cuesta el doble.
   function shopPrice(item) { return superMode ? item.price * 2 : item.price; }
+  // …y la Miel espesa está quitada: en Super Hardmode su pedestal
+  // queda vacío y no se puede comprar. En los otros modos cuesta
+  // 50 gotas.
+  function shopItemAvailable(item) { return !(superMode && item.id === "thick"); }
   /* Diálogos de Bruno: saluda al entrar, comenta cada compra,
      avisa si no te llegan las gotas y se despide al salir. */
   var BRUNO = {
     first: "¡Una polilla con palito! Pasa, pasa, y muévete por la tienda como en tu casa. Soy Bruno, escarabajo y tendero. Corazones, miel espesa, alas ligeras… todo se paga con gotas.",
+    firstSuper: "¡Una polilla con palito! Pasa, pasa, y muévete por la tienda como en tu casa. Soy Bruno, escarabajo y tendero. Corazones, alas ligeras… todo se paga con gotas.",
     greet: [
       "¡Tilia! Date una vuelta entre los estantes. El corazón extra sigue brillando…",
       "Pasa, pasa. Huele a miel, ¿verdad? Es mi mejor perfume. Bueno, y mi único.",
@@ -1037,7 +1044,12 @@
     rich: "¡Madre mía, cuántas gotas! Con eso te llevas el corazón extra y aún te sobra para un capricho.",
     poor: "Uy, vienes con los bolsillos ligeros. Date una vuelta por Melaria, recoge gotas brillantes y vuelve: te guardo el corazón.",
     allOwned: "¡Mi mejor clienta! Ya te has llevado todo lo bueno de la tienda. Solo me queda rellenarte la miel cuando quieras.",
-    superMode: "Super Hardmode, ¿eh? Valiente… Pues ojo: aquí todo cuesta el doble. No me mires así, que Vespera me cobra el alquiler en aguijones.",
+    superMode: "Super Hardmode, ¿eh? Valiente… Pues ojo: aquí todo cuesta el doble y de miel espesa ni rastro. No me mires así, que Vespera me cobra el alquiler en aguijones.",
+    noThick: [
+      "¿La miel espesa? En Super Hardmode no hay ni una gota, polilla. El pedestal se queda vacío.",
+      "Esa miel no la vendo aquí… porque no tengo. Vespera se quedó hasta la cuchara.",
+      "Ni lo mires: en Super Hardmode la miel espesa ha desaparecido de mi tienda."
+    ],
     talk: [
       "¿Sabías que este cuerno mío levantó una vez una campana entera? Bueno… casi. La campana ganó.",
       "Antes de tendero fui cartero de Melaria. Repartía cartas entre panales. Nadie escribía a nadie, pero yo volaba igual.",
@@ -1105,8 +1117,10 @@
   function silkCost() { return superMode ? 60 : 40; }
   function healAmount() {
     // 2 de base, +1 con la Cucharilla de Miel (que en Super
-    // Hardmode no está) y +1 con la Miel espesa de la tienda.
-    return 2 + ((dedalTaken && !superMode) ? 1 : 0) + (shopOwned.thick ? 1 : 0);
+    // Hardmode no está) y +1 con la Miel espesa de la tienda
+    // (que en Super Hardmode tampoco está).
+    return 2 + ((dedalTaken && !superMode) ? 1 : 0) +
+      ((shopOwned.thick && !superMode) ? 1 : 0);
   }
   function stickDamage() { return shopOwned.stick ? 2 : 1; }
 
@@ -1220,7 +1234,10 @@
       consider("shopExit", SHOP_ROOM.doorX, SHOP_ROOM.floor - 34, null, 84);
       consider("shopTalk", SHOP_ROOM.brunoX, SHOP_ROOM.floor - 58, null, 108);
       SHOP_ITEMS.forEach(function (item) {
-        consider("shopItem", item.x, SHOP_ROOM.floor - 44, null, 84, item);
+        // En Super Hardmode la miel espesa no está: su pedestal
+        // vacío se puede mirar, pero no comprar.
+        consider(shopItemAvailable(item) ? "shopItem" : "shopEmpty",
+          item.x, SHOP_ROOM.floor - 44, null, 84, item);
       });
       return best;
     }
@@ -1239,7 +1256,8 @@
       : near.kind === "shop" ? "Entrar"
       : near.kind === "shopExit" ? "Salir"
       : near.kind === "shopTalk" ? "Hablar"
-      : near.kind === "shopItem" ? "Comprar" : "Recoger";
+      : near.kind === "shopItem" ? "Comprar"
+      : near.kind === "shopEmpty" ? "Mirar" : "Recoger";
     var labelEl = document.getElementById("pickupLabel");
     if (labelEl && labelEl.textContent !== label) labelEl.textContent = label;
     pickupBtn.setAttribute("aria-label",
@@ -1247,6 +1265,7 @@
       : label === "Salir" ? "Salir de la tienda"
       : label === "Hablar" ? "Hablar con Bruno, el tendero"
       : label === "Comprar" ? "Comprar " + near.item.name + " por " + fmtNum(shopPrice(near.item)) + " gotas"
+      : label === "Mirar" ? "Mirar el pedestal vacío de la miel espesa"
       : "Recoger lo que haya cerca");
   }
   function updatePowerBtn() {
@@ -1946,6 +1965,13 @@
         talkBruno();
       } else if (grab && grab.kind === "shopItem") {
         buyShopItem(grab.item.id);
+      } else if (grab && grab.kind === "shopEmpty") {
+        // Super Hardmode: la miel espesa está quitada y el
+        // pedestal queda vacío. Bruno lo explica.
+        brunoSay(brunoPick("noThick", BRUNO.noThick), 5.2);
+        showToast("Miel espesa", "En Super Hardmode no hay: el pedestal está vacío.", 2800);
+        sfx.denied();
+        burst(grab.x, grab.y + 16, 10, "#b8ad92", 90, 0.6, 2.6, 160);
       } else if (grab && grab.kind === "empty") {
         // Super Hardmode: la Cucharilla no está y el pedestal queda
         // vacío. Si vas a recogerlo, Tilia dice algo.
@@ -3077,7 +3103,9 @@
     var near = nearestPickup();
     SHOP_ITEMS.forEach(function (item) {
       var owned = item.unique && shopOwned[item.id];
-      var isNear = near && near.kind === "shopItem" && near.item === item;
+      var available = shopItemAvailable(item);
+      var isNear = near && (near.kind === "shopItem" || near.kind === "shopEmpty") &&
+        near.item === item;
       if (isNear) {
         var ng = ctx.createRadialGradient(item.x, floor - 44, 6, item.x, floor - 44, 96);
         ng.addColorStop(0, "rgba(255,214,120,0.42)");
@@ -3086,7 +3114,7 @@
         ctx.beginPath(); ctx.arc(item.x, floor - 44, 96, 0, 6.29); ctx.fill();
       }
       drawShadow(item.x, floor, 40);
-      ctx.fillStyle = owned ? "#4c4234" : "#6e4a2a";
+      ctx.fillStyle = (owned || !available) ? "#4c4234" : "#6e4a2a";
       ctx.beginPath();
       ctx.moveTo(item.x - 30, floor);
       ctx.lineTo(item.x - 22, floor - 34);
@@ -3094,11 +3122,22 @@
       ctx.lineTo(item.x + 30, floor);
       ctx.closePath(); ctx.fill();
       ctx.strokeStyle = "rgba(23,19,31,0.65)"; ctx.lineWidth = 2.2; ctx.stroke();
-      ctx.fillStyle = owned ? "#8f96a8" : "#a92435";
+      ctx.fillStyle = (owned || !available) ? "#8f96a8" : "#a92435";
       ctx.beginPath(); ctx.ellipse(item.x, floor - 36, 27, 7, 0, 0, 6.29); ctx.fill();
       ctx.strokeStyle = "rgba(23,19,31,0.6)"; ctx.lineWidth = 1.8; ctx.stroke();
-      if (!owned) drawShopItemIcon(item, item.x, floor - 66);
-      else {
+      if (!owned && available) drawShopItemIcon(item, item.x, floor - 66);
+      else if (!available) {
+        // Pedestal vacío en Super Hardmode: una equis donde
+        // estaría la miel espesa.
+        ctx.strokeStyle = "rgba(184,173,146,0.85)"; ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(item.x - 12, floor - 78);
+        ctx.lineTo(item.x + 12, floor - 54);
+        ctx.moveTo(item.x + 12, floor - 78);
+        ctx.lineTo(item.x - 12, floor - 54);
+        ctx.stroke();
+      } else {
         ctx.strokeStyle = "#ffd678"; ctx.lineWidth = 4; ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(item.x - 13, floor - 62);
@@ -3106,19 +3145,21 @@
         ctx.lineTo(item.x + 15, floor - 74);
         ctx.stroke();
       }
-      // Etiqueta: en Super Hardmode se ve el precio viejo y el doble
+      // Etiqueta: en Super Hardmode se ve el precio viejo y el
+      // doble; la miel espesa quitada pone «No hay».
       var price = shopPrice(item);
       var tag = owned ? "Tuyo ✓"
+        : !available ? "No hay"
         : superMode ? fmtNum(item.price) + " → " + fmtNum(price)
         : fmtNum(price);
       ctx.font = "700 16px Cinzel, serif";
       var tw = ctx.measureText(tag).width + 34;
       ctx.fillStyle = "rgba(10,12,22,0.88)";
       roundRect(item.x - tw / 2, floor - 30, tw, 24, 12); ctx.fill();
-      ctx.strokeStyle = superMode && !owned ? "#ff5a72" : "rgba(255,214,120,0.8)";
+      ctx.strokeStyle = superMode && !owned && available ? "#ff5a72" : "rgba(255,214,120,0.8)";
       ctx.lineWidth = 1.6;
       roundRect(item.x - tw / 2, floor - 30, tw, 24, 12); ctx.stroke();
-      if (!owned) {
+      if (!owned && available) {
         ctx.save();
         ctx.translate(item.x - tw / 2 + 13, floor - 18);
         ctx.rotate(2.36);
@@ -3130,15 +3171,18 @@
         ctx.fillStyle = "#e8b04b"; ctx.fill();
         ctx.restore();
       }
-      ctx.fillStyle = owned ? "#ffd678" : superMode ? "#ffb3c0" : "#ffe9b8";
+      ctx.fillStyle = owned ? "#ffd678" : !available ? "#b8ad92"
+        : superMode ? "#ffb3c0" : "#ffe9b8";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(tag, item.x + (owned ? 0 : 9), floor - 17);
+      ctx.fillText(tag, item.x + ((owned || !available) ? 0 : 9), floor - 17);
       // Nombre y efecto del objeto que tienes delante
       if (isNear) {
-        var lines = [item.name, item.short,
-          owned ? "Ya es tuyo"
-            : fmtNum(price) + " gotas" + (superMode ? " · Super Hardmode: el doble" : "") +
-              " · tienes " + fmtNum(rosaries)];
+        var lines = !available
+          ? [item.name, "En Super Hardmode no hay", "El pedestal está vacío"]
+          : [item.name, item.short,
+            owned ? "Ya es tuyo"
+              : fmtNum(price) + " gotas" + (superMode ? " · Super Hardmode: el doble" : "") +
+                " · tienes " + fmtNum(rosaries)];
         ctx.font = "700 17px Cinzel, serif";
         var bw = ctx.measureText(lines[0]).width;
         ctx.font = "italic 600 15px Spectral, Georgia, serif";
@@ -3157,7 +3201,7 @@
         ctx.font = "italic 600 15px Spectral, Georgia, serif";
         ctx.fillStyle = "#ddd2b8";
         ctx.fillText(lines[1], bx + bw / 2, by + 42);
-        ctx.fillStyle = !owned && rosaries < price ? "#ff8b96" : "#ffd678";
+        ctx.fillStyle = !owned && available && rosaries < price ? "#ff8b96" : "#ffd678";
         ctx.fillText(lines[2], bx + bw / 2, by + 64);
       }
     });
@@ -4233,7 +4277,7 @@
   function lorePages() {
     var pages = LORE.slice();
     if (superMode) pages.push({ title: "Super Hardmode",
-      text: "En esta Melaria todo aguanta el doble, la miel escasea, ni siquiera la <b>Cucharilla de Miel</b> te espera detrás del inicio… y Bruno cobra <b>el doble</b> en su tienda. Buena suerte, Tilia." });
+      text: "En esta Melaria todo aguanta el doble, la miel escasea, ni siquiera la <b>Cucharilla de Miel</b> te espera detrás del inicio… y Bruno cobra <b>el doble</b> en su tienda, donde además <b>no hay miel espesa</b>. Buena suerte, Tilia." });
     else if (hardMode) pages.push({ title: "Hard Mode",
       text: "En esta Melaria cada golpe pesa el doble, y Vespera no perdona. Tilia lo sabe. Aun así, <b>despliega las alas</b>." });
     return pages;
@@ -4274,7 +4318,7 @@
       input.bindPressed = input.powerPressed = input.pickupPressed = false;
     showToast(superMode ? "Super Hardmode" : hardMode ? "Hard Mode" : "Gruta Musgosa",
       superMode
-        ? "Enemigos y Vespera: ×2 vida · daño como Hard (2 y 3) · miel la mitad, untarte cuesta 60 · tienda al doble"
+        ? "Enemigos y Vespera: ×2 vida · daño como Hard (2 y 3) · miel la mitad, untarte cuesta 60 · tienda al doble y sin miel espesa"
         : hardMode
           ? "Enemigos: 2 máscaras por golpe · Vespera: 3 · busca los 3 sellos"
           : "Explora: la Ciudadela necesita los 3 sellos de campana", 3600);
@@ -4332,7 +4376,7 @@
     if (state === "playing") {
       state = "paused";
       document.getElementById("pauseText").textContent = superMode
-        ? "Super Hardmode: enemigos y Vespera tienen ×2 vida y quitan 2 y 3 máscaras; la miel se recupera la mitad, untarte cuesta 60 y la tienda cuesta el doble. Tilia pliega las alas."
+        ? "Super Hardmode: enemigos y Vespera tienen ×2 vida y quitan 2 y 3 máscaras; la miel se recupera la mitad, untarte cuesta 60, la tienda cuesta el doble y no hay miel espesa. Tilia pliega las alas."
         : hardMode
           ? "Hard Mode: los enemigos quitan 2 máscaras y Vespera quita 3. Tilia pliega las alas."
           : "Tilia pliega las alas. Melaria no se mueve sin ti.";
@@ -4427,10 +4471,11 @@
     cam.y = clamp(player.y + 29 - VH * 0.72, -170, Math.max(-170, 570 - VH));
     toastEl.classList.remove("show");
     // Saludo de Bruno según la visita y tus bolsillos.
-    var allOwned = shopOwned.heart && shopOwned.stick && shopOwned.thick && shopOwned.wings;
+    var allOwned = shopOwned.heart && shopOwned.stick && shopOwned.wings &&
+      (superMode || shopOwned.thick);
     var greeting;
     if (shopVisits === 1) {
-      greeting = BRUNO.first + (superMode ? " " + BRUNO.superMode : "");
+      greeting = superMode ? BRUNO.firstSuper + " " + BRUNO.superMode : BRUNO.first;
     } else if (allOwned) greeting = BRUNO.allOwned;
     else if (!shopOwned.heart && rosaries >= shopPrice(shopItem("heart"))) greeting = BRUNO.rich;
     else if (rosaries < shopPrice(shopItem("refill"))) greeting = BRUNO.poor;
@@ -4470,6 +4515,12 @@
     var item = shopItem(id);
     if (!item) return;
     ensureAudio();
+    if (!shopItemAvailable(item)) {
+      brunoSay(brunoPick("noThick", BRUNO.noThick), 5.2);
+      showToast(item.name, "En Super Hardmode no hay: el pedestal está vacío.", 2800);
+      sfx.denied();
+      return;
+    }
     var price = shopPrice(item);
     if (item.unique && shopOwned[id]) {
       brunoSay(BRUNO.alreadyYours);
