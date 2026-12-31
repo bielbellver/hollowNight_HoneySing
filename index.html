@@ -375,10 +375,26 @@
     border-color: #ffd91a; color: #fff3cf;
     box-shadow: 0 6px 24px rgba(0,0,0,.75), 0 0 30px rgba(255,217,26,.45), inset 0 1px 0 rgba(255,255,255,.3);
   }
-  /* Dos modos (Normal y Boss Rush), cada uno con las mismas tres
+  /* Menú en dos pasos: primero solo hay dos botones únicos, Modo
+     Normal y Boss Rush. Al tocar uno aparecen sus tres
      dificultades: Normal, Difícil y Súper Difícil. Los botones de
      Boss Rush van en dorado y se oscurecen según la dificultad. */
-  .modeGroups { display: flex; flex-direction: column; gap: 4px; }
+  .hiddenStep { display: none; }
+  .btn.mainModeBtn {
+    margin-top: 22px; padding: 18px 34px; min-height: 60px;
+    min-width: min(240px, 82vw);
+    font-size: clamp(16px, 4vw, 20px);
+  }
+  #diffStep.diffIn { animation: diffIn .35s ease both; }
+  @keyframes diffIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { #diffStep.diffIn { animation: none; } }
+  .btn.backBtn {
+    margin-top: 14px; margin-left: 0; padding: 10px 22px; min-height: 44px;
+    font-size: clamp(12px, 3vw, 14px); letter-spacing: .16em;
+  }
   .modeGroupTitle {
     font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .34em;
     text-transform: uppercase; font-size: clamp(12px, 3vw, 14px);
@@ -647,25 +663,22 @@
       <div class="kicker">Tilia, la polilla de la miel</div>
       <h1 class="title">HOLLOW KNIGHT</h1>
       <div class="subtitle">Canto de Miel</div>
-      <p class="tagline">Tilia, la polilla de la miel, ha llegado a Melaria, el reino de la miel, con su palito de miel dorado. Hay <b>dos modos</b>: el <b>modo Normal</b>, para explorar Melaria en el orden que quieras, reunir los 3 sellos de campana y abrir la Ciudadela, y la <b>Boss Rush</b>, 5 bosses seguidos sin explorar. Los dos modos tienen las mismas <b>tres dificultades</b>: <b>Normal</b>, <b>Difícil</b> y <b>Súper Difícil</b>. En el modo Normal los bosses <b>no están repartidos por el mapa</b>: están <b>solo en la zona de bosses</b>, tras la Ciudadela, y el que te toque es <b>al azar</b> en cada partida: Florinda, Madre Raíz, el Tañedor o Vespera… o incluso <b>Vespera Amarga</b>, muy difícil de encontrar en Normal (<b>5%</b>), con probabilidad media en Difícil (<b>20%</b>) y mucho más fácil en Súper Difícil (<b>40%</b>). Y ojo: <b>todos los bosses hacen 2 de daño</b> por golpe (<b>3 en Súper Difícil</b>, donde todo hace una máscara más de daño; solo las abejitas de Florinda y la punta de las raíces de Madre Raíz quitan menos: <b>1</b> en Normal y Difícil y <b>2</b> en Súper Difícil).</p>
+      <p class="tagline">Tilia, la polilla de la miel, ha llegado a Melaria, el reino de la miel, con su palito de miel dorado. Hay <b>dos modos</b>: el <b>modo Normal</b>, para explorar Melaria en el orden que quieras, reunir los 3 sellos de campana y abrir la Ciudadela, y la <b>Boss Rush</b>, 5 bosses seguidos sin explorar. Toca un modo y aparecerán sus <b>tres dificultades</b>: <b>Normal</b>, <b>Difícil</b> y <b>Súper Difícil</b>. En el modo Normal los bosses <b>no están repartidos por el mapa</b>: están <b>solo en la zona de bosses</b>, tras la Ciudadela, y el que te toque es <b>al azar</b> en cada partida: Florinda, Madre Raíz, el Tañedor o Vespera… o incluso <b>Vespera Amarga</b>, muy difícil de encontrar en Normal (<b>5%</b>), con probabilidad media en Difícil (<b>20%</b>) y mucho más fácil en Súper Difícil (<b>40%</b>). Y ojo: <b>todos los bosses hacen 2 de daño</b> por golpe (<b>3 en Súper Difícil</b>, donde todo hace una máscara más de daño; solo las abejitas de Florinda y la punta de las raíces de Madre Raíz quitan menos: <b>1</b> en Normal y Difícil y <b>2</b> en Súper Difícil).</p>
       <div class="ornament"><span></span></div>
-      <div class="modeGroups">
-        <div class="modeGroup">
-          <div class="modeGroupTitle">Modo Normal</div>
-          <div class="modeButtons">
-            <button class="btn diffBtn modePick" data-mode="normal" data-diff="normal">Normal</button>
-            <button class="btn diffBtn hardBtn modePick" data-mode="normal" data-diff="dificil">Difícil</button>
-            <button class="btn diffBtn superBtn modePick" data-mode="normal" data-diff="superDificil">Súper Difícil</button>
-          </div>
+      <div id="modeStep">
+        <div class="modeButtons">
+          <button class="btn mainModeBtn" id="pickNormalBtn" data-mode="normal">Modo Normal</button>
+          <button class="btn rushBtn mainModeBtn" id="pickRushBtn" data-mode="rush">Boss Rush</button>
         </div>
-        <div class="modeGroup">
-          <div class="modeGroupTitle rushTitle">Boss Rush</div>
-          <div class="modeButtons">
-            <button class="btn diffBtn rushBtn modePick" data-mode="rush" data-diff="normal">Normal</button>
-            <button class="btn diffBtn rushHardBtn modePick" data-mode="rush" data-diff="dificil">Difícil</button>
-            <button class="btn diffBtn rushSuperBtn modePick" data-mode="rush" data-diff="superDificil">Súper Difícil</button>
-          </div>
+      </div>
+      <div id="diffStep" class="hiddenStep">
+        <div class="modeGroupTitle" id="diffStepTitle">Modo Normal</div>
+        <div class="modeButtons">
+          <button class="btn diffBtn diffPick" data-diff="normal">Normal</button>
+          <button class="btn diffBtn hardBtn diffPick" data-diff="dificil">Difícil</button>
+          <button class="btn diffBtn superBtn diffPick" data-diff="superDificil">Súper Difícil</button>
         </div>
+        <button class="btn ghost backBtn" id="diffBackBtn">← Cambiar de modo</button>
       </div>
       <p class="modeNote">En <b>Normal</b> los enemigos normales quitan <b>1</b> máscara por golpe y <b>todos los bosses hacen 2 de daño</b>.<br>
       En <b>Difícil</b> los enemigos normales quitan <b>2</b> máscaras por golpe y los bosses siguen haciendo <b>2 de daño</b>.<br>
@@ -6197,11 +6210,49 @@ encontrar en
   }
   document.getElementById("mapBtn").addEventListener("click", toggleMap);
   document.getElementById("mapCloseBtn").addEventListener("click", toggleMap);
-  // Menú: dos modos (Normal y Boss Rush), cada uno con Normal,
-  // Difícil y Súper Difícil. El lore solo sale en el modo Normal.
-  document.querySelectorAll(".modePick").forEach(function (btn) {
+  // Menú en dos pasos: primero solo hay dos botones únicos, Modo
+  // Normal y Boss Rush. Al tocar uno aparecen sus tres opciones
+  // (Normal, Difícil y Súper Difícil) y un botón para volver a
+  // cambiar de modo. El lore solo sale en el modo Normal.
+  var menuMode = "normal";
+  var modeStep = document.getElementById("modeStep");
+  var diffStep = document.getElementById("diffStep");
+  var diffStepTitle = document.getElementById("diffStepTitle");
+  function showDiffStep(mode) {
+    ensureAudio();
+    menuMode = mode;
+    var rush = mode === "rush";
+    diffStepTitle.textContent = rush ? "Boss Rush" : "Modo Normal";
+    diffStepTitle.classList.toggle("rushTitle", rush);
+    document.querySelectorAll(".diffPick").forEach(function (btn) {
+      var extra = rush
+        ? (btn.dataset.diff === "superDificil" ? " rushSuperBtn"
+          : btn.dataset.diff === "dificil" ? " rushHardBtn" : " rushBtn")
+        : (btn.dataset.diff === "superDificil" ? " superBtn"
+          : btn.dataset.diff === "dificil" ? " hardBtn" : "");
+      btn.className = "btn diffBtn diffPick" + extra;
+    });
+    modeStep.classList.add("hiddenStep");
+    diffStep.classList.remove("hiddenStep");
+    diffStep.classList.remove("diffIn");
+    void diffStep.offsetWidth; // reinicia la animación de entrada
+    diffStep.classList.add("diffIn");
+  }
+  function showModeStep() {
+    ensureAudio();
+    diffStep.classList.add("hiddenStep");
+    modeStep.classList.remove("hiddenStep");
+  }
+  document.getElementById("pickNormalBtn").addEventListener("click", function () {
+    showDiffStep("normal");
+  });
+  document.getElementById("pickRushBtn").addEventListener("click", function () {
+    showDiffStep("rush");
+  });
+  document.getElementById("diffBackBtn").addEventListener("click", showModeStep);
+  document.querySelectorAll(".diffPick").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      startGame(btn.dataset.mode, btn.dataset.diff, btn.dataset.mode === "normal");
+      startGame(menuMode, btn.dataset.diff, menuMode === "normal");
     });
   });
   document.getElementById("pauseRushBtn").addEventListener("click", function () {
