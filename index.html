@@ -2398,7 +2398,10 @@ encontrar en
     }
     var onSpikes = false;
     spikePits.forEach(function (s) {
-      if (p.x + p.w > s.x + 6 && p.x < s.x + s.w - 6 && p.y + p.h > s.y + 8) onSpikes = true;
+      // Solo cuenta si los pies están a la altura de las púas (las
+      // espinas del Fondo Óseo no deben hacer daño desde la Cripta,
+      // que queda justo debajo en la misma franja de x).
+      if (p.x + p.w > s.x + 6 && p.x < s.x + s.w - 6 && p.y + p.h > s.y + 8 && p.y < s.y + 26) onSpikes = true;
     });
     if ((onSpikes || p.y > 1180) && !p.dead) {
       var hpBefore = p.hp;
